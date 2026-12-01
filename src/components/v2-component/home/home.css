@@ -1360,7 +1360,7 @@
 }
 .v2-cube span svg {
   transform-origin: center;
-  animation: v2-cube-icon var(--scene) ease-in-out infinite;
+  animation: v2-cube-icon var(--scene) linear infinite;
 }
 .v2-cube__dots {
   position: absolute;
@@ -3522,25 +3522,18 @@
   }
 }
 @keyframes v2-cube-icon {
-  0%, 12%, 40%, 100% {
+  /* Idle until Resolve processing starts (~16%), then spin while processing (~16–34%). */
+  0%, 15% {
     transform: rotate(0deg) scale(1);
-    opacity: 1;
   }
   16% {
-    transform: rotate(-18deg) scale(0.92);
-    opacity: 0.85;
-  }
-  22% {
-    transform: rotate(20deg) scale(1.08);
-    opacity: 1;
-  }
-  28% {
-    transform: rotate(-10deg) scale(1.04);
-    opacity: 1;
+    transform: rotate(0deg) scale(1.06);
   }
   34% {
-    transform: rotate(8deg) scale(1.02);
-    opacity: 1;
+    transform: rotate(720deg) scale(1.06);
+  }
+  38%, 100% {
+    transform: rotate(720deg) scale(1);
   }
 }
 @keyframes v2-think-dot {

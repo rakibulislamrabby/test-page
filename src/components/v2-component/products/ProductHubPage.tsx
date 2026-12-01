@@ -18,6 +18,7 @@ import { getTranslations } from "next-intl/server";
 import { LucideIcon as Icon } from "@/components/LucideIcon";
 import { V2Footer } from "@/components/v2-component/chrome/V2Footer";
 import { V2Header } from "@/components/v2-component/chrome/V2Header";
+import { athenaModules } from "@/content/athena-modules";
 import { getResolveCapabilities, getWorkflowSteps } from "@/content/solutions-data";
 import { Link } from "@/i18n/navigation";
 import { HubStage } from "./HubStage";
@@ -49,7 +50,7 @@ type HubCopy = {
   description: string;
   secondaryHref: string;
   secondaryLabel: string;
-  pills: { icon: string; label: string }[];
+  pills: { icon: string; label: string; href?: string }[];
   stats: { value: string; label: string }[];
   aboutEyebrow: string;
   aboutTitle: string;
@@ -185,10 +186,10 @@ function athenaCopy(): HubCopy {
     secondaryHref: "#how",
     secondaryLabel: "How Athena works",
     pills: [
-      { icon: "shield", label: "WAAP" },
-      { icon: "code-2", label: "Code analysis" },
-      { icon: "radar", label: "DAST" },
-      { icon: "cloud", label: "Cloud security" },
+      { icon: "shield", label: "WAAP", href: "/products/agentic-waf" },
+      { icon: "code-2", label: "Code analysis", href: "/products/agentic-code-analysis" },
+      { icon: "radar", label: "DAST", href: "/products/agentic-dast" },
+      { icon: "cloud", label: "Cloud security", href: "/products/agentic-cloud-security" },
     ],
     stats: [],
     aboutEyebrow: "What it is",
@@ -316,98 +317,31 @@ function resolveCopy(steps: Step[]): HubCopy {
 }
 
 function AthenaBoard() {
-  const surfaces = [
-    { id: "waap", label: "WAAP", detail: "Probe blocked", icon: "shield", share: 28, tone: "#7dc8e8" },
-    { id: "code", label: "Code", detail: "Path reachable", icon: "code-2", share: 32, tone: "#60a5fa" },
-    { id: "dast", label: "DAST", detail: "Exploit proven", icon: "radar", share: 22, tone: "#34d399" },
-    { id: "cloud", label: "Cloud", detail: "Weight suggested", icon: "cloud", share: 18, tone: "#fbbf24" },
-  ] as const;
-
   return (
-    <figure className="v2-hub-board v2-hub-viz" aria-label="Athena shared context graph">
+    <figure className="v2-hub-board" aria-label="Athena modules sharing one context">
       <div className="v2-hub-board__bar">
         <span className="v2-hub-board__dots" aria-hidden="true">
           <i />
           <i />
           <i />
         </span>
-        <span>Illustrative · shared finding</span>
-        <b>Agents syncing</b>
+        <span>Product modules</span>
+        <b>Shared context</b>
       </div>
-
-      <div className="v2-hub-viz__canvas">
-        <svg className="v2-hub-viz__mesh" viewBox="0 0 520 320" aria-hidden="true">
-          <defs>
-            <linearGradient id="hubMesh" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#bfe8fa" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#7dc8e8" stopOpacity="0.45" />
-            </linearGradient>
-            <filter id="hubGlow">
-              <feGaussianBlur stdDeviation="4" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-          <path d="M96 56 C 170 56, 220 140, 260 160" stroke="url(#hubMesh)" />
-          <path d="M424 56 C 350 56, 300 140, 260 160" stroke="url(#hubMesh)" />
-          <path d="M96 264 C 170 264, 220 190, 260 168" stroke="url(#hubMesh)" />
-          <path d="M424 264 C 350 264, 300 190, 260 168" stroke="url(#hubMesh)" />
-          <circle cx="260" cy="164" r="42" fill="rgba(125,200,232,0.08)" stroke="rgba(125,200,232,0.28)" />
-          <circle cx="260" cy="164" r="6" fill="#7dc8e8" filter="url(#hubGlow)" />
-        </svg>
-
-        <div className="v2-hub-viz__grid">
-          {surfaces.map((surface) => (
-            <div key={surface.id} className={`v2-hub-viz__node is-${surface.id}`}>
-              <span className="v2-hub-viz__ic" style={{ color: surface.tone }}>
-                <Icon name={surface.icon} size={15} />
-              </span>
-              <div>
-                <strong>{surface.label}</strong>
-                <small>{surface.detail}</small>
-              </div>
-            </div>
-          ))}
-
-          <article className="v2-hub-viz__card">
-            <header>
-              <span>SQLi</span>
-              <em>Critical</em>
-            </header>
-            <strong>POST /api/orders</strong>
-            <p>One finding. Four surfaces already attached.</p>
-            <div className="v2-hub-viz__tags">
-              <span>WAF</span>
-              <span>SAST</span>
-              <span>DAST</span>
-              <span>Cloud</span>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div className="v2-hub-viz__footer">
-        <div className="v2-hub-viz__meter" aria-hidden="true">
-          {surfaces.map((surface) => (
-            <i key={surface.id} style={{ flex: surface.share, background: surface.tone }} />
-          ))}
-        </div>
-        <ul>
-          {surfaces.map((surface) => (
-            <li key={surface.id}>
-              <i style={{ background: surface.tone }} />
-              {surface.label}
-              <em>{surface.share}%</em>
-            </li>
-          ))}
-        </ul>
-        <p>
-          <GitMerge size={14} strokeWidth={1.75} aria-hidden="true" />
-          Handed to Axiler Resolve as one picture
-        </p>
-      </div>
+      <ul>
+        {athenaModules.map((module) => (
+          <li key={module.id}>
+            <Link href={module.href}>
+              <Icon name={module.icon} size={14} />
+              {module.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p>
+        <GitMerge size={14} strokeWidth={1.75} aria-hidden="true" />
+        Hands this context to Axiler Resolve
+      </p>
     </figure>
   );
 }
@@ -679,8 +613,17 @@ function HubFrame({
               <ul className="v2-pd-pills">
                 {copy.pills.map((pill) => (
                   <li key={pill.label}>
-                    <Icon name={pill.icon} size={14} />
-                    {pill.label}
+                    {pill.href ? (
+                      <Link href={pill.href}>
+                        <Icon name={pill.icon} size={14} />
+                        {pill.label}
+                      </Link>
+                    ) : (
+                      <span>
+                        <Icon name={pill.icon} size={14} />
+                        {pill.label}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>

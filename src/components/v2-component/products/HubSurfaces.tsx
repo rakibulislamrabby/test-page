@@ -1,50 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { LucideIcon as Icon } from "@/components/LucideIcon";
 import { athenaModules, type AthenaModule } from "@/content/athena-modules";
 import { Link } from "@/i18n/navigation";
-
-function MiniWaap() {
-  return (
-    <div className="v2-mini is-waap" aria-hidden="true">
-      <span className="v2-mini__chip is-bad">POST /api/orders</span>
-      <i className="v2-mini__flow" />
-      <span className="v2-mini__node">
-        <Icon name="shield" size={16} />
-      </span>
-      <i className="v2-mini__flow" />
-      <span className="v2-mini__chip is-block">403 blocked</span>
-    </div>
-  );
-}
-
-function MiniCode() {
-  return (
-    <div className="v2-mini is-code" aria-hidden="true">
-      <div className="v2-mini__code">
-        <b className="v2-mini__scan" />
-        <p>
-          <em>{'query = f"SELECT * … id={uid}"'}</em>
-        </p>
-        <p>return db.execute(query)</p>
-      </div>
-      <span className="v2-mini__chip is-bad">CWE-89 · reachable</span>
-    </div>
-  );
-}
-
-function MiniDast() {
-  return (
-    <div className="v2-mini is-dast" aria-hidden="true">
-      <ol>
-        <li>probing /api/orders</li>
-        <li className="is-hot">SQLi confirmed</li>
-        <li>CVSS 9.8 · AXION ready</li>
-      </ol>
-    </div>
-  );
-}
 
 function MiniCloud() {
   return (
@@ -58,11 +18,21 @@ function MiniCloud() {
   );
 }
 
-function MiniVisual({ type }: { type: AthenaModule["visual"] }) {
-  if (type === "waap") return <MiniWaap />;
-  if (type === "code") return <MiniCode />;
-  if (type === "dast") return <MiniDast />;
-  return <MiniCloud />;
+function ModuleShot({ module }: { module: AthenaModule }) {
+  if (!module.image) return <MiniCloud />;
+
+  return (
+    <div className="v2-surface__shot">
+      <Image
+        src={module.image}
+        alt={module.imageAlt ?? `${module.label} dashboard`}
+        width={1512}
+        height={957}
+        sizes="(max-width: 900px) 100vw, 560px"
+        className="v2-surface__img"
+      />
+    </div>
+  );
 }
 
 export function HubSurfaces({
@@ -96,7 +66,7 @@ export function HubSurfaces({
             </Link>
           </div>
           <div className="v2-surface__visual">
-            <div className="v2-surface__frame">
+            <div className={`v2-surface__frame${module.image ? " is-shot" : ""}`}>
               <div className="v2-surface__bar">
                 <span>
                   <i />
@@ -104,9 +74,9 @@ export function HubSurfaces({
                   <i />
                 </span>
                 <b>{module.label}</b>
-                <em>Illustrative</em>
+                <em>{module.image ? "Dashboard" : "Preview"}</em>
               </div>
-              <MiniVisual type={module.visual} />
+              <ModuleShot module={module} />
             </div>
           </div>
         </article>

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { ArrowRight, ArrowUpRight, Bug, Calendar, CalendarDays, Check, CircleCheck, Cloud, Code2, Link2, ListChecks, MapPin, Radar, RefreshCw, Shield, ShieldAlert, Unplug, UserCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bug, Calendar, CalendarDays, Check, CircleCheck, Cloud, Code2, Link2, ListChecks, MapPin, Radar, RefreshCw, Settings, Shield, ShieldAlert, Unplug, UserCheck } from "lucide-react";
 import { V2Footer } from "@/components/v2-component/chrome/V2Footer";
 import { V2Header } from "@/components/v2-component/chrome/V2Header";
 import { getTranslations } from "next-intl/server";
@@ -733,7 +733,7 @@ function HeroVisual({ t }: { t: HomeT }) {
             <polygon points="150,88 228,49 228,133 150,172" fill="url(#v2CubeRight)" stroke="#bfe8fa" strokeOpacity="0.45" />
           </svg>
           <span>
-            <Link2 size={22} />
+            <Settings size={22} strokeWidth={1.85} aria-hidden="true" />
           </span>
           <em className="v2-cube__dots">
             <i />
