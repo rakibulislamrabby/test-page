@@ -1,0 +1,311 @@
+# Deploy the static export to AWS Amplify on merge to main, and refresh the
+# Graph booking Lambda Function URL (code + env from OpenBao).
+# PR security gates: .forgejo/workflows/ci.yml (required context security-gate).
+# This workflow runs pre-deploy-security before the Amplify upload.
+#
+# Credential chain (no static AWS keys in Forgejo):
+#   Forgejo OIDC ID token -> OpenBao auth/jwt/login -> OpenBao AWS secrets engine
+#   (mount aws-axiler-web-deploy) -> short-lived AWS creds (15 min TTL).
+# Also reads kv/data/ci/axiler-web (MS Graph + Turnstile) for the Lambda and
+# NEXT_PUBLIC_* build inputs. Requires OpenBao policy access documented in
+# deploy/openbao/setup.md.
+name: deploy-amplify
+
+on:
+  push:
+    branches: [main]
+
+enable-openid-connect: true
+
+env:
+  GITLEAKS_VERSION: 8.30.1
+  GITLEAKS_SHA256_AMD64: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+  GITLEAKS_SHA256_ARM64: e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080
+  TRIVY_VERSION: 0.76.1
+  TRIVY_SHA256_AMD64: c7cbe3137fb8a48a17574bede3dd6beb16742d1e9772929940fc90082c39d9c0
+  TRIVY_SHA256_ARM64: e174dff2a6dba5e3ae41f8d0537a6324405bd08132497340304c6b20e0f16a1f
+  OPENGREP_VERSION: 1.16.4
+  OPENGREP_SHA256_AMD64: 42fe10d96e141974e22eabe9dbc1f3526757a406909f79f2b875d1c51179e245
+  OPENGREP_SHA256_ARM64: 702c9ffc60ab343f50683df89662a3140d074c0f8f33dffdc93c7471a08bfea6
+
+jobs:
+  # Fail-closed rescan on main before Amplify upload (defense if branch
+  # protection is misconfigured). PR gates live in ci.yml (security-gate).
+  pre-deploy-security:
+    runs-on: docker
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Install OpenGrep (checksum-pinned)
+        run: bash .forgejo/security/install-opengrep.sh "${RUNNER_TEMP:-/tmp}/opengrep"
+      - name: SAST report + ERROR gate
+        run: |
+          set -euo pipefail
+          "${RUNNER_TEMP:-/tmp}/opengrep" scan --config .forgejo/opengrep/rules.yml \
+            --json -o opengrep-report-raw.json .
+          node .forgejo/security/sanitize-report.mjs opengrep-report-raw.json opengrep-report.json
+          node .forgejo/security/gate-opengrep-report.mjs opengrep-report.json
+      - name: Install Gitleaks (checksum-pinned)
+        run: bash .forgejo/security/install-gitleaks.sh "${RUNNER_TEMP:-/tmp}/gitleaks"
+      - name: Exceptions register expiry (fail closed)
+        run: node .forgejo/security/check-exceptions.mjs
+      - name: Secret scan of the push commit range (any finding blocks)
+        run: |
+          set -euo pipefail
+          before="${{ github.event.before }}"
+          head="${{ github.sha }}"
+          if [ -z "${before}" ] || [ "${before}" = "0000000000000000000000000000000000000000" ]; then
+            "${RUNNER_TEMP:-/tmp}/gitleaks" detect -i .forgejo/gitleaksignore --source . --config .forgejo/gitleaks.toml --redact --verbose \
+              --exit-code 1 --report-format json --report-path gitleaks-report.json
+          else
+            "${RUNNER_TEMP:-/tmp}/gitleaks" detect -i .forgejo/gitleaksignore --source . --config .forgejo/gitleaks.toml --redact --verbose \
+              --log-opts="${before}..${head}" \
+              --exit-code 1 --report-format json --report-path gitleaks-report.json
+          fi
+      - name: Install Trivy (checksum-pinned)
+        run: bash .forgejo/security/install-trivy.sh "${RUNNER_TEMP:-/tmp}/trivy"
+      - name: Trivy fs + config HIGH/CRITICAL
+        run: |
+          set -euo pipefail
+          mkdir -p .trivy-cache
+          "${RUNNER_TEMP:-/tmp}/trivy" image --download-db-only --cache-dir .trivy-cache --timeout 30m
+          "${RUNNER_TEMP:-/tmp}/trivy" fs --ignorefile .forgejo/trivyignore --cache-dir .trivy-cache \
+            --scanners vuln --skip-db-update --format json -o trivy-fs-report.json .
+          node .forgejo/security/gate-trivy-report.mjs trivy-fs-report.json
+          "${RUNNER_TEMP:-/tmp}/trivy" config --ignorefile .forgejo/trivyignore --cache-dir .trivy-cache \
+            --skip-check-update --format json -o trivy-config-report.json .
+          node .forgejo/security/gate-trivy-report.mjs trivy-config-report.json
+
+  deploy:
+    needs: [pre-deploy-security]
+    runs-on: docker
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Exchange OIDC token for OpenBao token (short-lived)
+        id: openbao
+        env:
+          # Org-wide Forgejo Actions variable (same as athena release / branch-governance).
+          OPENBAO_ADDR: ${{ vars.OPENBAO_ADDR }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] || [ -z "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then
+            echo "Forgejo OIDC request URL/token not injected - fail closed"
+            exit 1
+          fi
+          if [ -z "${OPENBAO_ADDR:-}" ]; then
+            echo "vars.OPENBAO_ADDR is empty - fail closed"
+            exit 1
+          fi
+          jwt="$(curl -fsS -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=openbao" \
+            | python3 -c 'import json,sys; print(json.load(sys.stdin)["value"])')"
+          # Print safe JWT claims only (never the raw token) to debug role bindings.
+          OPENBAO_DEBUG_JWT="${jwt}" python3 -c 'import base64,json,os; raw=os.environ["OPENBAO_DEBUG_JWT"].split(".")[1]; raw+="="*(-len(raw)%4); claims=json.loads(base64.urlsafe_b64decode(raw.encode())); keep=("iss","aud","sub","ref","repository","repository_id","repository_owner","repository_owner_id","event_name","workflow"); print("oidc_claims=", {k: claims.get(k) for k in keep})'
+          login_body="$(curl -sS -w '\n%{http_code}' -X POST "${OPENBAO_ADDR}/v1/auth/jwt/login" \
+            -H "Content-Type: application/json" \
+            -d "{\"role\": \"axiler-web-deploy\", \"jwt\": \"${jwt}\"}")"
+          login_code="$(printf '%s\n' "${login_body}" | tail -n1)"
+          login_json="$(printf '%s\n' "${login_body}" | sed '$d')"
+          if [ "${login_code}" != "200" ]; then
+            echo "OpenBao jwt/login failed http=${login_code} body=${login_json}" >&2
+            exit 1
+          fi
+          token="$(printf '%s\n' "${login_json}" | python3 -c 'import json,sys; print(json.load(sys.stdin)["auth"]["client_token"])')"
+          if [ -z "${token}" ]; then echo "OpenBao auth failed - fail closed"; exit 1; fi
+          echo "::add-mask::${token}"
+          echo "token=${token}" >> "$GITHUB_OUTPUT"
+
+      - name: Get short-lived AWS creds from OpenBao AWS secrets engine
+        env:
+          BAO_TOKEN: ${{ steps.openbao.outputs.token }}
+          OPENBAO_ADDR: ${{ vars.OPENBAO_ADDR }}
+        run: |
+          set -euo pipefail
+          if [ -z "${OPENBAO_ADDR:-}" ]; then
+            echo "vars.OPENBAO_ADDR is empty - fail closed"
+            exit 1
+          fi
+          creds="$(curl -fsS -H "X-Vault-Token: ${BAO_TOKEN}" \
+            "${OPENBAO_ADDR}/v1/aws-axiler-web-deploy/creds/axiler-web-deploy")"
+          {
+            echo "AWS_ACCESS_KEY_ID=$(echo "${creds}" | python3 -c 'import json,sys; print(json.load(sys.stdin)["data"]["access_key"])')"
+            echo "AWS_SECRET_ACCESS_KEY=$(echo "${creds}" | python3 -c 'import json,sys; print(json.load(sys.stdin)["data"]["secret_key"])')"
+            echo "AWS_SESSION_TOKEN=$(echo "${creds}" | python3 -c 'import json,sys; print(json.load(sys.stdin)["data"].get("security_token") or "")')"
+            echo "AWS_DEFAULT_REGION=us-west-2"
+          } >> "$GITHUB_ENV"
+
+      - name: Install AWS CLI
+        run: |
+          set -euo pipefail
+          if command -v aws >/dev/null 2>&1; then
+            aws --version
+            exit 0
+          fi
+          arch="$(uname -m)"
+          case "${arch}" in
+            x86_64) pkg="awscli-exe-linux-x86_64.zip" ;;
+            aarch64|arm64) pkg="awscli-exe-linux-aarch64.zip" ;;
+            *) echo "unsupported arch: ${arch}" >&2; exit 1 ;;
+          esac
+          curl -fsSL "https://awscli.amazonaws.com/${pkg}" -o /tmp/awscliv2.zip
+          rm -rf /tmp/aws
+          unzip -q /tmp/awscliv2.zip -d /tmp
+          /tmp/aws/install -i "${HOME}/.local/aws-cli" -b "${HOME}/.local/bin"
+          echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
+          export PATH="${HOME}/.local/bin:${PATH}"
+          aws --version
+
+      - name: Load booking public build env from OpenBao + Function URL
+        env:
+          BAO_TOKEN: ${{ steps.openbao.outputs.token }}
+          OPENBAO_ADDR: ${{ vars.OPENBAO_ADDR }}
+        run: |
+          set -euo pipefail
+          secret_json="$(curl -fsS -H "X-Vault-Token: ${BAO_TOKEN}" \
+            "${OPENBAO_ADDR}/v1/kv/data/ci/axiler-web")"
+          # Mask every KV value; export only the Turnstile site key for the static build.
+          # Graph MS_* stay server-side on the Lambda (set in a later step).
+          eval "$(SECRET_JSON="${secret_json}" python3 <<'PY'
+          import json, os, shlex
+          data = json.loads(os.environ["SECRET_JSON"])["data"]["data"]
+          for value in data.values():
+              if value is None:
+                  continue
+              text = str(value)
+              if text:
+                  print(f"echo ::add-mask::{shlex.quote(text)}")
+          site_key = data.get("NEXT_PUBLIC_turnstile_site_key") or ""
+          if not site_key:
+              raise SystemExit("NEXT_PUBLIC_turnstile_site_key missing from OpenBao kv/ci/axiler-web")
+          print(f"echo NEXT_PUBLIC_turnstile_site_key={shlex.quote(str(site_key))} >> \"$GITHUB_ENV\"")
+          print('echo NEXT_PUBLIC_BOOKING_PROVIDER=graph >> \"$GITHUB_ENV\"')
+          PY
+          )"
+
+          function_url="$(aws lambda get-function-url-config \
+            --function-name axiler-web-booking-api \
+            --query 'FunctionUrl' --output text)"
+          if [ -z "${function_url}" ] || [ "${function_url}" = "None" ]; then
+            echo "missing Function URL for axiler-web-booking-api - fail closed" >&2
+            exit 1
+          fi
+          function_url="${function_url%/}"
+          echo "NEXT_PUBLIC_BOOKING_API_BASE=${function_url}/api/booking" >> "$GITHUB_ENV"
+          echo "using booking API base ${function_url}/api/booking"
+
+      - name: Build static export (Graph scheduler + Lambda API base)
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          test -d out
+
+      - name: Zip build output (contents of out/, not the folder)
+        run: |
+          cd out && zip -qr ../site.zip . && cd ..
+          # Avoid `unzip | head` under bash pipefail (SIGPIPE/141 on large archives).
+          unzip -l site.zip > site.zip.list
+          head -5 site.zip.list
+
+      - name: Build and deploy booking-api Lambda
+        env:
+          BAO_TOKEN: ${{ steps.openbao.outputs.token }}
+          OPENBAO_ADDR: ${{ vars.OPENBAO_ADDR }}
+        run: |
+          set -euo pipefail
+          cd services/booking-api
+          npm ci --no-audit --no-fund
+          npm run build
+          test -f dist/index.mjs
+          (cd dist && zip -qr ../booking-api.zip index.mjs)
+          aws lambda update-function-code \
+            --function-name axiler-web-booking-api \
+            --zip-file fileb://booking-api.zip >/dev/null
+          aws lambda wait function-updated --function-name axiler-web-booking-api
+
+          secret_json="$(curl -fsS -H "X-Vault-Token: ${BAO_TOKEN}" \
+            "${OPENBAO_ADDR}/v1/kv/data/ci/axiler-web")"
+          env_file="$(mktemp)"
+          SECRET_JSON="${secret_json}" ENV_FILE="${env_file}" python3 -c '
+          import json, os, pathlib, sys
+          data = json.loads(os.environ["SECRET_JSON"])["data"]["data"]
+          for value in data.values():
+              if value:
+                  print(f"::add-mask::{value}")
+          keys = [
+            "MS_TENANT_ID",
+            "MS_CLIENT_ID",
+            "MS_CLIENT_SECRET",
+            "MS_DEMO_SERVICE_ID",
+            "MS_PARTNER_SERVICE_ID",
+            "turnstile_secret_key",
+          ]
+          missing = [k for k in keys if not data.get(k)]
+          if missing:
+            print("missing OpenBao keys:", ", ".join(missing), file=sys.stderr)
+            sys.exit(1)
+          env = {k: str(data[k]) for k in keys}
+          env["NODE_ENV"] = "production"
+          pathlib.Path(os.environ["ENV_FILE"]).write_text(json.dumps({"Variables": env}))
+          '
+          aws lambda update-function-configuration \
+            --function-name axiler-web-booking-api \
+            --environment "file://${env_file}" >/dev/null
+          rm -f "${env_file}"
+          aws lambda wait function-updated --function-name axiler-web-booking-api
+          echo "booking-api Lambda code and configuration updated"
+
+      - name: Push artifact to S3
+        run: aws s3 cp site.zip s3://axiler-amplify-deploy-prod/site.zip
+
+      - name: Start Amplify deployment
+        id: amplify
+        env:
+          # Prefer repo var; fall back to the known Amplify app id from deploy/DEPLOYMENT.md.
+          AMPLIFY_APP_ID: ${{ vars.AMPLIFY_APP_ID }}
+        run: |
+          set -euo pipefail
+          APP_ID="${AMPLIFY_APP_ID:-d1r8uqk3zo68b0}"
+          if [ -z "${APP_ID}" ]; then
+            echo "AMPLIFY_APP_ID is empty - fail closed" >&2
+            exit 1
+          fi
+          echo "using Amplify app id ${APP_ID}"
+          job_id="$(aws amplify start-deployment \
+            --app-id "${APP_ID}" \
+            --branch-name main \
+            --source-url s3://axiler-amplify-deploy-prod/site.zip \
+            --source-url-type ZIP \
+            --query 'jobSummary.jobId' --output text)"
+          echo "job_id=${job_id}" >> "$GITHUB_OUTPUT"
+          echo "app_id=${APP_ID}" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for deployment to reach terminal state
+        env:
+          AMPLIFY_APP_ID: ${{ steps.amplify.outputs.app_id }}
+          JOB_ID: ${{ steps.amplify.outputs.job_id }}
+        run: |
+          set -euo pipefail
+          if [ -z "${AMPLIFY_APP_ID:-}" ] || [ -z "${JOB_ID:-}" ]; then
+            echo "missing Amplify app id or job id - fail closed" >&2
+            exit 1
+          fi
+          for i in $(seq 1 60); do
+            status="$(aws amplify get-job --app-id "${AMPLIFY_APP_ID}" \
+              --branch-name main --job-id "${JOB_ID}" \
+              --query 'job.summary.status' --output text)"
+            echo "job status: ${status}"
+            case "${status}" in
+              SUCCEED) exit 0 ;;
+              FAILED|CANCELLED) echo "Deployment ${status} - fail closed" >&2; exit 1 ;;
+            esac
+            sleep 10
+          done
+          echo "Timed out waiting for deployment" >&2
+          exit 1

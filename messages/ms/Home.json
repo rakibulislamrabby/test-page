@@ -1,0 +1,291 @@
+{
+  "meta": {
+    "title": "Athena oleh Axiler | AppSec Suite",
+    "description": "AppSec Suite dengan modul agentik Athena dan triaj merentas konteks Axiler Resolve. Keselamatan WAF, SAST, DAST, API dan awan berkongsi konteks ke dalam satu baris gilir berperingkat."
+  },
+  "hero": {
+    "badge": "Baharu",
+    "kicker": "AppSec Suite · Athena + Resolve",
+    "title": "Hubungkan penemuan.<accent>Ketahui apa yang perlu dibaiki.</accent>",
+    "sub": "Satu AppSec Suite untuk modul agentik dan keutamaan pintar. Athena mencari risiko merentas stack anda. Resolve melakukan triaj penemuan merentas alat anda dan memberitahu apa yang perlu dibaiki dahulu.",
+    "bookDemo": "Tempah Demo",
+    "seeHow": "Lihat cara ia berfungsi",
+    "proof": {
+      "card": "Tiada kad kredit diperlukan",
+      "review": "Semak penemuan kod dengan konteks",
+      "soc2": "Diperakui SOC 2 Type II"
+    }
+  },
+  "visual": {
+    "modulesLabel": "Athena · modul agentik",
+    "status": {
+      "pull": "Menarik Athena + pengimbas",
+      "process": "Resolve sedang memproses",
+      "noise": "Gangguan dibuang",
+      "cases": "Kes disusun",
+      "approve": "Human approval",
+      "solved": "Findings resolved"
+    },
+    "thirdParty": "Pihak ketiga",
+    "thirdPartySub": "pengimbas milik anda",
+    "noise": {
+      "title": "Gangguan dibuang",
+      "duplicates": "<b>{count}</b> pendua",
+      "unreachable": "<b>{count}</b> tidak boleh dicapai",
+      "theoretical": "<b>{count}</b> teori"
+    },
+    "engineIdle": "Enjin korelasi",
+    "engineWork": "Memproses konteks",
+    "signals": {
+      "reachable": "Laluan boleh dicapai",
+      "exploit": "Eksploit dibuktikan",
+      "traffic": "Trafik langsung",
+      "owner": "Pemilik dipetakan"
+    },
+    "fixNote": "Contoh ilustrasi",
+    "fixTitle": "Apa yang perlu dibaiki dahulu",
+    "fixRows": {
+      "sqli": "SQL injection",
+      "bucket": "Storage bucket awam",
+      "bola": "BOLA pada objek pengguna"
+    },
+    "approveTitle": "Human approval",
+    "approveSub": "Review ranked work before fixes ship",
+    "approveWait": "Awaiting review",
+    "approveOk": "Approved",
+    "fixSolving": "Solving",
+    "fixFixed": "Resolved",
+    "fixResolved": "Resolved"
+  },
+  "severity": {
+    "critical": "Kritikal",
+    "high": "Tinggi"
+  },
+  "logos": {
+    "title": "Organisasi yang kami lindungi",
+    "sub": "Jenama yang mempercayai kami",
+    "aria": "Jenama pelanggan",
+    "connect": "Sambung",
+    "connectSub": "Alat sedia ada anda"
+  },
+  "problem": {
+    "eyebrow": "Masalahnya",
+    "title": "AppSec tenggelam<br></br>dalam isyaratnya sendiri.",
+    "lead": "Pengimbas anda menjalankan tugas mereka. Masalahnya, anda ada tujuh, masing-masing bercakap bahasa berbeza dan menulis ke papan pemuka berbeza. Datanya ada. Konteksnya tiada.",
+    "overload": {
+      "label": "Lambakan amaran",
+      "title": "Baris gilir tanpa keutamaan yang jelas",
+      "copy": "Penemuan pendua dan konteks yang hilang menyukarkan untuk membezakan isu yang boleh diambil tindakan daripada penemuan yang perlu disiasat."
+    },
+    "tools": {
+      "label": "Alat berasingan",
+      "title": "Konteks bertaburan merentas papan pemuka",
+      "copy": "Penemuan kod, runtime, API dan awan berada dalam alat berasingan. Membandingkan tahap keterukan dan konteksnya memerlukan kerja tambahan."
+    },
+    "manual": {
+      "label": "Triaj manual",
+      "title": "Masa dihabiskan untuk menghubungkan titik",
+      "copy": "Pasukan membandingkan penemuan, menyemak konteks dan menyelaras pemilikan sebelum dapat menentukan apa yang perlu dibaiki."
+    },
+    "pipeline": {
+      "scan": "Imbas",
+      "sort": "Isih",
+      "check": "Semak",
+      "route": "Hala",
+      "fix": "Baiki"
+    }
+  },
+  "compare": {
+    "eyebrow": "Sebelum & selepas",
+    "title": "Daripada tujuh papan pemuka<br></br><accent>kepada satu baris gilir berperingkat.</accent>",
+    "without": "Tanpa Axiler",
+    "oldTitle": "Setiap alat ada baris gilir.",
+    "oldStrong": "Baris gilir berasingan untuk disemak",
+    "oldSmall": "Merentas papan pemuka yang terputus",
+    "source": "Sumber",
+    "reviewStatus": "Status semakan",
+    "review": "Semak",
+    "oldPoints": {
+      "context": {
+        "title": "Tiada konteks dikongsi",
+        "copy": "Boleh dicapai atau tidak digunakan—penemuan kelihatan sama."
+      },
+      "triage": {
+        "title": "Triaj manual",
+        "copy": "Korelasi manual dalam hamparan melambatkan pembaikan."
+      },
+      "verify": {
+        "title": "Tiada pengesahan patch",
+        "copy": "Susulan manual untuk mengesahkan pembaikan."
+      }
+    },
+    "with": "Dengan Axiler",
+    "rank": {
+      "sqli": "SQL injection",
+      "bucket": "Bucket awam",
+      "bola": "BOLA"
+    },
+    "newPoints": {
+      "queue": {
+        "title": "Satu baris gilir mengikut keutamaan",
+        "copy": "Modul agentik menggabungkan konteks ke dalam satu senarai berperingkat, bukan ratusan amaran pendua"
+      },
+      "context": {
+        "title": "Konteks penuh bagi setiap penemuan",
+        "copy": "Laluan SAST, bukti eksploit DAST, probe langsung WAF dan pendedahan API dalam satu paparan"
+      },
+      "approval": {
+        "title": "Kelulusan human-in-the-loop",
+        "copy": "Konteks dikongsi disemak sebelum memasuki baris gilir yang diambil tindakan oleh pasukan anda"
+      },
+      "confirm": {
+        "title": "Ejen mengesahkan pembaikan",
+        "copy": "SAST, DAST dan WAF menguji semula selepas deploy dan menyegerak apabila kerentanan telah hilang"
+      }
+    }
+  },
+  "triage": {
+    "eyebrow": "Athena + Resolve",
+    "title": "Modul di sekeliling<br></br><accent>satu lapisan triaj.</accent>",
+    "lead": "Lima modul agentik Athena mengesan dan berkongsi konteks. Axiler Resolve mengkorelasikannya dengan pengimbas sedia ada anda, kemudian menyerahkan satu baris gilir berperingkat untuk diluluskan pasukan anda.",
+    "modulesLabel": "Athena · modul agentik",
+    "modules": {
+      "sast": {
+        "title": "Agentic Code Analysis",
+        "copy": "Merangkumi SAST, SCA, IaC, APK dan imej kontena, lalu berkongsi laluan berisiko dengan setiap ejen lain."
+      },
+      "dast": {
+        "title": "Agentic DAST",
+        "copy": "Menguji aplikasi langsung dan mengesahkan apa yang benar-benar boleh dieksploitasi."
+      },
+      "api": {
+        "title": "API Security",
+        "copy": "Memetakan pendedahan API untuk seluruh stack."
+      },
+      "waf": {
+        "title": "Agentic WAF",
+        "copy": "Memantau trafik serangan dan menyalurkan isyarat langsung ke Resolve."
+      },
+      "cloud": {
+        "title": "Agentic Cloud Security",
+        "copy": "Menanda postur awan dan aset yang terdedah kepada internet untuk baris gilir."
+      },
+      "thirdParty": {
+        "title": "Pengimbas pihak ketiga",
+        "copy": "Serap penemuan daripada alat yang sudah anda gunakan."
+      }
+    },
+    "core": "Triaj merentas konteks",
+    "human": {
+      "title": "Human-in-the-loop",
+      "copy": "Konteks dikongsi disemak sebelum memasuki baris gilir yang diambil tindakan oleh pasukan anda."
+    },
+    "queue": {
+      "title": "Satu baris gilir berperingkat",
+      "copy": "Penemuan berkorelasi dipaparkan sebagai satu senarai mengikut keutamaan."
+    }
+  },
+  "how": {
+    "eyebrow": "Cara ia berfungsi",
+    "title": "Ejen berkomunikasi.<br></br>Anda meluluskan. <accent>Kemudian baiki.</accent>",
+    "lead": "Modul agentik Athena mengesan dan berkongsi konteks. Axiler Resolve melakukan triaj merentas stack sedia ada anda dan menyampaikan satu baris gilir berperingkat untuk diambil tindakan.",
+    "step": "Langkah {index}",
+    "steps": {
+      "connect": {
+        "title": "Sambung",
+        "copy": "Sambungkan pengimbas sedia ada anda atau jalankan modul agentik Athena. Resolve membawa penemuan mereka ke dalam aliran kerja semakan bersama."
+      },
+      "sync": {
+        "title": "Ejen menyegerak",
+        "copy": "Modul agentik SAST, DAST, WAF, API dan awan berkongsi konteks dalam masa nyata. Kecacatan kod, pendedahan awan, probe langsung dan bukti eksploit pada laluan yang sama menjadi satu penemuan berkorelasi."
+      },
+      "rank": {
+        "title": "Lulus & susun",
+        "copy": "Resolve mengkorelasikan output ejen Athena dengan penemuan pihak ketiga. Wajaran aset yang dicadangkan disahkan atau diubah oleh pasukan anda, bersama kebolehgunaan eksploit dan kebolehcapaian."
+      },
+      "remediate": {
+        "title": "Remediasi",
+        "copy": "Halakan pembaikan kepada pasukan yang betul dengan konteks penuh merentas modul. Athena menjejak ujian semula dan mengesahkan apabila ejen bersetuju bahawa kerentanan telah hilang."
+      }
+    }
+  },
+  "workflows": {
+    "eyebrow": "Aliran kerja ejen",
+    "title": "Lima ejen. Satu baris gilir.<br></br><accent>Konteks penuh.</accent>",
+    "lead": "Ejen saling menyalurkan penemuan supaya setiap amaran membawa laluan kod, bukti eksploit, probe langsung dan konteks pendedahan."
+  },
+  "quotes": {
+    "eyebrow": "Kata pelanggan",
+    "title": "Pasukan yang melancarkan<br></br>dengan kurang gangguan."
+  },
+  "event": {
+    "booth": "Booth {booth}",
+    "details": "Lihat butiran acara",
+    "calendar": "Tambah ke kalendar",
+    "recap": "Imbasan acara",
+    "title": "Axiler di <accent>GovWare 2026</accent>",
+    "lead": "Pengasas kami di pentas, tiga hari perbualan bersama pemimpin keselamatan, dan detik-detik di Booth {booth}.",
+    "readRecap": "Baca imbasan"
+  },
+  "metrics": {
+    "eyebrow": "Agentic Code Analysis",
+    "title": "Fahami risikonya.<br></br>Semak langkah seterusnya.",
+    "copy": "Imbas kod sumber, kebergantungan, infrastruktur, pakej Android dan imej kontena dalam satu aliran kerja.",
+    "items": {
+      "sast": {
+        "title": "SAST",
+        "copy": "Semak penemuan kod sumber"
+      },
+      "sca": {
+        "title": "SCA",
+        "copy": "Periksa pakej yang terdedah"
+      },
+      "iac": {
+        "title": "IaC",
+        "copy": "Imbas infrastruktur sebagai kod"
+      },
+      "apk": {
+        "title": "APK",
+        "copy": "Imbas pakej aplikasi Android"
+      },
+      "image": {
+        "title": "Pengimbasan imej kontena",
+        "copy": "Imbas imej kontena untuk risiko yang diketahui"
+      }
+    }
+  },
+  "blog": {
+    "eyebrow": "Dari blog",
+    "title": "Penyelidikan AppSec<br></br>dan catatan lapangan.",
+    "lead": "Perspektif daripada pasukan penyelidikan Axiler tentang keselamatan agentik, AI ofensif dan maknanya bagi pihak pertahanan.",
+    "readMore": "Baca di Medium",
+    "allTitle": "Semua artikel",
+    "allCopy": "Nota penyelidikan, analisis insiden dan pemikiran produk."
+  },
+  "faq": {
+    "eyebrow": "Soalan Lazim",
+    "title": "Soalan, <accent>dijawab.</accent>",
+    "copy": "Tidak menemui apa yang anda perlukan? Tulis kepada <mail>sales@axiler.com</mail> dan pasukan kami akan membantu menjawab soalan anda."
+  },
+  "cta": {
+    "eyebrow": "Mari berbincang",
+    "title": "Sedia untuk menutup<br></br><accent>gelung?</accent>",
+    "copy": "Lihat Athena mengkorelasikan penemuan daripada stack sebenar anda dalam demo langsung 30 minit. Tiada slaid, hanya data anda.",
+    "bookDemo": "Tempah Demo",
+    "explore": "Terokai suite",
+    "proof": {
+      "demo": {
+        "title": "30 min",
+        "copy": "Demo langsung pada stack anda"
+      },
+      "review": {
+        "title": "Semakan",
+        "copy": "Penemuan kod dengan konteks"
+      },
+      "soc2": {
+        "title": "SOC 2",
+        "copy": "Diperakui Type II"
+      }
+    }
+  }
+}

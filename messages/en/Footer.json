@@ -1,0 +1,35 @@
+{
+  "home": "Axiler home",
+  "tagline": "The only agentic remediation engine that turns AppSec alerts into verified fixes.",
+  "bookDemo": "Book a Demo",
+  "columns": {
+    "product": {
+      "title": "Product",
+      "features": "Features",
+      "products": "Products",
+      "solutions": "Solutions",
+      "integrations": "Integrations",
+      "bookDemo": "Book a Demo"
+    },
+    "company": {
+      "title": "Company",
+      "about": "About Us",
+      "blog": "Blog",
+      "partners": "Partners",
+      "contact": "Contact"
+    },
+    "resources": {
+      "title": "Resources",
+      "blog": "AppSec Blog",
+      "howItWorks": "How Athena Works",
+      "govware": "GovWare 2026"
+    },
+    "legal": {
+      "title": "Legal",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service"
+    }
+  },
+  "compliant": "Compliant",
+  "copyright": "© 2026 Axiler, Inc. All rights reserved."
+}

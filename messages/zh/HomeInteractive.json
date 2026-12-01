@@ -1,0 +1,470 @@
+{
+  "faq": [
+    {
+      "q": "Athena 会取代我们现有的扫描器吗？",
+      "a": "不会。Athena 可与您现有的工具协同工作，包括 Snyk、Semgrep、SonarQube 和 GitHub GHAS。保留您的扫描器，并将它们的发现汇入共享工作流。"
+    },
+    {
+      "q": "智能体模块之间如何通信？",
+      "a": "Agentic Code Analysis、DAST、WAF、API 与云安全模块实时共享发现。当 SAST 标记出一条代码路径时，DAST 知道该测试哪里，WAF 知道该监视哪些流量，云智能体则标记暴露的资产。这些共享上下文经过人工审批，汇入一个排序队列。"
+    },
+    {
+      "q": "AI 优先级排序具体如何运作？",
+      "a": "Athena 综合 CVSS、漏洞利用预测、WAF 实时探测信号、DAST 利用证明、代码可达性以及您的业务上下文。一个从未被调用的库中的高危 CVE，得分会低于正被探测的公开 API 上的可达问题。"
+    },
+    {
+      "q": "什么是人机协同审批？",
+      "a": "关联后的发现进入排序队列之前，您的团队会审查来自所有智能体的合并上下文。自动化负责提议，人来审批。哪些问题被优先处理、分派给谁，始终由您掌控。"
+    },
+    {
+      "q": "部署需要多长时间？",
+      "a": "大多数团队在连接第一个工具后 30 分钟内即可看到首批关联发现。完整部署智能体模块与集成，通常不到一天。"
+    },
+    {
+      "q": "Athena 会存储我们的源代码吗？",
+      "a": "不会。Athena 只处理发现的元数据：文件路径、漏洞类型和严重性，而非您的源代码。数据在静态存储和传输过程中均已加密。我们已通过 SOC 2 Type II 认证。"
+    }
+  ],
+  "workflow": {
+    "aria": "智能体工作流",
+    "detailsAria": "{label}详情",
+    "note": "示例说明",
+    "tabs": {
+      "shared": {
+        "label": "共享上下文",
+        "points": {
+          "picture": {
+            "title": "一个发现，全貌尽览",
+            "copy": "SAST 标记代码路径，DAST 证明可利用，WAF 展示实时探测，云智能体揭示暴露资产。Resolve 将其合并为一个关联条目。",
+            "example": {
+              "title": "POST /api/orders 存在 SQL 注入",
+              "badge": "严重",
+              "left": {
+                "label": "CVSS",
+                "value": "7.2"
+              },
+              "right": {
+                "label": "Resolve 排名",
+                "value": "第 1 / 847"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "可达路径",
+                  "detail": "orders/service.ts:142 → db.query()",
+                  "chip": "已确认"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "已验证可利用",
+                  "detail": "Payload ' OR 1=1 -- 返回 2,401 行",
+                  "chip": "已验证"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "正在被探测",
+                  "detail": "过去一小时来自 37 个 IP 的 1,284 次请求",
+                  "chip": "活跃"
+                },
+                "cloud": {
+                  "agent": "云",
+                  "title": "面向互联网",
+                  "detail": "ALB orders-prod · 公有子网",
+                  "chip": "活跃"
+                }
+              },
+              "status": "待人工审批",
+              "cta": "审批并分派"
+            }
+          },
+          "ranked": {
+            "title": "按当下最重要的因素排序",
+            "copy": "CVSS 只是起点，不是答案。排序会综合考量可达性、活跃流量、利用证明以及智能体已掌握的信息。",
+            "example": {
+              "title": "为何排在 847 项中的第 1 位",
+              "badge": "已排序",
+              "left": {
+                "label": "CVSS",
+                "value": "7.2"
+              },
+              "right": {
+                "label": "Resolve 排名",
+                "value": "第 1 / 847"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "生产环境可达",
+                  "detail": "由订单结账路径调用",
+                  "chip": "已加权"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "附带利用证明",
+                  "detail": "Payload 返回 2,401 行",
+                  "chip": "已加权"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "当前存在实时流量",
+                  "detail": "过去一小时 1,284 次探测",
+                  "chip": "已加权"
+                },
+                "risk": {
+                  "agent": "风险",
+                  "title": "CVSS 不等于排名",
+                  "detail": "7.2 分因可达且正被探测而排第 1",
+                  "chip": "当前"
+                }
+              },
+              "status": "基于共享上下文排序",
+              "cta": "查看排序因素"
+            }
+          },
+          "trusted": {
+            "title": "各团队都信赖的同一份清单",
+            "copy": "不必再核对七个仪表盘。工程、AppSec 和运维团队基于同一个排序队列、同样的证据协同行动。",
+            "example": {
+              "title": "优先修复项",
+              "badge": "队列",
+              "left": {
+                "label": "待处理项",
+                "value": "12"
+              },
+              "right": {
+                "label": "当前条目",
+                "value": "#1"
+              },
+              "rows": {
+                "q1": {
+                  "agent": "01",
+                  "title": "SQL 注入 · /api/orders",
+                  "detail": "支付工程团队 · 附带完整智能体上下文",
+                  "chip": "下一项"
+                },
+                "q2": {
+                  "agent": "02",
+                  "title": "公开存储桶",
+                  "detail": "云 + WAF 上下文 · s3://billing-exports",
+                  "chip": "排队中"
+                },
+                "q3": {
+                  "agent": "03",
+                  "title": "用户对象 BOLA",
+                  "detail": "API + DAST 上下文 · GET /v2/users/{id}",
+                  "chip": "排队中"
+                },
+                "team": {
+                  "agent": "团队",
+                  "title": "AppSec 与工程共用一份清单",
+                  "detail": "不再有独立的 SAST、DAST 或 WAF 队列",
+                  "chip": "共享"
+                }
+              },
+              "status": "一个排序队列",
+              "cta": "打开队列"
+            }
+          }
+        }
+      },
+      "modules": {
+        "label": "智能体模块",
+        "points": {
+          "agents": {
+            "title": "五个智能体，聚焦同一路径",
+            "copy": "SAST、DAST、WAF、API 与云模块同时关注同一个问题，每个智能体补充只有它能看到的上下文。",
+            "example": {
+              "title": "正在监视 POST /api/orders 的智能体",
+              "badge": "5 个智能体",
+              "left": {
+                "label": "智能体",
+                "value": "5 / 5"
+              },
+              "right": {
+                "label": "路径",
+                "value": "1"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "共享了代码路径",
+                  "detail": "orders/service.ts:142 → db.query()",
+                  "chip": "在路径上"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "附加了利用证明",
+                  "detail": "Payload ' OR 1=1 -- 返回 2,401 行",
+                  "chip": "在路径上"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "附加了实时探测",
+                  "detail": "过去一小时来自 37 个 IP 的 1,284 次请求",
+                  "chip": "在路径上"
+                },
+                "api": {
+                  "agent": "API",
+                  "title": "映射了该端点",
+                  "detail": "POST /api/orders · 公开 OpenAPI 路由",
+                  "chip": "在路径上"
+                }
+              },
+              "status": "五个智能体，一条路径",
+              "cta": "查看智能体地图"
+            }
+          },
+          "realtime": {
+            "title": "上下文实时流转",
+            "copy": "当 SAST 标记出可达查询时，DAST 知道在哪里验证利用，WAF 监视实时流量，云智能体标记暴露的资产。",
+            "example": {
+              "title": "POST /api/orders 的交接过程",
+              "badge": "实时",
+              "left": {
+                "label": "上次传递",
+                "value": "4 秒前"
+              },
+              "right": {
+                "label": "下一站",
+                "value": "云"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "标记了可达查询",
+                  "detail": "4 秒前将路径传给 DAST",
+                  "chip": "已发送"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "验证了漏洞利用",
+                  "detail": "将 Payload 传给 WAF",
+                  "chip": "已发送"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "匹配到实时探测",
+                  "detail": "将流量信息传给云智能体",
+                  "chip": "已发送"
+                },
+                "cloud": {
+                  "agent": "云",
+                  "title": "正在检查暴露面",
+                  "detail": "ALB orders-prod · 公有子网",
+                  "chip": "当前"
+                }
+              },
+              "status": "智能体正在传递上下文",
+              "cta": "查看实时同步"
+            }
+          },
+          "merged": {
+            "title": "送达之前已完成合并",
+            "copy": "Resolve 将这些信号关联为一个条目。您无需拼接五个仪表盘来判断发现是否真实。",
+            "example": {
+              "title": "五个信号，一个发现",
+              "badge": "已合并",
+              "left": {
+                "label": "输入信号",
+                "value": "5"
+              },
+              "right": {
+                "label": "输出条目",
+                "value": "1"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "已包含代码路径",
+                  "detail": "orders/service.ts:142 → db.query()",
+                  "chip": "已合并"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "已包含利用证明",
+                  "detail": "Payload 返回 2,401 行",
+                  "chip": "已合并"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "已包含实时探测",
+                  "detail": "过去一小时 1,284 次请求",
+                  "chip": "已合并"
+                },
+                "cloud": {
+                  "agent": "云",
+                  "title": "已包含暴露面",
+                  "detail": "面向互联网的 ALB orders-prod",
+                  "chip": "已合并"
+                }
+              },
+              "status": "一个关联条目",
+              "cta": "打开发现"
+            }
+          }
+        }
+      },
+      "approval": {
+        "label": "人工审批",
+        "points": {
+          "review": {
+            "title": "排序之前由您审查",
+            "copy": "先汇集共享上下文。在您这边有人审查之前，任何内容都不会进入团队处理的队列。",
+            "example": {
+              "title": "POST /api/orders 存在 SQL 注入",
+              "badge": "待处理",
+              "left": {
+                "label": "建议排名",
+                "value": "第 1 / 847"
+              },
+              "right": {
+                "label": "审查人",
+                "value": "AppSec"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "已确认可达路径",
+                  "detail": "orders/service.ts:142 → db.query()",
+                  "chip": "就绪"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "附带利用证明",
+                  "detail": "Payload ' OR 1=1 -- 返回 2,401 行",
+                  "chip": "就绪"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "附带实时探测",
+                  "detail": "来自 37 个 IP 的 1,284 次请求",
+                  "chip": "就绪"
+                },
+                "gate": {
+                  "agent": "关卡",
+                  "title": "等待人工审查",
+                  "detail": "尚未进入排序队列",
+                  "chip": "暂缓"
+                }
+              },
+              "status": "待人工审批",
+              "cta": "审查发现"
+            }
+          },
+          "override": {
+            "title": "需要时可手动调整",
+            "copy": "Resolve 根据可利用性与可达性建议资产权重。您的团队可在分派前核验或修改该权重。",
+            "example": {
+              "title": "/api/orders 的建议权重",
+              "badge": "调整",
+              "left": {
+                "label": "建议",
+                "value": "严重"
+              },
+              "right": {
+                "label": "您的决定",
+                "value": "编辑"
+              },
+              "rows": {
+                "risk": {
+                  "agent": "风险",
+                  "title": "建议排名第 1",
+                  "detail": "可达、已被利用、面向互联网",
+                  "chip": "核验"
+                },
+                "asset": {
+                  "agent": "资产",
+                  "title": "支付 API 权重",
+                  "detail": "建议为高 · 可调低或调高",
+                  "chip": "编辑"
+                },
+                "sast": {
+                  "agent": "SAST",
+                  "title": "证据始终保留",
+                  "detail": "调整不会丢失智能体上下文",
+                  "chip": "保留"
+                },
+                "owner": {
+                  "agent": "负责人",
+                  "title": "仍分派给支付工程团队",
+                  "detail": "除非您选择其他团队",
+                  "chip": "保留"
+                }
+              },
+              "status": "权重由您确认",
+              "cta": "调整权重"
+            }
+          },
+          "route": {
+            "title": "审批后发送给负责人",
+            "copy": "一经审批，同样的证据即发送给能修复它的团队。变更上线后，Athena 会跟踪复测。",
+            "example": {
+              "title": "将 SQL 注入分派给支付工程团队",
+              "badge": "审批",
+              "left": {
+                "label": "审批后队列",
+                "value": "#1"
+              },
+              "right": {
+                "label": "负责人",
+                "value": "支付"
+              },
+              "rows": {
+                "owner": {
+                  "agent": "负责人",
+                  "title": "支付工程团队",
+                  "detail": "orders-api 服务 · 建议处理人",
+                  "chip": "分配"
+                },
+                "sast": {
+                  "agent": "SAST",
+                  "title": "附带完整上下文",
+                  "detail": "路径、利用证明与实时探测一并发送",
+                  "chip": "已包含"
+                },
+                "retest": {
+                  "agent": "复测",
+                  "title": "部署后由智能体确认",
+                  "detail": "SAST、DAST 与 WAF 复测同一路径",
+                  "chip": "排队中"
+                },
+                "gate": {
+                  "agent": "关卡",
+                  "title": "已由 AppSec 审批",
+                  "detail": "进入团队处理的排序队列",
+                  "chip": "下一项"
+                }
+              },
+              "status": "可审批并分派",
+              "cta": "审批并分派"
+            }
+          }
+        }
+      }
+    }
+  },
+  "quotes": {
+    "previous": "上一条评价",
+    "next": "下一条评价",
+    "items": [
+      {
+        "quote": "Athena 帮我们拨开了噪音。团队不再在各自独立的 SAST 和 WAF 仪表盘之间追逐告警，而是基于一个已附带完整上下文的排序队列开展工作。",
+        "initials": "SG",
+        "role": "CEO",
+        "company": "Skilledin Green"
+      },
+      {
+        "quote": "Axiler 团队帮助我们连接了现有扫描器，第一天就看到了关联后的发现。我们花在电子表格上的时间更少了，更多时间用来修复真正重要的问题。",
+        "initials": "AP",
+        "role": "董事总经理",
+        "company": "aamarPay"
+      },
+      {
+        "quote": "Axiler 帮助我们更快地弥补安全缺口。漏洞的优先级基于利用证明和实时流量上下文，而不仅仅是孤立的 CVSS 分数。",
+        "initials": "RP",
+        "role": "IT 负责人",
+        "company": "Renata PLC"
+      }
+    ]
+  }
+}

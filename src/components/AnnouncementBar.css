@@ -1,0 +1,238 @@
+/* Global announcement bar, pinned above the nav */
+:root {
+  --announce-h: 0px;
+}
+
+:root:not([data-announce-hidden]):has(.announce-bar) {
+  --announce-h: 40px;
+}
+
+:root[data-announce-hidden] .announce-bar {
+  display: none;
+}
+
+html {
+  scroll-padding-top: var(--announce-h);
+}
+
+.announce-bar {
+  position: relative;
+  z-index: 1;
+  height: var(--announce-h);
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(ellipse 40% 140% at 50% 0%, rgba(79, 168, 216, 0.28), transparent 70%),
+    linear-gradient(90deg, #121a45 0%, var(--navy) 35%, var(--navy-2) 65%, #121a45 100%);
+  border-bottom: 1px solid rgba(125, 200, 232, 0.18);
+  --selection-bg: rgba(79, 168, 216, 0.55);
+  --selection-color: #ffffff;
+}
+
+.announce-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+.announce-bar__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.announce-bar__content {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.86);
+  white-space: nowrap;
+}
+
+.announce-bar__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sky-2);
+  background: rgba(79, 168, 216, 0.14);
+  border: 1px solid rgba(125, 200, 232, 0.32);
+}
+
+.announce-bar__pulse {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sky-2);
+}
+
+.announce-bar__pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--sky-2);
+  animation: announce-pulse 1.8s ease-out infinite;
+}
+
+@keyframes announce-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.announce-bar__message {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #fff;
+  font-weight: 600;
+}
+
+.announce-bar__message--short {
+  display: none;
+}
+
+.announce-bar__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding-left: 14px;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.announce-bar__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--sky-2);
+  transition: gap 0.18s ease, color 0.18s ease;
+}
+
+.announce-bar__content:hover .announce-bar__cta {
+  gap: 7px;
+  color: #fff;
+}
+
+.announce-bar__content:focus-visible {
+  outline: 2px solid var(--sky-2);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.announce-bar__close {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.announce-bar__close:hover,
+.announce-bar__close:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+@media (max-width: 1024px) {
+  .announce-bar__meta {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .announce-bar__message--full {
+    display: none;
+  }
+
+  .announce-bar__message--short {
+    display: inline;
+  }
+}
+
+@media (max-width: 768px) {
+  :root:not([data-announce-hidden]):has(.announce-bar) {
+    --announce-h: 38px;
+  }
+
+  .announce-bar__inner {
+    justify-content: flex-start;
+    padding: 0 44px 0 16px;
+  }
+
+  .announce-bar__content {
+    gap: 10px;
+    font-size: 12.5px;
+  }
+
+  .announce-bar__cta {
+    margin-left: auto;
+  }
+
+  .announce-bar__close {
+    right: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .announce-bar__label {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+
+  .announce-bar__cta {
+    font-size: 0;
+    gap: 0;
+  }
+
+  .announce-bar__cta svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announce-bar__pulse::after {
+    animation: none;
+  }
+}

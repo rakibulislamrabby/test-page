@@ -1,0 +1,39 @@
+{
+  "title": "Cookies & privacy",
+  "badge": "GDPR",
+  "text": "We use essential cookies to run axiler.com. With your permission, we also use optional cookies for analytics and marketing. See our <link>Privacy Policy</link>.",
+  "acceptAll": "Accept all",
+  "rejectOptional": "Reject optional",
+  "manage": "Manage preferences",
+  "prefsTitle": "Cookie preferences",
+  "prefsText": "Turn optional cookies on or off, then click <strong>Save preferences</strong>. Essential cookies stay on because the site cannot work without them.",
+  "required": "Required",
+  "optional": "Optional",
+  "examples": "Examples: {examples}",
+  "alwaysOnAria": "Essential cookies are always enabled",
+  "alwaysOn": "Always on",
+  "on": "On",
+  "off": "Off",
+  "toggleAria": "{label} cookies, currently {state}",
+  "stateOn": "on",
+  "stateOff": "off",
+  "save": "Save preferences",
+  "back": "Back",
+  "categories": {
+    "essential": {
+      "label": "Essential",
+      "description": "Required for the site to work. Includes security, load balancing, and remembering your cookie choice.",
+      "examples": "Session, consent storage"
+    },
+    "analytics": {
+      "label": "Analytics",
+      "description": "Helps us see which pages people visit and how the site performs so we can improve it.",
+      "examples": "Page views, traffic sources"
+    },
+    "marketing": {
+      "label": "Marketing",
+      "description": "Used to measure campaigns and show relevant outreach. We do not sell your data.",
+      "examples": "Campaign attribution, ad performance"
+    }
+  }
+}

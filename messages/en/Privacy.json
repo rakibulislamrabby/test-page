@@ -1,0 +1,169 @@
+{
+  "intro": "Axiler (\"Axiler\", \"we\", \"our\", or \"us\") operates the Athena AppSec Suite and Axiler Resolve triage platform. We respect your privacy and are committed to protecting personal information in line with GDPR and recognized security standards.",
+  "summary": "<strong>Summary:</strong> We process account and contact data to run our website and platform. For Athena customers, we primarily process security findings metadata, not your source code. We do not sell personal data. You can exercise your privacy rights at any time. Axiler maintains SOC 2 Type II, ISO/IEC 27001, and GDPR-aligned controls.",
+  "onThisPage": "On this page",
+  "needHelp": "Need help?",
+  "termsLink": "Terms and Conditions →",
+  "sections": {
+    "scope": "1. Scope of This Privacy Policy",
+    "who-we-are": "2. Who We Are",
+    "information-we-collect": "3. Information We Collect",
+    "platform-data": "4. Athena and Resolve Platform Data",
+    "cookies": "5. Cookies and Tracking Technologies",
+    "legal-basis": "6. Legal Basis for Processing",
+    "how-we-use": "7. How We Use Information",
+    "data-sharing": "8. Data Sharing and Subprocessors",
+    "international-transfers": "9. International Data Transfers",
+    "data-retention": "10. Data Retention",
+    "security-compliance": "11. Security and Compliance",
+    "rights": "12. Your Privacy Rights",
+    "children": "13. Children's Privacy",
+    "changes": "14. Changes to This Privacy Policy",
+    "contact": "15. Contact Information"
+  },
+  "scope": {
+    "lead": "This Privacy Policy explains how we collect, use, store, and protect information when you:",
+    "items": [
+      "Visit axiler.com and related marketing pages",
+      "Book a demo, contact sales, or apply as a partner",
+      "Subscribe to or use Athena, Axiler Resolve, and related AppSec Suite services",
+      "Interact with integrations connected to your Athena workspace"
+    ],
+    "alongside": "This policy applies alongside our <link>Terms and Conditions</link> and any data processing agreement executed for enterprise customers."
+  },
+  "whoWeAre": {
+    "provides": "{legalName} (\"Axiler\") provides the AppSec Suite: Athena agentic modules (WAF, SAST, DAST, API Security, and Cloud Security) plus Axiler Resolve for ingestion, correlation, and ranked remediation.",
+    "roles": "For website and account data, Axiler typically acts as a data controller. For security findings and customer content processed on your behalf inside Athena, Axiler typically acts as a data processor under your instructions and applicable agreements.",
+    "inquiries": "Privacy inquiries: <mail>{email}</mail>"
+  },
+  "collect": {
+    "providedTitle": "Information you provide",
+    "providedItems": [
+      "Name, work email, company, job title, and phone number",
+      "Demo booking details and messages you send through forms or email",
+      "Account credentials and workspace configuration for Athena and Resolve",
+      "Billing and procurement details processed through our payment providers"
+    ],
+    "automaticTitle": "Information collected automatically",
+    "automaticItems": [
+      "IP address, browser type, device identifiers, and general location",
+      "Pages visited, referral URLs, and interaction events on our website",
+      "Security logs, audit events, and API usage telemetry for platform operations"
+    ],
+    "thirdPartyTitle": "Information from third-party tools you connect",
+    "thirdPartyItems": [
+      "Findings metadata from scanners and security tools (for example Snyk, Semgrep, SonarQube, GitHub, cloud providers, and WAF logs)",
+      "Integration configuration required to correlate and prioritize findings"
+    ]
+  },
+  "platform": {
+    "intro": "Athena is designed for application security teams. Axiler Resolve triages findings from your existing stack into one ranked queue with shared agent context and human-in-the-loop approval.",
+    "processTitle": "What we process in the platform",
+    "processItems": [
+      "Security findings metadata: severity, vulnerability type, file paths, line numbers, asset identifiers, and correlation context",
+      "Runtime signals, API inventory metadata, and cloud posture findings",
+      "Remediation status, approval actions, and audit history inside your workspace"
+    ],
+    "notCollectTitle": "What we do not intend to collect as part of standard platform operation",
+    "notCollectItems": [
+      "Full source code repositories for storage or training on your proprietary code",
+      "Raw HTTP request or response payloads from your production traffic",
+      "End-user PII from your customer applications unless explicitly configured by you",
+      "Secrets, credentials, or private keys from your repositories"
+    ],
+    "control": "Customer administrators control integrations, retention settings, and user access within their workspace."
+  },
+  "cookies": {
+    "lead": "We use cookies and similar technologies to:",
+    "items": [
+      "Operate essential website and session functionality",
+      "Remember cookie consent choices",
+      "Measure site performance and improve content when you opt in",
+      "Support marketing attribution when you opt in"
+    ],
+    "banner": "When you first visit our site, a cookie banner lets you accept all cookies, reject non-essential cookies, or manage preferences for analytics and marketing cookies. Essential cookies remain active because they are required for security and core functionality.",
+    "browser": "You can also control cookies through your browser settings. Disabling essential cookies may affect site functionality."
+  },
+  "legalBasis": {
+    "lead": "Under GDPR, we rely on the following legal bases:",
+    "pills": ["Contract", "Legitimate interest", "Consent"],
+    "items": {
+      "contract": "<strong>Contract:</strong> To provide Athena, Resolve, support, and billing",
+      "legitimateInterest": "<strong>Legitimate interest:</strong> To secure our services, prevent abuse, and improve the platform",
+      "consent": "<strong>Consent:</strong> For optional analytics, marketing cookies, and certain communications where required",
+      "legalObligation": "<strong>Legal obligation:</strong> Where retention or disclosure is required by law"
+    }
+  },
+  "howWeUse": {
+    "lead": "We use personal and platform data to:",
+    "items": [
+      "Deliver and maintain the AppSec Suite and customer support",
+      "Ingest, correlate, and prioritize security findings through Resolve",
+      "Enable agentic modules to share context across WAF, SAST, DAST, API, and cloud",
+      "Send service announcements, security advisories, and account notifications",
+      "Respond to demo requests, sales inquiries, and partner applications",
+      "Monitor platform reliability, detect abuse, and improve product quality",
+      "Comply with legal, regulatory, and contractual obligations"
+    ],
+    "noSale": "We do not sell personal information."
+  },
+  "sharing": {
+    "lead": "We may share information with:",
+    "items": [
+      "Infrastructure and hosting providers that help us operate Athena and our website",
+      "Payment processors for billing and subscription management",
+      "Support, analytics, and communication tools used under contract",
+      "Professional advisers or authorities when required by law"
+    ],
+    "subprocessors": "Subprocessors are bound by confidentiality and data protection obligations appropriate to the services they provide. Enterprise customers may request subprocessor details as part of their agreement.",
+    "noSale": "We do not sell or rent personal data to third parties for their marketing."
+  },
+  "transfers": {
+    "locations": "Axiler may process data in the United Kingdom, European Economic Area, United States, and other countries where we or our subprocessors operate.",
+    "safeguards": "When personal data is transferred outside the UK or EEA, we implement appropriate safeguards such as Standard Contractual Clauses, UK International Data Transfer Agreements, or other mechanisms recognized under applicable law."
+  },
+  "retention": {
+    "lead": "We retain information only as long as necessary for the purposes described above:",
+    "items": [
+      "Account and billing records: for the subscription term and a limited period after closure",
+      "Security findings metadata: according to workspace retention settings and contract terms",
+      "Marketing and demo inquiries: until the inquiry is resolved or you opt out",
+      "Cookie consent records: as required to demonstrate compliance",
+      "Logs and audit data: for security, troubleshooting, and compliance needs"
+    ],
+    "deletion": "You may request deletion subject to legal, security, and contractual retention requirements."
+  },
+  "security": {
+    "lead": "We maintain a security program designed to protect personal data and customer platform data, including:",
+    "items": [
+      "Encryption in transit (TLS) and encryption at rest for stored data",
+      "Role-based access controls, least privilege, and audit logging",
+      "Vulnerability management, monitoring, and incident response procedures",
+      "Employee training and background checks where appropriate",
+      "Regular review of subprocessors and security controls"
+    ],
+    "frameworksLead": "Axiler aligns with recognized frameworks and certifications, including:",
+    "frameworks": {
+      "soc2": "<strong>SOC 2 Type II:</strong> Independent attestation of security, availability, and confidentiality controls",
+      "iso": "<strong>ISO/IEC 27001:</strong> Information security management system practices",
+      "gdpr": "<strong>GDPR:</strong> Privacy by design, data subject rights, and processor obligations for customer data"
+    },
+    "disclaimer": "No method of transmission or storage is completely secure. If you believe your account has been compromised, contact us immediately."
+  },
+  "rights": {
+    "overview": "Depending on your location, you may have the right to access, correct, delete, restrict, or object to certain processing, and to data portability.",
+    "complaint": "EU and UK residents may also have the right to lodge a complaint with a supervisory authority.",
+    "exercise": "To exercise your rights, email <mail>{email}</mail>. We respond within the timelines required by applicable law, typically within 30 days."
+  },
+  "children": {
+    "body": "Our services are intended for business and professional use. We do not knowingly collect personal information from children under 16. If you believe a child has provided us personal data, contact us and we will take appropriate steps to delete it."
+  },
+  "changes": {
+    "body": "We may update this Privacy Policy to reflect product, legal, or operational changes. Material updates will be posted on this page with a revised \"Last Updated\" date. Continued use of our services after changes become effective constitutes acceptance where permitted by law."
+  },
+  "contact": {
+    "title": "Axiler Privacy Team",
+    "email": "Email: <mail>{email}</mail>",
+    "website": "Website: <link>{website}</link>"
+  }
+}

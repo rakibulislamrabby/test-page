@@ -1,0 +1,12 @@
+{
+  "kicker": "Agent",
+  "dashboard": "Dashboard",
+  "flowTag": "{product} · Flow",
+  "featureTag": "{product} · {feature}",
+  "capabilities": "Capabilities",
+  "whatItDoes": "What {product} does",
+  "blocked": "Blocked",
+  "allowed": "Allowed",
+  "triage": "Triage",
+  "ctaSubtext": "See it on your stack in a 30-minute live demo. No slides, just your data."
+}

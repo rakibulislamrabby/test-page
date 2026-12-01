@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "title": "Blog",
+    "description": "AppSec research, product updates, and field notes from the Athena and Axiler team."
+  },
+  "hero": {
+    "kicker": "Blog",
+    "kickerSub": "Research & field notes",
+    "title": "The Axiler",
+    "titleEmphasis": " Blog.",
+    "sub": "AppSec research, product updates, and field notes from the Athena and Axiler team on Medium.",
+    "follow": "Follow on Medium",
+    "bookDemo": "Book a demo"
+  },
+  "latest": "Latest",
+  "readOnMedium": "Read on Medium",
+  "empty": {
+    "copy": "Posts are loading from Medium. Visit our publication directly while we sync the latest articles.",
+    "open": "Open axilerblog.medium.com"
+  }
+}

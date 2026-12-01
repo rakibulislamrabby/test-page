@@ -1,0 +1,40 @@
+{
+  "metaTitle": "{name} solution",
+  "kicker": "Solutions",
+  "shiftLabel": "What changes with {name}",
+  "without": "Without {name}",
+  "with": "With {name}",
+  "challenge": {
+    "eyebrow": "The problem",
+    "title": "What gets in<br></br><span>the way today.</span>",
+    "lead": "Three gaps {name} is built to close."
+  },
+  "steps": {
+    "eyebrow": "How it works",
+    "title": "From signal<br></br><span>to a safe fix.</span>"
+  },
+  "capabilities": {
+    "eyebrow": "Capabilities",
+    "title": "Everything you need,<br></br><span>in one agent.</span>",
+    "lead": "{name} shares context with every other Athena module and Axiler Resolve.",
+    "flowTag": "{name} · Flow"
+  },
+  "roles": {
+    "eyebrow": "Who it's for",
+    "title": "Built for the teams<br></br><span>that own the risk.</span>",
+    "lead": "Every team sees the same finding, with the context their job needs."
+  },
+  "related": {
+    "eyebrow": "Better together",
+    "title": "One shared context<br></br><span>across every module.</span>",
+    "lead": "Every Athena agent and Axiler Resolve feed the same ranked queue. Explore the rest of the suite."
+  },
+  "cta": {
+    "title": "See {name}<br></br><span>on your stack.</span>",
+    "copy": "A 30-minute live demo with your own traffic, code, or cloud. No slides, just your data.",
+    "queue": {
+      "title": "1 queue",
+      "copy": "Shared with every module"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "kicker": "Ejen",
+  "dashboard": "Papan pemuka",
+  "flowTag": "{product} · Aliran",
+  "featureTag": "{product} · {feature}",
+  "capabilities": "Keupayaan",
+  "whatItDoes": "Apa yang {product} lakukan",
+  "blocked": "Disekat",
+  "allowed": "Dibenarkan",
+  "triage": "Triaj",
+  "ctaSubtext": "Lihat pada stack anda dalam demo langsung 30 minit. Tiada slaid, hanya data anda."
+}

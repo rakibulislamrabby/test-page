@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "title": "预约演示",
+    "description": "预约 AppSec Suite 实时演示，在您的技术栈上体验 Athena 智能体模块与 Axiler Resolve。工作日我们通常在 30 分钟内回复。"
+  },
+  "hero": {
+    "kickerTag": "演示",
+    "kicker": "与我们的团队聊聊您的技术栈",
+    "title": "体验 Athena",
+    "titleAccent": "运行在您的技术栈上。",
+    "sub": "预约 AppSec Suite 实时演示，在您的技术栈上体验 Athena 智能体模块与 Axiler Resolve。没有幻灯片，只有您的数据。",
+    "points": [
+      {
+        "title": "您技术栈上的 Athena 智能体",
+        "body": "WAF、SAST、DAST、API 与云模块实时共享上下文。"
+      },
+      {
+        "title": "Resolve 的排序队列",
+        "body": "来自现有扫描器的关联发现，按重要程度排序。"
+      },
+      {
+        "title": "人工审批工作流",
+        "body": "团队如何在任何内容上线前核验上下文。"
+      }
+    ]
+  },
+  "card": {
+    "title": "与我们的团队交流",
+    "subtitle": "请提供一些信息，方便团队提前准备。",
+    "iframeTitle": "预约 Axiler 演示",
+    "foot": "30 分钟 · 新加坡时间",
+    "openNewTab": "在新标签页中打开",
+    "loading": "正在加载预约日历…"
+  },
+  "expect": {
+    "eyebrow": "演示内容",
+    "title": "围绕<span>您的技术栈</span>量身定制的演示。",
+    "quote": "“Athena 帮我们拨开了噪音。团队不再在各自独立的 SAST 和 WAF 仪表盘之间追逐告警，而是基于一个已附带完整上下文的排序队列开展工作。”",
+    "walkthrough": "实时定制化演示",
+    "connect": "连接",
+    "integrations": "直接集成，无需推倒重来"
+  },
+  "scheduler": {
+    "timeZoneShort": "SGT",
+    "loading": "正在加载可预约时间…",
+    "prevMonth": "上个月",
+    "nextMonth": "下个月",
+    "noSlotsMonth": "本月没有可预约时间，请查看下个月。",
+    "noSlotsDay": "这一天已没有可预约时间。",
+    "booked": "已预约",
+    "pickDay": "请选择日期和时间",
+    "confirm": "确认 {when}",
+    "detailsTitle": "您的信息",
+    "selectOption": "-- 请选择 --",
+    "answerPlaceholder": "在此输入您的回答",
+    "moreTitle": "补充信息",
+    "stepOf": "第 {current} 步，共 {total} 步",
+    "next": "下一步",
+    "back": "返回",
+    "changeTime": "更改时间",
+    "name": "姓名",
+    "email": "工作邮箱",
+    "phone": "电话",
+    "notes": "还有什么需要我们了解的吗？",
+    "optional": "（选填）",
+    "required": "必填",
+    "invalidEmail": "请输入有效的邮箱地址",
+    "invalidPhone": "请输入所选国家/地区的手机号码",
+    "invalidName": "请输入有效的姓名",
+    "invalidCompany": "请输入有效的公司名称",
+    "invalidJobTitle": "请输入有效的职位名称",
+    "invalidField": "请检查此项回答",
+    "submit": "预约会议",
+    "submitting": "正在预约…",
+    "doneTitle": "预约成功",
+    "doneBody": "日历邀请已发送至 {email}。",
+    "joinTeams": "加入会议",
+    "loadError": "无法加载日历。",
+    "submitError": "无法完成预约，请重试。",
+    "slotTaken": "该时间刚刚被预约，请选择其他时间。",
+    "retry": "重试",
+    "maintenance": "预约功能维护中。",
+    "verifying": "验证中…",
+    "captchaHint": "请先完成上方验证，然后继续。",
+    "captchaFailed": "无法验证您的身份，请重试。"
+  },
+  "intake": {
+    "personalTitle": "个人信息",
+    "companyTitle": "公司信息",
+    "requirementsTitle": "您的需求",
+    "fullName": "姓名",
+    "businessEmail": "企业邮箱",
+    "mobile": "手机号码",
+    "country": "国家/地区",
+    "companyName": "公司名称",
+    "jobTitle": "职务",
+    "developers": "贵组织的软件开发人员数量",
+    "devZero": "零",
+    "dev101": "101 及以上",
+    "audience": "您是合作伙伴还是最终用户？",
+    "partner": "合作伙伴",
+    "endUser": "最终用户",
+    "products": "您最感兴趣的 Axiler 产品是？",
+    "productApplication": "应用保护",
+    "productCloud": "云合规与安全",
+    "productPlatform": "云原生安全平台",
+    "expectations": "您对本次通话有哪些期待？",
+    "expectationsPlaceholder": "请告诉我们您希望在通话中讨论或了解的内容。",
+    "countrySearch": "搜索国家/地区",
+    "countrySearchEmpty": "未找到国家/地区",
+    "businessEmailError": "须为企业邮箱",
+    "thanksTitle": "谢谢",
+    "thanks": "感谢您对 Axiler 的关注。我们的团队将审核您的请求并与您联系。"
+  }
+}

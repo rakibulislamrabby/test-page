@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "title": "Schedule a Demo",
+    "description": "Book a live demo of the AppSec Suite. See Athena agentic modules and Axiler Resolve on your stack. We typically reply in under 30 minutes on business days."
+  },
+  "hero": {
+    "kickerTag": "Demo",
+    "kicker": "Talk to our team about your stack",
+    "title": "See Athena",
+    "titleAccent": "on your stack.",
+    "sub": "Book a live demo of the AppSec Suite. See Athena agentic modules and Axiler Resolve on your stack. No slides, just your data.",
+    "points": [
+      {
+        "title": "Athena agents on your stack",
+        "body": "WAF, SAST, DAST, API, and cloud modules sharing context live."
+      },
+      {
+        "title": "Resolve's ranked queue",
+        "body": "Correlated findings from your existing scanners, ranked by what matters."
+      },
+      {
+        "title": "Human approval workflow",
+        "body": "How your team verifies context before anything ships."
+      }
+    ]
+  },
+  "card": {
+    "title": "Talk to Our Team",
+    "subtitle": "Share a few details so our team can prepare.",
+    "iframeTitle": "Schedule a demo with Axiler",
+    "foot": "30 min · Singapore time",
+    "openNewTab": "Open in new tab",
+    "loading": "Loading booking calendar…"
+  },
+  "expect": {
+    "eyebrow": "What to expect",
+    "title": "A walkthrough built <span>around your stack.</span>",
+    "quote": "“Athena cut through the noise. Instead of chasing alerts across separate SAST and WAF dashboards, our team works from one ranked queue with the full context already attached.”",
+    "walkthrough": "Live, tailored walkthrough",
+    "connect": "Connect",
+    "integrations": "Integrations, no rip-and-replace"
+  },
+  "scheduler": {
+    "timeZoneShort": "SGT",
+    "loading": "Loading available times…",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "noSlotsMonth": "No open times this month. Try the next month.",
+    "noSlotsDay": "No times left on this day.",
+    "booked": "Booked",
+    "pickDay": "Pick a day and time",
+    "confirm": "Confirm {when}",
+    "detailsTitle": "Your details",
+    "selectOption": "--select an option--",
+    "answerPlaceholder": "Add your answer here",
+    "moreTitle": "A few more details",
+    "stepOf": "Step {current} of {total}",
+    "next": "Next",
+    "back": "Back",
+    "changeTime": "Change time",
+    "name": "Full name",
+    "email": "Work email",
+    "phone": "Phone",
+    "notes": "Anything we should know?",
+    "optional": "(optional)",
+    "required": "Required",
+    "invalidEmail": "Enter a valid email address",
+    "invalidPhone": "Enter a mobile number for the selected country",
+    "invalidName": "Enter a valid name",
+    "invalidCompany": "Use letters, numbers, spaces, and & . , - only (up to 50 characters).",
+    "invalidJobTitle": "Use letters and spaces only (up to 50 characters).",
+    "invalidField": "Check this answer",
+    "submit": "Book meeting",
+    "submitting": "Booking…",
+    "doneTitle": "You're booked",
+    "doneBody": "A calendar invite is on its way to {email}.",
+    "joinTeams": "Join meeting",
+    "loadError": "We couldn't load the calendar.",
+    "submitError": "We couldn't complete the booking. Please try again.",
+    "slotTaken": "That time was just taken. Please pick another one.",
+    "retry": "Try again",
+    "maintenance": "Booking is under maintenance.",
+    "verifying": "Verifying…",
+    "captchaHint": "Complete the check above, then continue.",
+    "captchaFailed": "We couldn't verify you're human. Please try again."
+  },
+  "intake": {
+    "personalTitle": "Personal Information",
+    "companyTitle": "Company Information",
+    "requirementsTitle": "Your Requirements",
+    "fullName": "Full Name",
+    "businessEmail": "Business Email Address",
+    "mobile": "Mobile Number",
+    "country": "Country",
+    "companyName": "Company Name",
+    "jobTitle": "Designation / Job Title",
+    "developers": "Number of Software Developers in Your Organization",
+    "devZero": "Zero",
+    "dev101": "101 and above",
+    "audience": "Are You a Partner or an End User?",
+    "partner": "Partner",
+    "endUser": "End User",
+    "products": "Which Axiler product are you most interested in?",
+    "productApplication": "Application Protection",
+    "productCloud": "Cloud Compliance & Security",
+    "productPlatform": "Cloud-Native Security Platform",
+    "expectations": "What Are Your Expectations for Our Call?",
+    "expectationsPlaceholder": "Please tell us what you would like to discuss or learn about during the call.",
+    "countrySearch": "Search country",
+    "countrySearchEmpty": "No countries found",
+    "businessEmailError": "Business email only",
+    "thanksTitle": "Thank you",
+    "thanks": "Thank you for your interest in Axiler. Our team will review your request and get back to you."
+  }
+}

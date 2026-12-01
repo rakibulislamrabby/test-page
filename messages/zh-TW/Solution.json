@@ -1,0 +1,40 @@
+{
+  "metaTitle": "{name} 解決方案",
+  "kicker": "解決方案",
+  "shiftLabel": "{name} 帶來的改變",
+  "without": "沒有 {name}",
+  "with": "有了 {name}",
+  "challenge": {
+    "eyebrow": "問題所在",
+    "title": "如今阻礙您的<br></br><span>究竟是什麼。</span>",
+    "lead": "{name} 專為補足這三大缺口而打造。"
+  },
+  "steps": {
+    "eyebrow": "運作方式",
+    "title": "從訊號<br></br><span>到安全的修補。</span>"
+  },
+  "capabilities": {
+    "eyebrow": "功能",
+    "title": "所需的一切，<br></br><span>盡在一個代理程式。</span>",
+    "lead": "{name} 與其他所有 Athena 模組及 Axiler Resolve 共享情境。",
+    "flowTag": "{name} · 流程"
+  },
+  "roles": {
+    "eyebrow": "適用對象",
+    "title": "為承擔風險的<br></br><span>團隊而打造。</span>",
+    "lead": "每個團隊看到的都是同一項發現，並附上各自工作所需的情境。"
+  },
+  "related": {
+    "eyebrow": "相輔相成",
+    "title": "跨所有模組<br></br><span>共享同一情境。</span>",
+    "lead": "每個 Athena 代理程式與 Axiler Resolve 都匯入同一個優先排序佇列。探索套件的其他功能。"
+  },
+  "cta": {
+    "title": "在您的環境中<br></br><span>體驗 {name}。</span>",
+    "copy": "30 分鐘即時展示，使用您自己的流量、程式碼或雲端環境。沒有簡報，只有您的資料。",
+    "queue": {
+      "title": "1 個佇列",
+      "copy": "與所有模組共享"
+    }
+  }
+}

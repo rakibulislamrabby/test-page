@@ -1,0 +1,25 @@
+/* Simple page canvas, soft brand gradient */
+
+.agentic-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg-canvas);
+  contain: strict;
+}
+
+.agentic-bg__base {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(79, 168, 216, 0.1), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f7faff 50%, #eef3fb 100%);
+}
+
+.site-shell {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--announce-h, 0px);
+}

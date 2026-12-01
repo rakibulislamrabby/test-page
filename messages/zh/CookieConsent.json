@@ -1,0 +1,39 @@
+{
+  "title": "Cookie 与隐私",
+  "badge": "GDPR",
+  "text": "我们使用必要的 Cookie 来运行 axiler.com。在您允许的情况下，我们还会使用可选 Cookie 进行分析和营销。请参阅我们的<link>隐私政策</link>。",
+  "acceptAll": "全部接受",
+  "rejectOptional": "拒绝可选 Cookie",
+  "manage": "管理偏好",
+  "prefsTitle": "Cookie 偏好设置",
+  "prefsText": "开启或关闭可选 Cookie，然后点击<strong>保存偏好</strong>。必要 Cookie 始终开启，因为网站离不开它们。",
+  "required": "必需",
+  "optional": "可选",
+  "examples": "示例：{examples}",
+  "alwaysOnAria": "必要 Cookie 始终启用",
+  "alwaysOn": "始终开启",
+  "on": "开",
+  "off": "关",
+  "toggleAria": "{label} Cookie，当前{state}",
+  "stateOn": "已开启",
+  "stateOff": "已关闭",
+  "save": "保存偏好",
+  "back": "返回",
+  "categories": {
+    "essential": {
+      "label": "必要",
+      "description": "网站正常运行所必需，包括安全、负载均衡以及记住您的 Cookie 选择。",
+      "examples": "会话、同意记录存储"
+    },
+    "analytics": {
+      "label": "分析",
+      "description": "帮助我们了解访问者浏览了哪些页面以及网站的表现，以便持续改进。",
+      "examples": "页面浏览量、流量来源"
+    },
+    "marketing": {
+      "label": "营销",
+      "description": "用于衡量营销活动效果并展示相关推广内容。我们不会出售您的数据。",
+      "examples": "活动归因、广告效果"
+    }
+  }
+}

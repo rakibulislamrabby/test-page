@@ -1,0 +1,41 @@
+{
+  "officialSite": "{name} 官方網站",
+  "addToCalendar": "加入行事曆",
+  "meetAtBooth": "歡迎蒞臨 {booth} 號攤位",
+  "visitUs": "歡迎參觀",
+  "booth": "{booth} 號攤位",
+  "info": {
+    "label": "活動資訊",
+    "title": "{name} 研討會暨展覽",
+    "visit": "前往 GovWare",
+    "dates": "日期",
+    "hours": "時間",
+    "hoursNote": "每日，新加坡時間（SGT）",
+    "venue": "地點"
+  },
+  "about": {
+    "overline": "關於本場議程",
+    "details": "議程詳情",
+    "date": "日期",
+    "time": "時間",
+    "location": "地點",
+    "track": "主題軌",
+    "level": "程度",
+    "format": "形式",
+    "addToGoogleCalendar": "加入 Google 日曆"
+  },
+  "takeaways": {
+    "overline": "您將收穫",
+    "title": "二十分鐘，三個觀點"
+  },
+  "speaker": {
+    "overline": "講者",
+    "linkedIn": "在 LinkedIn 上聯繫"
+  },
+  "cta": {
+    "title": "歡迎到 <span>{booth} 號攤位</span>與團隊交流",
+    "sub": "現場體驗 Athena 智慧代理模組與 Axiler Resolve 將發現關聯成單一排序佇列。展期每日 {hours} SGT 開放，地點為新加坡 {venue}。",
+    "bookMeeting": "預約會面",
+    "website": "GovWare 網站"
+  }
+}

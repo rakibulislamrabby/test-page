@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "Pasukan kami",
+    "description": "Kenali orang di sebalik Axiler, diterajui oleh pengasas dan CEO Jubaer Al Nazi. Membina bab seterusnya keselamatan aplikasi dari Singapura dan Bangladesh."
+  },
+  "foundations": {
+    "research": {
+      "label": "Asas kami",
+      "title": "Penyelidikan keselamatan.",
+      "body": "Dibina atas penyelidikan kerentanan secara langsung dan pengalaman dalam keselamatan siber perusahaan."
+    },
+    "challenge": {
+      "label": "Cabarannya",
+      "title": "Jurang antara menemui dan membaiki.",
+      "body": "Alat yang terputus dan serahan manual melambatkan kerja yang mengurangkan risiko."
+    },
+    "focus": {
+      "label": "Fokus kami",
+      "title": "Menutup gelung.",
+      "body": "Keselamatan agentik yang menghubungkan keseluruhan aliran kerja, dengan pengawasan manusia."
+    }
+  },
+  "hero": {
+    "kicker": "Syarikat",
+    "kickerSub": "Dibina di Singapura",
+    "title": "Keselamatan aplikasi.<br></br>Daripada penemuan<br></br>kepada penyelesaian<em>.</em>",
+    "sub": "Kami sedang membina pendekatan keselamatan aplikasi yang lebih bersambung—menyatukan penemuan, konteks dan pemulihan untuk pasukan yang bertanggungjawab melindungi perisian.",
+    "meetTeam": "Kenali pasukan",
+    "panelAria": "Asas dan fokus kami"
+  },
+  "talkToTeam": "Hubungi pasukan kami",
+  "purpose": {
+    "eyebrow": "Mengapa kami wujud",
+    "title": "Menemui kerentanan<br></br><span>sepatutnya membawa kepada pembaikan.</span>",
+    "p1": "Pasukan keselamatan tidak kekurangan penemuan. Tugas yang lebih sukar ialah memahami apa yang penting, siapa pemiliknya dan apa yang diperlukan untuk menyelesaikannya dengan selamat.",
+    "p2": "Axiler menghubungkan kerja tersebut. Athena membawa isyarat keselamatan aplikasi ke dalam konteks, manakala Axiler Resolve membantu beralih daripada penemuan yang diutamakan kepada pemulihan yang disahkan, dengan kelulusan manusia terbina dalam proses."
+  },
+  "story": {
+    "eyebrow": "Asas kami",
+    "title": "Berakar pada penyelidikan.<br></br><span>Dibina untuk operasi sebenar.</span>",
+    "startedLabel": "Bagaimana kami bermula",
+    "startedTitle": "Daripada makmal penyelidikan kepada Axiler.",
+    "startedBody": "Kerja kami bermula pada 2023 sebagai usaha penyelidikan dan pembangunan di Singapura. Diasaskan pada 2025, Axiler berkembang daripada pengalaman Jubaer Al Nazi dalam penyelidikan kerentanan dan automasi keselamatan.",
+    "buildingLabel": "Apa yang kami bina",
+    "buildingTitle": "Satu aliran kerja keselamatan yang bersambung.",
+    "buildingBody": "Modul agentik Athena merangkumi keselamatan aplikasi, API, awan dan kod. Bersama Axiler Resolve, ia menghubungkan penemuan dan penetapan keutamaan kepada pemulihan dalam satu aliran kerja.",
+    "explorePlatform": "Terokai platform kami"
+  },
+  "founder": {
+    "eyebrow": "Pengasas",
+    "bio": "Jubaer mengasaskan Axiler selepas sedekad dalam keselamatan siber, dengan penyelidikan yang mendedahkan kerentanan di lebih 500 syarikat, termasuk Google, Facebook, Uber dan Yahoo. Sebelum ini bekerja dalam automasi keselamatan dan ujian penembusan di Bitdefender dan Axiata, beliau membawa perspektif seorang penyelidik untuk membina pertahanan proaktif dan automatik."
+  },
+  "linkedInAria": "{name} di LinkedIn (dibuka dalam tab baharu)",
+  "team": {
+    "eyebrow": "Orang di sebalik Axiler",
+    "title": "Kepimpinan &<br></br><span>penasihat lembaga.</span>",
+    "lead": "Penyelidikan, kepimpinan komersial dan perspektif perusahaan.",
+    "customerEyebrow": "Pasukan pelanggan",
+    "customerTitle": "Pasukan pelanggan kami.",
+    "customerLead": "Hubungan tempatan. Komitmen bersama untuk keselamatan yang lebih baik.",
+    "channelEyebrow": "Pasukan saluran & rakan kongsi",
+    "channelTitle": "Pasukan saluran & rakan kongsi kami.",
+    "channelLead": "Bekerjasama dengan rakan kongsi di seluruh Asia supaya setiap program berjaya.",
+    "moreAria": "20 atau lebih ahli pasukan tambahan",
+    "more": "20+ lagi"
+  },
+  "presence": {
+    "eyebrow": "Tempat kami membina",
+    "title": "Satu hab.<br></br><span>Ibu pejabat & R&D.</span>",
+    "lead": "Beribu pejabat di Singapura, tempat kami menyelidik dan membina.",
+    "mapsAria": "Buka pejabat {city} dalam Google Maps (dibuka dalam tab baharu)",
+    "openInMaps": "Buka dalam Maps"
+  },
+  "cta": {
+    "title": "Bina operasi keselamatan<br></br><span>yang lebih kukuh.</span>",
+    "body": "Terokai platform, bincangkan cabaran keselamatan anda atau mulakan perkongsian.",
+    "becomePartner": "Jadi rakan kongsi"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "title": "Blog",
+    "description": "Riset AppSec, pembaruan produk, dan catatan lapangan dari tim Athena dan Axiler."
+  },
+  "hero": {
+    "kicker": "Blog",
+    "kickerSub": "Riset & catatan lapangan",
+    "title": "Blog",
+    "titleEmphasis": " Axiler.",
+    "sub": "Riset AppSec, pembaruan produk, dan catatan lapangan dari tim Athena dan Axiler di Medium.",
+    "follow": "Ikuti di Medium",
+    "bookDemo": "Jadwalkan demo"
+  },
+  "latest": "Terbaru",
+  "readOnMedium": "Baca di Medium",
+  "empty": {
+    "copy": "Artikel sedang dimuat dari Medium. Kunjungi publikasi kami secara langsung selagi kami menyinkronkan artikel terbaru.",
+    "open": "Buka axilerblog.medium.com"
+  }
+}

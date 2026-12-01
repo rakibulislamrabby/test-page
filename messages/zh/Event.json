@@ -1,0 +1,41 @@
+{
+  "officialSite": "{name} 官方网站",
+  "addToCalendar": "添加到日历",
+  "meetAtBooth": "欢迎莅临 {booth} 号展位",
+  "visitUs": "欢迎参观",
+  "booth": "{booth} 号展位",
+  "info": {
+    "label": "活动信息",
+    "title": "{name} 大会暨展览会",
+    "visit": "访问 GovWare",
+    "dates": "日期",
+    "hours": "时间",
+    "hoursNote": "每日，新加坡时间（SGT）",
+    "venue": "地点"
+  },
+  "about": {
+    "overline": "关于本场分享",
+    "details": "分享详情",
+    "date": "日期",
+    "time": "时间",
+    "location": "地点",
+    "track": "分论坛",
+    "level": "难度",
+    "format": "形式",
+    "addToGoogleCalendar": "添加到 Google 日历"
+  },
+  "takeaways": {
+    "overline": "您将收获",
+    "title": "二十分钟，三个观点"
+  },
+  "speaker": {
+    "overline": "演讲嘉宾",
+    "linkedIn": "在 LinkedIn 上联系"
+  },
+  "cta": {
+    "title": "欢迎到 <span>{booth} 号展位</span>与团队见面",
+    "sub": "现场观看 Athena 的智能体模块与 Axiler Resolve 如何将发现关联为一个排序队列。展位每日 {hours}（SGT）开放，地点：新加坡 {venue}。",
+    "bookMeeting": "预约会面",
+    "website": "GovWare 官网"
+  }
+}

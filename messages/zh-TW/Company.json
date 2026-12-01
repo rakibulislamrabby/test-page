@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "我們的團隊",
+    "description": "認識 Axiler 背後的團隊，由創辦人暨執行長 Jubaer Al Nazi 領軍，從新加坡與孟加拉打造應用程式資安的新篇章。"
+  },
+  "foundations": {
+    "research": {
+      "label": "我們的根基",
+      "title": "資安研究。",
+      "body": "建立在實戰漏洞研究與企業資安經驗之上。"
+    },
+    "challenge": {
+      "label": "挑戰",
+      "title": "發現與修補之間的落差。",
+      "body": "分散的工具與人工交接，拖慢了降低風險的工作。"
+    },
+    "focus": {
+      "label": "我們的焦點",
+      "title": "完成閉環。",
+      "body": "串連完整工作流程的智慧代理資安，並保有人工監督。"
+    }
+  },
+  "hero": {
+    "kicker": "公司",
+    "kickerSub": "誕生於新加坡",
+    "title": "應用程式資安。<br></br>從發現<br></br>到解決<em>。</em>",
+    "sub": "我們正打造更互聯的應用程式資安做法，為負責保護軟體的團隊整合發現、情境與修補。",
+    "meetTeam": "認識團隊",
+    "panelAria": "我們的根基與焦點"
+  },
+  "talkToTeam": "與我們的團隊聊聊",
+  "purpose": {
+    "eyebrow": "我們存在的理由",
+    "title": "發現漏洞<br></br><span>就該促成修補。</span>",
+    "p1": "資安團隊從不缺發現。更困難的是了解哪些才重要、由誰負責，以及如何安全地解決。",
+    "p2": "Axiler 串連起這些工作。Athena 為應用程式資安訊號加上情境，Axiler Resolve 則協助從已排序的發現推進到經驗證的修補，並在流程中內建人工審核。"
+  },
+  "story": {
+    "eyebrow": "我們的根基",
+    "title": "以研究為基礎。<br></br><span>為實際營運而打造。</span>",
+    "startedLabel": "我們的起點",
+    "startedTitle": "從研究實驗室到 Axiler。",
+    "startedBody": "我們的工作始於 2023 年在新加坡的一項研發計畫。Axiler 成立於 2025 年，源自 Jubaer Al Nazi 在漏洞研究與資安自動化方面的經驗。",
+    "buildingLabel": "我們正在打造的",
+    "buildingTitle": "一套互聯的資安工作流程。",
+    "buildingBody": "Athena 的智慧代理模組涵蓋應用程式、API、雲端與程式碼資安。結合 Axiler Resolve，它們將發現與優先排序串連至修補，整合於單一工作流程。",
+    "explorePlatform": "探索我們的平台"
+  },
+  "founder": {
+    "eyebrow": "創辦人",
+    "bio": "Jubaer 在資安領域深耕十年後創立 Axiler，其研究在 500 多家企業中發現漏洞，包括 Google、Facebook、Uber 與 Yahoo。他曾任職於 Bitdefender 與 Axiata，負責資安自動化與滲透測試，以研究者的視角打造主動、自動化的防禦。"
+  },
+  "linkedInAria": "{name} 的 LinkedIn（在新分頁開啟）",
+  "team": {
+    "eyebrow": "Axiler 背後的團隊",
+    "title": "領導團隊與<br></br><span>董事會顧問。</span>",
+    "lead": "研究、商業領導與企業視野。",
+    "customerEyebrow": "客戶團隊",
+    "customerTitle": "我們的客戶團隊。",
+    "customerLead": "在地的合作關係，共同致力於更好的資安。",
+    "channelEyebrow": "通路與合作夥伴團隊",
+    "channelTitle": "我們的通路與合作夥伴團隊。",
+    "channelLead": "與亞洲各地的合作夥伴協作，讓每一項計畫都能成功。",
+    "moreAria": "另有 20 位以上團隊成員",
+    "more": "還有 20+ 位"
+  },
+  "presence": {
+    "eyebrow": "我們的據點",
+    "title": "一個樞紐。<br></br><span>總部與研發中心。</span>",
+    "lead": "總部位於新加坡，我們在此研究與開發。",
+    "mapsAria": "在 Google 地圖中開啟 {city} 辦公室（在新分頁開啟）",
+    "openInMaps": "在地圖中開啟"
+  },
+  "cta": {
+    "title": "打造更強大的<br></br><span>資安營運。</span>",
+    "body": "探索平台、討論您的資安挑戰，或展開合作夥伴關係。",
+    "becomePartner": "成為合作夥伴"
+  }
+}

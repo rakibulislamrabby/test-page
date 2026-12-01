@@ -1,0 +1,42 @@
+# Security exceptions register.
+# Every exception is time-limited and reviewed; an expired exception blocks
+# automatically via security/check-exceptions.mjs (PR, release, scheduled).
+# Do NOT use permanent .trivyignore entries or blanket rule exclusions
+# instead of this register.
+#
+# Required fields per entry:
+#   id, finding, justification, owner, approver, expires
+exceptions:
+  - id: trivy-aws-0132-amplify-sse-s3
+    finding: AWS-0132
+    path: deploy/terraform/main.tf
+    files:
+      - deploy/terraform/main.tf
+    justification: >
+      Amplify artifact bucket uses SSE-S3 by design. SSE-KMS was evaluated and
+      rejected due to Amplify service-copy cross-account key policy failures
+      (see deploy/DEPLOYMENT.md hardening baseline). Compensating controls:
+      Block Public Access, TLS-only bucket policy, 7-day lifecycle, versioning,
+      deploy role scoped to one object key.
+    owner: platform
+    approver: security-gate
+    expires: '2027-02-14'
+
+  - id: trivy-picomatch-redos-no-fix
+    finding: CVE-2026-112366
+    path: package-lock.json
+    files:
+      - package-lock.json
+    justification: >
+      picomatch ReDoS (analyzeRepeatedExtglob, affected range <=4.0.7) has no
+      patched npm release as of 2026-11-18 (latest is 4.0.7; upstream issue
+      micromatch/picomatch#247 and the Snyk advisory SNYK-JS-PICOMATCH-21248802
+      both list no fix). picomatch reaches this repo only as a devDependency
+      (micromatch, tinyglobby, @parcel/watcher) and glob patterns are
+      developer-controlled literals in ESLint/Vite build configs, never
+      attacker-controlled input, so practical exposure is nil. Remove this
+      exception and bump picomatch past the fix release as soon as one is
+      published; re-check at least monthly.
+    owner: platform
+    approver: security-gate
+    expires: '2027-02-18'

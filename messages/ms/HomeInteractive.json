@@ -1,0 +1,470 @@
+{
+  "faq": [
+    {
+      "q": "Adakah Athena menggantikan pengimbas sedia ada kami?",
+      "a": "Tidak. Athena berfungsi dengan alat sedia ada anda, termasuk Snyk, Semgrep, SonarQube dan GitHub GHAS. Kekalkan pengimbas anda dan bawa penemuannya ke dalam aliran kerja bersama."
+    },
+    {
+      "q": "Bagaimanakah modul agentik berkomunikasi?",
+      "a": "Modul agentik SAST, DAST, WAF, API dan keselamatan awan berkongsi penemuan dalam masa nyata. Apabila SAST menanda laluan kod, DAST tahu di mana untuk menguji, WAF tahu trafik mana yang perlu dipantau, dan ejen awan menanda aset yang terdedah. Konteks dikongsi itu melalui kelulusan manusia ke dalam satu baris gilir berperingkat."
+    },
+    {
+      "q": "Bagaimanakah keutamaan AI sebenarnya berfungsi?",
+      "a": "Athena menggabungkan CVSS, ramalan eksploit, isyarat probe WAF yang aktif, bukti eksploit DAST, kebolehcapaian kod dan konteks perniagaan anda. CVE yang teruk dalam pustaka yang tidak pernah anda panggil mendapat skor lebih rendah berbanding isu boleh dicapai pada API awam yang sedang diprobe."
+    },
+    {
+      "q": "Apakah kelulusan human-in-the-loop?",
+      "a": "Sebelum penemuan berkorelasi memasuki baris gilir berperingkat anda, pasukan anda menyemak konteks gabungan daripada semua ejen. Automasi mencadangkan, manusia meluluskan. Anda kekal mengawal apa yang diutamakan dan ditugaskan."
+    },
+    {
+      "q": "Berapa lamakah masa yang diambil untuk deployment?",
+      "a": "Kebanyakan pasukan melihat penemuan berkorelasi pertama mereka dalam masa 30 minit selepas menyambungkan alat pertama. Deployment penuh dengan modul agentik dan integrasi biasanya mengambil masa kurang daripada sehari."
+    },
+    {
+      "q": "Adakah kod sumber kami pernah disimpan oleh Athena?",
+      "a": "Tidak. Athena memproses metadata penemuan: laluan fail, jenis kerentanan dan tahap keterukan. Bukan kod sumber anda. Data disulitkan semasa disimpan dan semasa dihantar. Kami diperakui SOC 2 Type II."
+    }
+  ],
+  "workflow": {
+    "aria": "Aliran kerja ejen",
+    "detailsAria": "Butiran {label}",
+    "note": "Contoh ilustrasi",
+    "tabs": {
+      "shared": {
+        "label": "Konteks dikongsi",
+        "points": {
+          "picture": {
+            "title": "Satu penemuan, gambaran penuh",
+            "copy": "SAST menanda laluan kod. DAST membuktikan eksploit. WAF menunjukkan probe langsung. Ejen awan memaparkan aset terdedah. Resolve menggabungkannya menjadi satu item berkorelasi.",
+            "example": {
+              "title": "SQL injection pada POST /api/orders",
+              "badge": "Kritikal",
+              "left": {
+                "label": "CVSS",
+                "value": "7.2"
+              },
+              "right": {
+                "label": "Kedudukan Resolve",
+                "value": "#1 daripada 847"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "Laluan boleh dicapai",
+                  "detail": "orders/service.ts:142 → db.query()",
+                  "chip": "Disahkan"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "Eksploit dibuktikan",
+                  "detail": "Payload ' OR 1=1 -- memulangkan 2,401 baris",
+                  "chip": "Terbukti"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "Sedang diprobe",
+                  "detail": "1,284 permintaan daripada 37 IP dalam sejam lalu",
+                  "chip": "Aktif"
+                },
+                "cloud": {
+                  "agent": "Awan",
+                  "title": "Terdedah ke internet",
+                  "detail": "ALB orders-prod · subnet awam",
+                  "chip": "Aktif"
+                }
+              },
+              "status": "Sedia untuk kelulusan manusia",
+              "cta": "Lulus & hala"
+            }
+          },
+          "ranked": {
+            "title": "Disusun mengikut perkara penting sekarang",
+            "copy": "CVSS ialah titik permulaan, bukan jawapannya. Kedudukan menimbang kebolehcapaian, trafik aktif, bukti eksploit dan apa yang sudah diketahui oleh ejen anda.",
+            "example": {
+              "title": "Mengapa ini kedudukan #1 daripada 847",
+              "badge": "Disusun",
+              "left": {
+                "label": "CVSS",
+                "value": "7.2"
+              },
+              "right": {
+                "label": "Kedudukan Resolve",
+                "value": "#1 daripada 847"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "Boleh dicapai dalam produksi",
+                  "detail": "Dipanggil daripada laluan checkout orders",
+                  "chip": "Ditimbang"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "Bukti eksploit dilampirkan",
+                  "detail": "Payload memulangkan 2,401 baris",
+                  "chip": "Ditimbang"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "Trafik langsung sekarang",
+                  "detail": "1,284 probe dalam sejam lalu",
+                  "chip": "Ditimbang"
+                },
+                "risk": {
+                  "agent": "Risiko",
+                  "title": "CVSS bukan kedudukan",
+                  "detail": "7.2 menjadi #1 kerana ia boleh dicapai dan sedang diprobe",
+                  "chip": "Sekarang"
+                }
+              },
+              "status": "Disusun daripada konteks dikongsi",
+              "cta": "Lihat faktor kedudukan"
+            }
+          },
+          "trusted": {
+            "title": "Satu senarai yang dipercayai setiap pasukan",
+            "copy": "Berhenti menyelaraskan tujuh papan pemuka. Pasukan kejuruteraan, AppSec dan ops bertindak daripada baris gilir berperingkat yang sama dengan bukti yang sama dilampirkan.",
+            "example": {
+              "title": "Apa yang perlu dibaiki dahulu",
+              "badge": "Baris gilir",
+              "left": {
+                "label": "Item terbuka",
+                "value": "12"
+              },
+              "right": {
+                "label": "Item ini",
+                "value": "#1"
+              },
+              "rows": {
+                "q1": {
+                  "agent": "01",
+                  "title": "SQL injection · /api/orders",
+                  "detail": "Eng Payments · konteks ejen penuh dilampirkan",
+                  "chip": "Seterusnya"
+                },
+                "q2": {
+                  "agent": "02",
+                  "title": "Storage bucket awam",
+                  "detail": "Konteks Cloud + WAF · s3://billing-exports",
+                  "chip": "Dalam giliran"
+                },
+                "q3": {
+                  "agent": "03",
+                  "title": "BOLA pada objek pengguna",
+                  "detail": "Konteks API + DAST · GET /v2/users/{id}",
+                  "chip": "Dalam giliran"
+                },
+                "team": {
+                  "agent": "Pasukan",
+                  "title": "Senarai sama untuk AppSec dan eng",
+                  "detail": "Tiada baris gilir SAST, DAST atau WAF berasingan",
+                  "chip": "Dikongsi"
+                }
+              },
+              "status": "Satu baris gilir berperingkat",
+              "cta": "Buka baris gilir"
+            }
+          }
+        }
+      },
+      "modules": {
+        "label": "Modul agentik",
+        "points": {
+          "agents": {
+            "title": "Lima ejen pada satu laluan",
+            "copy": "Modul SAST, DAST, WAF, API dan awan memantau isu yang sama pada masa yang sama. Setiap ejen menambah konteks yang hanya ia boleh lihat.",
+            "example": {
+              "title": "Ejen memantau POST /api/orders",
+              "badge": "5 ejen",
+              "left": {
+                "label": "Ejen",
+                "value": "5 daripada 5"
+              },
+              "right": {
+                "label": "Laluan",
+                "value": "1"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "Berkongsi laluan kod",
+                  "detail": "orders/service.ts:142 → db.query()",
+                  "chip": "Pada laluan"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "Melampirkan bukti eksploit",
+                  "detail": "Payload ' OR 1=1 -- memulangkan 2,401 baris",
+                  "chip": "Pada laluan"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "Melampirkan probe langsung",
+                  "detail": "1,284 permintaan daripada 37 IP dalam sejam lalu",
+                  "chip": "Pada laluan"
+                },
+                "api": {
+                  "agent": "API",
+                  "title": "Memetakan endpoint",
+                  "detail": "POST /api/orders · laluan OpenAPI awam",
+                  "chip": "Pada laluan"
+                }
+              },
+              "status": "Lima ejen, satu laluan",
+              "cta": "Lihat peta ejen"
+            }
+          },
+          "realtime": {
+            "title": "Konteks bergerak dalam masa nyata",
+            "copy": "Apabila SAST menanda query yang boleh dicapai, DAST tahu di mana untuk membuktikan eksploit, WAF memantau trafik langsung, dan ejen awan menanda aset yang terdedah.",
+            "example": {
+              "title": "Serahan pada POST /api/orders",
+              "badge": "Langsung",
+              "left": {
+                "label": "Hantaran terakhir",
+                "value": "4s lalu"
+              },
+              "right": {
+                "label": "Seterusnya",
+                "value": "Awan"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "Menanda query boleh dicapai",
+                  "detail": "Menghantar laluan ke DAST 4s lalu",
+                  "chip": "Dihantar"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "Membuktikan eksploit",
+                  "detail": "Menghantar payload ke WAF",
+                  "chip": "Dihantar"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "Memadankan probe langsung",
+                  "detail": "Menghantar trafik ke ejen awan",
+                  "chip": "Dihantar"
+                },
+                "cloud": {
+                  "agent": "Awan",
+                  "title": "Menyemak pendedahan",
+                  "detail": "ALB orders-prod · subnet awam",
+                  "chip": "Sekarang"
+                }
+              },
+              "status": "Ejen sedang menyalurkan konteks",
+              "cta": "Lihat penyegerakan langsung"
+            }
+          },
+          "merged": {
+            "title": "Digabungkan sebelum sampai kepada anda",
+            "copy": "Resolve mengkorelasikan isyarat tersebut menjadi satu item. Anda tidak perlu mencantumkan lima papan pemuka untuk menentukan sama ada penemuan itu benar.",
+            "example": {
+              "title": "Lima isyarat, satu penemuan",
+              "badge": "Digabung",
+              "left": {
+                "label": "Isyarat masuk",
+                "value": "5"
+              },
+              "right": {
+                "label": "Item keluar",
+                "value": "1"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "Laluan kod disertakan",
+                  "detail": "orders/service.ts:142 → db.query()",
+                  "chip": "Digabung"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "Bukti eksploit disertakan",
+                  "detail": "Payload memulangkan 2,401 baris",
+                  "chip": "Digabung"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "Probe langsung disertakan",
+                  "detail": "1,284 permintaan dalam sejam lalu",
+                  "chip": "Digabung"
+                },
+                "cloud": {
+                  "agent": "Awan",
+                  "title": "Pendedahan disertakan",
+                  "detail": "ALB orders-prod terdedah ke internet",
+                  "chip": "Digabung"
+                }
+              },
+              "status": "Satu item berkorelasi",
+              "cta": "Buka penemuan"
+            }
+          }
+        }
+      },
+      "approval": {
+        "label": "Kelulusan manusia",
+        "points": {
+          "review": {
+            "title": "Anda menyemak sebelum ia disusun",
+            "copy": "Konteks dikongsi dihimpunkan terlebih dahulu. Tiada apa yang memasuki baris gilir pasukan anda sehingga seseorang di pihak anda menyemaknya.",
+            "example": {
+              "title": "SQL injection pada POST /api/orders",
+              "badge": "Menunggu",
+              "left": {
+                "label": "Kedudukan dicadangkan",
+                "value": "#1 daripada 847"
+              },
+              "right": {
+                "label": "Penyemak",
+                "value": "AppSec"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "Laluan boleh dicapai disahkan",
+                  "detail": "orders/service.ts:142 → db.query()",
+                  "chip": "Sedia"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "Bukti eksploit dilampirkan",
+                  "detail": "Payload ' OR 1=1 -- memulangkan 2,401 baris",
+                  "chip": "Sedia"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "Probe langsung dilampirkan",
+                  "detail": "1,284 permintaan daripada 37 IP",
+                  "chip": "Sedia"
+                },
+                "gate": {
+                  "agent": "Pintu",
+                  "title": "Menunggu semakan manusia",
+                  "detail": "Belum dalam baris gilir berperingkat",
+                  "chip": "Tahan"
+                }
+              },
+              "status": "Sedia untuk kelulusan manusia",
+              "cta": "Semak penemuan"
+            }
+          },
+          "override": {
+            "title": "Ubah apabila perlu",
+            "copy": "Resolve mencadangkan wajaran aset berdasarkan kebolehgunaan eksploit dan kebolehcapaian. Pasukan anda boleh mengesahkan atau mengubah wajaran itu sebelum penghalaan.",
+            "example": {
+              "title": "Wajaran dicadangkan untuk /api/orders",
+              "badge": "Ubah",
+              "left": {
+                "label": "Dicadangkan",
+                "value": "Kritikal"
+              },
+              "right": {
+                "label": "Keputusan anda",
+                "value": "Sunting"
+              },
+              "rows": {
+                "risk": {
+                  "agent": "Risiko",
+                  "title": "Kedudukan dicadangkan #1",
+                  "detail": "Boleh dicapai, dieksploitasi, terdedah ke internet",
+                  "chip": "Sahkan"
+                },
+                "asset": {
+                  "agent": "Aset",
+                  "title": "Wajaran API Payments",
+                  "detail": "Dicadangkan tinggi · boleh direndahkan atau dinaikkan",
+                  "chip": "Sunting"
+                },
+                "sast": {
+                  "agent": "SAST",
+                  "title": "Bukti kekal dilampirkan",
+                  "detail": "Pengubahan tidak membuang konteks ejen",
+                  "chip": "Dikekalkan"
+                },
+                "owner": {
+                  "agent": "Pemilik",
+                  "title": "Masih dihalakan ke eng Payments",
+                  "detail": "Kecuali anda memilih pasukan lain",
+                  "chip": "Dikekalkan"
+                }
+              },
+              "status": "Wajaran untuk anda sahkan",
+              "cta": "Laraskan wajaran"
+            }
+          },
+          "route": {
+            "title": "Luluskan dan hantar kepada pemilik",
+            "copy": "Setelah diluluskan, bukti yang sama dihantar kepada pasukan yang boleh membaikinya. Athena menjejak ujian semula selepas perubahan dilancarkan.",
+            "example": {
+              "title": "Halakan SQL injection ke eng Payments",
+              "badge": "Lulus",
+              "left": {
+                "label": "Baris gilir selepas",
+                "value": "#1"
+              },
+              "right": {
+                "label": "Pemilik",
+                "value": "Payments"
+              },
+              "rows": {
+                "owner": {
+                  "agent": "Pemilik",
+                  "title": "Eng Payments",
+                  "detail": "Perkhidmatan orders-api · penerima tugasan dicadangkan",
+                  "chip": "Tugaskan"
+                },
+                "sast": {
+                  "agent": "SAST",
+                  "title": "Konteks penuh dilampirkan",
+                  "detail": "Laluan, bukti eksploit dan probe langsung disertakan",
+                  "chip": "Disertakan"
+                },
+                "retest": {
+                  "agent": "Uji semula",
+                  "title": "Ejen mengesahkan selepas deploy",
+                  "detail": "SAST, DAST dan WAF menguji semula laluan yang sama",
+                  "chip": "Dalam giliran"
+                },
+                "gate": {
+                  "agent": "Pintu",
+                  "title": "Diluluskan oleh AppSec",
+                  "detail": "Memasuki baris gilir berperingkat pasukan anda",
+                  "chip": "Seterusnya"
+                }
+              },
+              "status": "Sedia untuk diluluskan dan dihalakan",
+              "cta": "Lulus & hala"
+            }
+          }
+        }
+      }
+    }
+  },
+  "quotes": {
+    "previous": "Testimoni sebelumnya",
+    "next": "Testimoni seterusnya",
+    "items": [
+      {
+        "quote": "Athena memintas gangguan. Daripada mengejar amaran merentas papan pemuka SAST dan WAF yang berasingan, pasukan kami bekerja daripada satu baris gilir berperingkat dengan konteks penuh yang sudah dilampirkan.",
+        "initials": "SG",
+        "role": "CEO",
+        "company": "Skilledin Green"
+      },
+      {
+        "quote": "Pasukan Axiler membantu kami menyambungkan pengimbas sedia ada dan melihat penemuan berkorelasi pada hari pertama. Kami menghabiskan kurang masa dalam hamparan dan lebih banyak masa membaiki perkara yang benar-benar penting.",
+        "initials": "AP",
+        "role": "Managing Director",
+        "company": "aamarPay"
+      },
+      {
+        "quote": "Axiler membantu kami menutup jurang keselamatan dengan lebih pantas. Kerentanan diutamakan dengan bukti eksploit dan konteks trafik langsung, bukan sekadar skor CVSS secara terasing.",
+        "initials": "RP",
+        "role": "Head of IT",
+        "company": "Renata PLC"
+      }
+    ]
+  }
+}

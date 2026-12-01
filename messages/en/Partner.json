@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "title": "Partner Program",
+    "description": "Partner with Axiler to deliver the Athena AppSec Suite and Axiler Resolve. Meet our partners and apply to join the program."
+  },
+  "hero": {
+    "kickerTag": "Partners",
+    "kicker": "Partner Program",
+    "title": "Partner",
+    "titleAccent": "with Axiler.",
+    "sub": "Deliver the Athena AppSec Suite and Axiler Resolve. Help customers unify agentic modules into one ranked remediation queue.",
+    "types": [
+      { "title": "Channel partners", "body": "Co-sell Athena modules and Resolve." },
+      { "title": "Technology partners", "body": "Integrate scanners and DevOps tooling with Resolve." }
+    ]
+  },
+  "card": {
+    "title": "Book a partnership call",
+    "subtitle": "Reseller, technology, or delivery partnerships.",
+    "iframeTitle": "Partnership Meeting"
+  },
+  "benefits": {
+    "eyebrow": "Partnership benefits",
+    "title": "Everything you need <span>to sell and deliver.</span>",
+    "leadBefore": "Questions first? Write to",
+    "leadAfter": ".",
+    "items": [
+      { "title": "AppSec portfolio", "body": "Deliver Athena and Resolve without building your own platform." },
+      { "title": "Enablement", "body": "Training, demos, and technical support for your team." },
+      { "title": "Go-to-market", "body": "Co-marketing, leads, and sales collateral." },
+      { "title": "Delivery support", "body": "Rollouts, integrations, and customer success." }
+    ]
+  },
+  "network": {
+    "eyebrow": "Partner network",
+    "title": "Our <span>partners.</span>",
+    "lead": "Technology and delivery partners helping customers adopt Athena and Axiler Resolve.",
+    "logoAlt": "{name} logo",
+    "emptyTitle": "Your company here",
+    "emptyBody": "Join the Axiler partner network."
+  },
+  "cta": {
+    "title": "Grow with<br></br><span>agentic AppSec.</span>",
+    "body": "Reseller, technology, or delivery partnerships. Book a call and we will map the right model for your business.",
+    "email": "Email the team"
+  }
+}

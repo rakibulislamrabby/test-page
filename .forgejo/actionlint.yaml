@@ -1,0 +1,8 @@
+# Self-hosted runner labels served by the Forgejo runner (frunner-107).
+# Without this, actionlint flags every `runs-on: docker` job as an unknown label
+# and the ci.yml `actionlint` job fails closed.
+self-hosted-runner:
+  labels:
+    - docker
+    - ubuntu-latest
+    - ubuntu-22.04

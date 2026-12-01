@@ -1,0 +1,39 @@
+{
+  "title": "Kuki & privasi",
+  "badge": "GDPR",
+  "text": "Kami menggunakan kuki penting untuk menjalankan axiler.com. Dengan kebenaran anda, kami juga menggunakan kuki pilihan untuk analitik dan pemasaran. Lihat <link>Dasar Privasi</link> kami.",
+  "acceptAll": "Terima semua",
+  "rejectOptional": "Tolak pilihan",
+  "manage": "Urus keutamaan",
+  "prefsTitle": "Keutamaan kuki",
+  "prefsText": "Hidupkan atau matikan kuki pilihan, kemudian klik <strong>Simpan keutamaan</strong>. Kuki penting kekal aktif kerana laman ini tidak dapat berfungsi tanpanya.",
+  "required": "Diperlukan",
+  "optional": "Pilihan",
+  "examples": "Contoh: {examples}",
+  "alwaysOnAria": "Kuki penting sentiasa didayakan",
+  "alwaysOn": "Sentiasa aktif",
+  "on": "Hidup",
+  "off": "Mati",
+  "toggleAria": "Kuki {label}, kini {state}",
+  "stateOn": "hidup",
+  "stateOff": "mati",
+  "save": "Simpan keutamaan",
+  "back": "Kembali",
+  "categories": {
+    "essential": {
+      "label": "Penting",
+      "description": "Diperlukan untuk laman ini berfungsi. Termasuk keselamatan, pengimbangan beban dan mengingati pilihan kuki anda.",
+      "examples": "Sesi, storan persetujuan"
+    },
+    "analytics": {
+      "label": "Analitik",
+      "description": "Membantu kami melihat halaman yang dilawati dan prestasi laman supaya kami dapat menambah baiknya.",
+      "examples": "Paparan halaman, sumber trafik"
+    },
+    "marketing": {
+      "label": "Pemasaran",
+      "description": "Digunakan untuk mengukur kempen dan menunjukkan jangkauan yang relevan. Kami tidak menjual data anda.",
+      "examples": "Atribusi kempen, prestasi iklan"
+    }
+  }
+}

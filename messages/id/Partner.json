@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "title": "Program Mitra",
+    "description": "Bermitra dengan Axiler untuk menghadirkan Athena AppSec Suite dan Axiler Resolve. Kenali mitra kami dan daftar untuk bergabung dengan program ini."
+  },
+  "hero": {
+    "kickerTag": "Mitra",
+    "kicker": "Program Mitra",
+    "title": "Bermitra",
+    "titleAccent": "dengan Axiler.",
+    "sub": "Hadirkan Athena AppSec Suite dan Axiler Resolve. Bantu pelanggan menyatukan modul agentik ke dalam satu antrean remediasi berperingkat.",
+    "types": [
+      { "title": "Mitra kanal", "body": "Jual bersama modul Athena dan Resolve." },
+      { "title": "Mitra teknologi", "body": "Integrasikan pemindai dan tooling DevOps dengan Resolve." }
+    ]
+  },
+  "card": {
+    "title": "Jadwalkan panggilan kemitraan",
+    "subtitle": "Kemitraan reseller, teknologi, atau delivery.",
+    "iframeTitle": "Rapat Kemitraan"
+  },
+  "benefits": {
+    "eyebrow": "Manfaat kemitraan",
+    "title": "Semua yang Anda butuhkan <span>untuk menjual dan menghadirkan.</span>",
+    "leadBefore": "Ada pertanyaan? Kirim email ke",
+    "leadAfter": ".",
+    "items": [
+      { "title": "Portofolio AppSec", "body": "Hadirkan Athena dan Resolve tanpa membangun platform sendiri." },
+      { "title": "Pemberdayaan", "body": "Pelatihan, demo, dan dukungan teknis untuk tim Anda." },
+      { "title": "Go-to-market", "body": "Co-marketing, prospek, dan materi penjualan." },
+      { "title": "Dukungan delivery", "body": "Peluncuran, integrasi, dan customer success." }
+    ]
+  },
+  "network": {
+    "eyebrow": "Jaringan mitra",
+    "title": "Mitra <span>kami.</span>",
+    "lead": "Mitra teknologi dan delivery yang membantu pelanggan mengadopsi Athena dan Axiler Resolve.",
+    "logoAlt": "Logo {name}",
+    "emptyTitle": "Perusahaan Anda di sini",
+    "emptyBody": "Bergabunglah dengan jaringan mitra Axiler."
+  },
+  "cta": {
+    "title": "Tumbuh bersama<br></br><span>AppSec agentik.</span>",
+    "body": "Kemitraan reseller, teknologi, atau delivery. Jadwalkan panggilan dan kami akan memetakan model yang tepat untuk bisnis Anda.",
+    "email": "Kirim email ke tim"
+  }
+}

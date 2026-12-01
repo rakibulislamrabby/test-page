@@ -1,0 +1,12 @@
+{
+  "kicker": "เอเจนต์",
+  "dashboard": "แดชบอร์ด",
+  "flowTag": "{product} · โฟลว์",
+  "featureTag": "{product} · {feature}",
+  "capabilities": "ความสามารถ",
+  "whatItDoes": "{product} ทำอะไรได้บ้าง",
+  "blocked": "บล็อก",
+  "allowed": "อนุญาต",
+  "triage": "คัดกรอง",
+  "ctaSubtext": "ชมการทำงานบนระบบของคุณในเดโมสด 30 นาที ไม่มีสไลด์ มีแต่ข้อมูลของคุณ"
+}

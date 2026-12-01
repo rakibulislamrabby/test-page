@@ -1,0 +1,161 @@
+{
+  "intro": "These Terms and Conditions govern your access to and use of the Athena AppSec Suite, Axiler Resolve, and related services provided by {legalName}.",
+  "summary": "<strong>Summary:</strong> By using our services you agree to these terms. Athena provides agentic AppSec modules with shared context. Resolve triages findings from your existing tools into one ranked remediation queue. Axiler maintains SOC 2 Type II, ISO/IEC 27001, and GDPR-aligned controls. See our <privacy>Privacy Policy</privacy> for how we handle data.",
+  "sections": {
+    "acceptance": "1. Acceptance of Terms",
+    "serviceDescription": "2. Service Description",
+    "accounts": "3. Accounts and Acceptable Use",
+    "subscriptions": "4. Subscriptions and Lifetime Deals",
+    "intellectualProperty": "5. Intellectual Property",
+    "dataProtection": "6. Data Protection and Privacy",
+    "securityCompliance": "7. Security and Compliance",
+    "limitationOfLiability": "8. Limitation of Liability",
+    "termination": "9. Termination",
+    "governingLaw": "10. Governing Law",
+    "contact": "11. Contact"
+  },
+  "acceptance": {
+    "p1": "By accessing, registering for, or using Axiler's services, including Athena, Axiler Resolve, and the AppSec Suite (collectively, the \"Services\"), you agree to be bound by these Terms and Conditions.",
+    "p2": "If you are using the Services on behalf of an organization, you represent that you have authority to bind that organization to these Terms.",
+    "p3": "If you do not agree to these Terms, you may not access or use the Services.",
+    "p4": "We may update these Terms from time to time. Material changes will be posted on this page with a revised \"Last Updated\" date. Continued use after changes become effective constitutes acceptance where permitted by law."
+  },
+  "serviceDescription": {
+    "intro": "Axiler provides an application security platform designed for modern engineering and security teams:",
+    "athena": "<strong>Athena AppSec Suite:</strong> Agentic security modules that share context across your stack, including:",
+    "modules": {
+      "waf": {
+        "label": "WAF:",
+        "text": "Runtime protection, rule generation, and attack correlation"
+      },
+      "sast": {
+        "label": "SAST:",
+        "text": "Static analysis with findings prioritized in context"
+      },
+      "dast": {
+        "label": "DAST:",
+        "text": "Dynamic testing aligned with your application surface"
+      },
+      "api": {
+        "label": "API Security:",
+        "text": "API inventory and posture security"
+      },
+      "cloud": {
+        "label": "Cloud Security:",
+        "text": "Cloud posture and misconfiguration findings"
+      }
+    },
+    "resolve": "<strong>Axiler Resolve:</strong> Cross-context triage layer that ingests findings from third-party scanners and tools, correlates them with runtime and code context, and produces a ranked remediation queue with human-in-the-loop approval.",
+    "changes": "Service features, integrations, and availability may vary by plan. We may modify, improve, or discontinue features with reasonable notice where required by your agreement or applicable law."
+  },
+  "accounts": {
+    "agreeIntro": "You agree to:",
+    "agree": [
+      "Provide accurate registration and billing information",
+      "Maintain the confidentiality of account credentials",
+      "Notify us promptly of unauthorized access to your account",
+      "Use the Services only for lawful business purposes",
+      "Comply with applicable export control, privacy, and security laws"
+    ],
+    "mayNotIntro": "You may not:",
+    "mayNot": [
+      "Reverse engineer, decompile, or attempt to extract source code from the Services",
+      "Probe, scan, or test vulnerabilities of our systems without written authorization",
+      "Interfere with or disrupt the integrity or performance of the Services",
+      "Use the Services to build a competing product or service",
+      "Upload malware, unlawful content, or data you do not have rights to process",
+      "Resell or sublicense the Services except as expressly permitted in writing"
+    ],
+    "responsibility": "You are responsible for activity under your account and for configuring integrations, access controls, and retention settings within your workspace."
+  },
+  "subscriptions": {
+    "paidTitle": "Paid subscriptions",
+    "paid": [
+      "Fees, billing cycles, and plan limits are described at purchase or in your order form",
+      "Subscriptions renew automatically unless cancelled according to your agreement",
+      "Refunds are subject to your order form and applicable law"
+    ],
+    "lifetimeTitle": "Lifetime Deal terms",
+    "lifetimeIntro": "For Services acquired under a \"Lifetime Deal\":",
+    "lifetime": [
+      "\"Lifetime\" means the commercial operational lifetime of Axiler as a business entity, not the lifetime of the purchaser",
+      "Access is limited to core functionality available at the time of purchase, subject to reasonable product evolution",
+      "Axiler may modify or replace features after an initial twelve (12) month period",
+      "New or premium features may be offered as paid add-ons",
+      "Support levels may be revised subject to periodic review and applicable agreement terms",
+      "Lifetime Deals are non-transferable and non-refundable except where required by law or approved in writing by Axiler"
+    ]
+  },
+  "intellectualProperty": {
+    "p1": "Axiler and its licensors own all rights in the Services, including software, models, documentation, branding, and related intellectual property.",
+    "p2": "Subject to these Terms and your plan, we grant you a limited, non-exclusive, non-transferable right to access and use the Services for your internal business purposes during your subscription term.",
+    "p3": "You retain ownership of your data, configurations, and content you submit to the Services. You grant Axiler the rights necessary to host, process, and display that content solely to provide and improve the Services.",
+    "p4": "Feedback you provide may be used by Axiler without restriction or compensation, provided it does not include your confidential information."
+  },
+  "dataProtection": {
+    "privacyPolicy": "Our collection and use of personal data is described in our <privacy>Privacy Policy</privacy>, which is incorporated into these Terms by reference.",
+    "commitmentsIntro": "Key commitments include:",
+    "commitments": [
+      "Processing personal data in accordance with GDPR and applicable data protection laws",
+      "Processing security findings metadata on your behalf under your instructions for platform operations",
+      "Not selling personal data to third parties for their marketing purposes",
+      "Supporting data subject rights requests within timelines required by applicable law",
+      "Implementing appropriate safeguards for international data transfers"
+    ],
+    "dpa": "Enterprise customers may execute a data processing agreement that supplements these Terms for processor obligations."
+  },
+  "securityCompliance": {
+    "program": "Axiler maintains a security program designed to protect customer data and platform operations, including encryption, access controls, monitoring, and incident response.",
+    "frameworksIntro": "Axiler aligns with recognized frameworks and certifications, including:",
+    "frameworks": {
+      "soc2": {
+        "label": "SOC 2 Type II:",
+        "text": "Independent attestation of security, availability, and confidentiality controls"
+      },
+      "iso27001": {
+        "label": "ISO/IEC 27001:",
+        "text": "Information security management system practices"
+      },
+      "gdpr": {
+        "label": "GDPR:",
+        "text": "Privacy by design, processor obligations, and data subject rights support"
+      }
+    },
+    "responsibility": "You are responsible for securing credentials, configuring integrations appropriately, and reviewing remediation actions before deployment in production environments.",
+    "risk": "No security control eliminates all risk. You acknowledge that application security outcomes depend on your configurations, code, infrastructure, and operational practices."
+  },
+  "limitationOfLiability": {
+    "intro": "To the maximum extent permitted by applicable law:",
+    "limits": [
+      "Axiler's total aggregate liability arising from the Services is limited to the fees paid by you in the twelve (12) months preceding the event giving rise to the claim",
+      "Axiler is not liable for indirect, incidental, consequential, special, or punitive damages, including loss of profits, revenue, data, goodwill, or business opportunities"
+    ],
+    "exclusionsIntro": "Axiler is not liable for loss or damage resulting from:",
+    "exclusions": [
+      "Your configurations, integrations, or failure to apply recommended remediations",
+      "Third-party services, tools, or infrastructure outside Axiler's control",
+      "Events beyond reasonable control, including force majeure events",
+      "Unauthorized access caused by your failure to protect account credentials"
+    ],
+    "jurisdictions": "Some jurisdictions do not allow certain limitations. In those cases, limitations apply to the fullest extent permitted by law."
+  },
+  "termination": {
+    "p1": "You may stop using the Services at any time. Paid subscriptions may be subject to cancellation terms in your order form or billing agreement.",
+    "p2": "We may suspend or terminate access if you materially breach these Terms, pose a security risk, or use the Services unlawfully. Where practicable, we will provide notice before suspension except for urgent security or legal reasons.",
+    "p3": "Upon termination, your right to use the Services ends. Provisions that by their nature should survive termination will remain in effect, including intellectual property, confidentiality, limitation of liability, and governing law."
+  },
+  "governingLaw": {
+    "p1": "These Terms are governed by the laws of England and Wales, without regard to conflict of law principles.",
+    "p2": "You agree that the courts of England and Wales have exclusive jurisdiction over disputes arising from these Terms, subject to any mandatory consumer protections in your jurisdiction."
+  },
+  "contact": {
+    "title": "Axiler Legal and Privacy",
+    "email": "Email: <link>{email}</link>",
+    "website": "Website: <link>{website}</link>"
+  },
+  "toc": {
+    "title": "On this page",
+    "needHelp": "Need help?",
+    "privacyPolicy": "Privacy Policy →"
+  }
+}

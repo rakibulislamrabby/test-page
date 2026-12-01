@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "title": "Tempah Demo",
+    "description": "Tempah demo langsung AppSec Suite. Lihat modul agentik Athena dan Axiler Resolve pada stack anda. Kami biasanya membalas dalam masa kurang 30 minit pada hari bekerja."
+  },
+  "hero": {
+    "kickerTag": "Demo",
+    "kicker": "Bincang tentang stack anda dengan pasukan kami",
+    "title": "Lihat Athena",
+    "titleAccent": "pada stack anda.",
+    "sub": "Tempah demo langsung AppSec Suite. Lihat modul agentik Athena dan Axiler Resolve pada stack anda. Tiada slaid, hanya data anda.",
+    "points": [
+      {
+        "title": "Ejen Athena pada stack anda",
+        "body": "Modul WAF, SAST, DAST, API dan awan berkongsi konteks secara langsung."
+      },
+      {
+        "title": "Baris gilir berperingkat Resolve",
+        "body": "Penemuan berkorelasi daripada pengimbas sedia ada anda, disusun mengikut perkara yang penting."
+      },
+      {
+        "title": "Aliran kerja kelulusan manusia",
+        "body": "Cara pasukan anda mengesahkan konteks sebelum apa-apa dilancarkan."
+      }
+    ]
+  },
+  "card": {
+    "title": "Bercakap dengan Pasukan Kami",
+    "subtitle": "Kongsi beberapa butiran supaya pasukan kami boleh bersedia.",
+    "iframeTitle": "Tempah demo dengan Axiler",
+    "foot": "30 min · Waktu Singapura",
+    "openNewTab": "Buka dalam tab baharu",
+    "loading": "Memuatkan kalendar tempahan…"
+  },
+  "expect": {
+    "eyebrow": "Apa yang dijangka",
+    "title": "Panduan yang dibina <span>berdasarkan stack anda.</span>",
+    "quote": "“Athena memintas gangguan. Daripada mengejar amaran merentas papan pemuka SAST dan WAF yang berasingan, pasukan kami bekerja daripada satu baris gilir berperingkat dengan konteks penuh yang sudah dilampirkan.”",
+    "walkthrough": "Panduan langsung yang disesuaikan",
+    "connect": "Sambung",
+    "integrations": "Integrasi, tanpa perlu menggantikan sistem"
+  },
+  "scheduler": {
+    "timeZoneShort": "SGT",
+    "loading": "Memuatkan masa yang tersedia…",
+    "prevMonth": "Bulan sebelumnya",
+    "nextMonth": "Bulan seterusnya",
+    "noSlotsMonth": "Tiada masa tersedia bulan ini. Cuba bulan seterusnya.",
+    "noSlotsDay": "Tiada masa lagi pada hari ini.",
+    "booked": "Ditempah",
+    "pickDay": "Pilih hari dan masa",
+    "confirm": "Sahkan {when}",
+    "detailsTitle": "Butiran anda",
+    "selectOption": "-- pilih satu pilihan --",
+    "answerPlaceholder": "Tulis jawapan anda di sini",
+    "moreTitle": "Beberapa butiran lagi",
+    "stepOf": "Langkah {current} daripada {total}",
+    "next": "Seterusnya",
+    "back": "Kembali",
+    "changeTime": "Tukar masa",
+    "name": "Nama penuh",
+    "email": "E-mel kerja",
+    "phone": "Telefon",
+    "notes": "Ada apa-apa yang perlu kami tahu?",
+    "optional": "(pilihan)",
+    "required": "Wajib diisi",
+    "invalidEmail": "Masukkan alamat e-mel yang sah",
+    "invalidPhone": "Masukkan nombor telefon bimbit untuk negara yang dipilih",
+    "invalidName": "Masukkan nama yang sah",
+    "invalidCompany": "Masukkan nama syarikat yang sah",
+    "invalidJobTitle": "Masukkan jawatan yang sah",
+    "invalidField": "Semak jawapan ini",
+    "submit": "Tempah mesyuarat",
+    "submitting": "Menempah…",
+    "doneTitle": "Tempahan berjaya",
+    "doneBody": "Jemputan kalendar sedang dihantar ke {email}.",
+    "joinTeams": "Sertai mesyuarat",
+    "loadError": "Kalendar tidak dapat dimuatkan.",
+    "submitError": "Tempahan tidak dapat diselesaikan. Sila cuba lagi.",
+    "slotTaken": "Masa itu baru sahaja ditempah. Sila pilih masa lain.",
+    "retry": "Cuba lagi",
+    "maintenance": "Tempahan sedang diselenggara.",
+    "verifying": "Mengesahkan…",
+    "captchaHint": "Selesaikan pengesahan di atas, kemudian teruskan.",
+    "captchaFailed": "Kami tidak dapat mengesahkan anda. Sila cuba lagi."
+  },
+  "intake": {
+    "personalTitle": "Maklumat Peribadi",
+    "companyTitle": "Maklumat Syarikat",
+    "requirementsTitle": "Keperluan Anda",
+    "fullName": "Nama Penuh",
+    "businessEmail": "Alamat E-mel Perniagaan",
+    "mobile": "Nombor Telefon Bimbit",
+    "country": "Negara",
+    "companyName": "Nama Syarikat",
+    "jobTitle": "Jawatan",
+    "developers": "Bilangan Pembangun Perisian dalam Organisasi Anda",
+    "devZero": "Sifar",
+    "dev101": "101 dan ke atas",
+    "audience": "Adakah Anda Rakan Kongsi atau Pengguna Akhir?",
+    "partner": "Rakan Kongsi",
+    "endUser": "Pengguna Akhir",
+    "products": "Produk Axiler manakah yang paling anda minati?",
+    "productApplication": "Perlindungan Aplikasi",
+    "productCloud": "Pematuhan & Keselamatan Awan",
+    "productPlatform": "Platform Keselamatan Cloud-Native",
+    "expectations": "Apakah jangkaan anda untuk panggilan ini?",
+    "expectationsPlaceholder": "Beritahu kami perkara yang ingin anda bincangkan atau pelajari semasa panggilan.",
+    "countrySearch": "Cari negara",
+    "countrySearchEmpty": "Negara tidak dijumpai",
+    "businessEmailError": "E-mel perniagaan sahaja",
+    "thanksTitle": "Terima kasih",
+    "thanks": "Terima kasih atas minat anda terhadap Axiler. Pasukan kami akan menyemak permintaan anda dan menghubungi anda."
+  }
+}

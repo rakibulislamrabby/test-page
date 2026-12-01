@@ -1,0 +1,36 @@
+.v2 .v2-not-found {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.v2 .v2-not-found-main + .v2-footer {
+  margin-top: 0;
+}
+.v2 .v2-not-found__code {
+  margin: 0;
+  background: linear-gradient(180deg, #ffffff 0%, #7dc8e8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(88px, 14vw, 160px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.v2 .v2-not-found h1 {
+  margin-top: 12px;
+}
+.v2 .v2-not-found .v2-actions {
+  justify-content: center;
+  margin-top: 32px;
+}
+.v2 .v2-not-found .v2-btn {
+  height: 46px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font-size: 15px;
+}

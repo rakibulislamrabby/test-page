@@ -1,0 +1,12 @@
+{
+  "kicker": "Agen",
+  "dashboard": "Dasbor",
+  "flowTag": "{product} · Alur",
+  "featureTag": "{product} · {feature}",
+  "capabilities": "Kapabilitas",
+  "whatItDoes": "Apa yang dilakukan {product}",
+  "blocked": "Diblokir",
+  "allowed": "Diizinkan",
+  "triage": "Triase",
+  "ctaSubtext": "Lihat langsung di stack Anda dalam demo live 30 menit. Tanpa slide, hanya data Anda."
+}

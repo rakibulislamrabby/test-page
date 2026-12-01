@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "title": "合作夥伴計畫",
+    "description": "與 Axiler 合作，提供 Athena AppSec Suite 與 Axiler Resolve。認識我們的合作夥伴，並申請加入計畫。"
+  },
+  "hero": {
+    "kickerTag": "合作夥伴",
+    "kicker": "合作夥伴計畫",
+    "title": "與 Axiler",
+    "titleAccent": "攜手合作。",
+    "sub": "提供 Athena AppSec Suite 與 Axiler Resolve，協助客戶將智慧代理模組整合為單一排序修補佇列。",
+    "types": [
+      { "title": "通路合作夥伴", "body": "共同銷售 Athena 模組與 Resolve。" },
+      { "title": "技術合作夥伴", "body": "將掃描工具與 DevOps 工具整合至 Resolve。" }
+    ]
+  },
+  "card": {
+    "title": "預約合作洽談",
+    "subtitle": "經銷、技術或導入服務合作。",
+    "iframeTitle": "合作洽談會議"
+  },
+  "benefits": {
+    "eyebrow": "合作夥伴權益",
+    "title": "銷售與交付<span>所需的一切。</span>",
+    "leadBefore": "想先提問？請來信",
+    "leadAfter": "。",
+    "items": [
+      { "title": "AppSec 產品組合", "body": "無須自建平台，即可提供 Athena 與 Resolve。" },
+      { "title": "賦能支援", "body": "為您的團隊提供訓練、展示與技術支援。" },
+      { "title": "市場推廣", "body": "聯合行銷、潛在客戶與銷售資料。" },
+      { "title": "導入支援", "body": "部署、整合與客戶成功服務。" }
+    ]
+  },
+  "network": {
+    "eyebrow": "合作夥伴網路",
+    "title": "我們的<span>合作夥伴。</span>",
+    "lead": "協助客戶導入 Athena 與 Axiler Resolve 的技術與導入服務合作夥伴。",
+    "logoAlt": "{name} 標誌",
+    "emptyTitle": "您的公司就在這裡",
+    "emptyBody": "加入 Axiler 合作夥伴網路。"
+  },
+  "cta": {
+    "title": "攜手成長，<br></br><span>邁向智慧代理 AppSec。</span>",
+    "body": "經銷、技術或導入服務合作。預約洽談，我們將為您的業務規劃最合適的合作模式。",
+    "email": "寄信給團隊"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "kicker": "Legal",
+  "policies": "Kebijakan",
+  "lastUpdated": "Terakhir diperbarui <strong>{date}</strong>",
+  "notice": {
+    "text": "Dokumen ini diterjemahkan untuk kemudahan Anda. Versi bahasa Inggris adalah versi yang mengikat secara hukum dan berlaku jika terdapat perbedaan.",
+    "link": "Baca versi bahasa Inggris"
+  },
+  "meta": {
+    "privacy": {
+      "title": "Kebijakan Privasi",
+      "description": "Cara Axiler mengumpulkan, menggunakan, dan melindungi informasi pribadi Anda saat Anda menggunakan Athena dan layanan terkait."
+    },
+    "terms": {
+      "title": "Syarat dan Ketentuan",
+      "description": "Syarat dan ketentuan yang mengatur penggunaan layanan Axiler oleh Anda, termasuk Athena AppSec Suite."
+    }
+  },
+  "privacy": {
+    "title": "Kebijakan Privasi",
+    "subtitle": "Cara kami mengumpulkan, menggunakan, dan melindungi informasi pribadi di Athena, Axiler Resolve, dan axiler.com."
+  },
+  "terms": {
+    "title": "Syarat dan Ketentuan",
+    "subtitle": "Ketentuan yang mengatur penggunaan Athena, Axiler Resolve, dan layanan Axiler terkait oleh Anda."
+  }
+}

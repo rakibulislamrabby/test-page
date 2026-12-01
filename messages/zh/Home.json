@@ -1,0 +1,291 @@
+{
+  "meta": {
+    "title": "Athena by Axiler | AppSec Suite",
+    "description": "AppSec Suite 集成 Athena 智能体模块与 Axiler Resolve 跨上下文分诊。WAF、SAST、DAST、API 与云安全共享上下文，汇入一个排序队列。"
+  },
+  "hero": {
+    "badge": "新",
+    "kicker": "AppSec Suite · Athena + Resolve",
+    "title": "关联安全发现。<accent>明确优先修复。</accent>",
+    "sub": "一个 AppSec Suite，集智能体模块与智能优先级排序于一体。Athena 在您的整个技术栈中发现风险，Resolve 跨工具分诊安全发现，告诉您应先修复什么。",
+    "bookDemo": "预约演示",
+    "seeHow": "了解运作方式",
+    "proof": {
+      "card": "无需信用卡",
+      "review": "审查附带上下文的代码发现",
+      "soc2": "SOC 2 Type II 认证"
+    }
+  },
+  "visual": {
+    "modulesLabel": "Athena · 智能体模块",
+    "status": {
+      "pull": "正在拉取 Athena 与扫描器数据",
+      "process": "Resolve 处理中",
+      "noise": "噪音已清除",
+      "cases": "案例已排序",
+      "approve": "人工审批",
+      "solved": "问题已解决"
+    },
+    "thirdParty": "第三方",
+    "thirdPartySub": "您已有的扫描器",
+    "noise": {
+      "title": "噪音已清除",
+      "duplicates": "<b>{count}</b> 个重复项",
+      "unreachable": "<b>{count}</b> 个不可达",
+      "theoretical": "<b>{count}</b> 个仅理论风险"
+    },
+    "engineIdle": "关联引擎",
+    "engineWork": "正在处理上下文",
+    "signals": {
+      "reachable": "可达路径",
+      "exploit": "已验证可利用",
+      "traffic": "实时流量",
+      "owner": "已匹配负责人"
+    },
+    "fixNote": "示例说明",
+    "fixTitle": "优先修复项",
+    "fixRows": {
+      "sqli": "SQL 注入",
+      "bucket": "公开存储桶",
+      "bola": "用户对象 BOLA"
+    },
+    "approveTitle": "人工审批",
+    "approveSub": "修复上线前先审核排序结果",
+    "approveWait": "等待审核",
+    "approveOk": "已批准",
+    "fixSolving": "修复中",
+    "fixFixed": "已解决",
+    "fixResolved": "已解决"
+  },
+  "severity": {
+    "critical": "严重",
+    "high": "高危"
+  },
+  "logos": {
+    "title": "我们守护的组织",
+    "sub": "信赖我们的品牌",
+    "aria": "客户品牌",
+    "connect": "连接",
+    "connectSub": "您现有的工具"
+  },
+  "problem": {
+    "eyebrow": "问题所在",
+    "title": "AppSec 正淹没在<br></br>自身的信号之中。",
+    "lead": "您的扫描器都在尽职工作。问题在于您有七个扫描器，各说各的语言，各写各的仪表盘。数据都在，上下文却缺失。",
+    "overload": {
+      "label": "告警过载",
+      "title": "缺乏明确优先级的队列",
+      "copy": "重复的发现和缺失的上下文，让人更难区分哪些问题可立即处理、哪些还需调查。"
+    },
+    "tools": {
+      "label": "工具割裂",
+      "title": "上下文分散在各个仪表盘",
+      "copy": "代码、运行时、API 和云的安全发现分散在不同工具中，比较其严重性与上下文需要额外工作。"
+    },
+    "manual": {
+      "label": "人工分诊",
+      "title": "大量时间耗在串联线索上",
+      "copy": "团队必须先比对发现、核查上下文、协调负责人，才能决定修复什么。"
+    },
+    "pipeline": {
+      "scan": "扫描",
+      "sort": "整理",
+      "check": "核查",
+      "route": "分派",
+      "fix": "修复"
+    }
+  },
+  "compare": {
+    "eyebrow": "前后对比",
+    "title": "从七个仪表盘<br></br><accent>到一个排序队列。</accent>",
+    "without": "没有 Axiler",
+    "oldTitle": "每个工具都有自己的队列。",
+    "oldStrong": "多个独立队列待审查",
+    "oldSmall": "分散在互不相连的仪表盘中",
+    "source": "来源",
+    "reviewStatus": "审查状态",
+    "review": "待审查",
+    "oldPoints": {
+      "context": {
+        "title": "没有共享上下文",
+        "copy": "无论可达还是未使用，发现看起来都一样。"
+      },
+      "triage": {
+        "title": "人工分诊",
+        "copy": "靠电子表格人工关联，拖慢修复。"
+      },
+      "verify": {
+        "title": "无补丁验证",
+        "copy": "需人工跟进确认是否修复。"
+      }
+    },
+    "with": "使用 Axiler",
+    "rank": {
+      "sqli": "SQL 注入",
+      "bucket": "公开存储桶",
+      "bola": "BOLA"
+    },
+    "newPoints": {
+      "queue": {
+        "title": "一个优先级队列",
+        "copy": "智能体模块将上下文合并为一个排序列表，而不是数百条重复告警"
+      },
+      "context": {
+        "title": "每个发现都有完整上下文",
+        "copy": "SAST 路径、DAST 利用证明、WAF 实时探测与 API 暴露面，尽在同一视图"
+      },
+      "approval": {
+        "title": "人机协同审批",
+        "copy": "共享上下文在进入团队处理队列前先经过审查"
+      },
+      "confirm": {
+        "title": "智能体确认修复",
+        "copy": "部署后 SAST、DAST 与 WAF 自动复测，漏洞消除后同步状态"
+      }
+    }
+  },
+  "triage": {
+    "eyebrow": "Athena + Resolve",
+    "title": "多个模块，<br></br><accent>一个分诊层。</accent>",
+    "lead": "Athena 的五个智能体模块负责检测并共享上下文。Axiler Resolve 将其与您现有的扫描器关联，再交给团队一个待审批的排序队列。",
+    "modulesLabel": "Athena · 智能体模块",
+    "modules": {
+      "sast": {
+        "title": "Agentic Code Analysis",
+        "copy": "覆盖 SAST、SCA、IaC、APK 和容器镜像，并与其他智能体共享风险路径。"
+      },
+      "dast": {
+        "title": "Agentic DAST",
+        "copy": "探测线上应用，确认真正可被利用的问题。"
+      },
+      "api": {
+        "title": "API Security",
+        "copy": "为整个技术栈绘制 API 暴露面。"
+      },
+      "waf": {
+        "title": "Agentic WAF",
+        "copy": "监视攻击流量，并将实时信号输入 Resolve。"
+      },
+      "cloud": {
+        "title": "Agentic Cloud Security",
+        "copy": "标记云安全态势与面向互联网的资产，送入队列。"
+      },
+      "thirdParty": {
+        "title": "第三方扫描器",
+        "copy": "接入您已在使用的工具的发现。"
+      }
+    },
+    "core": "跨上下文分诊",
+    "human": {
+      "title": "人机协同",
+      "copy": "共享上下文在进入团队处理队列前先经过审查。"
+    },
+    "queue": {
+      "title": "一个排序队列",
+      "copy": "关联后的发现呈现为一个统一的优先级列表。"
+    }
+  },
+  "how": {
+    "eyebrow": "运作方式",
+    "title": "智能体协同。<br></br>您来审批。<accent>然后修复。</accent>",
+    "lead": "Athena 的智能体模块负责检测并共享上下文。Axiler Resolve 在您现有的技术栈中对其分诊，交付一个可直接处理的排序队列。",
+    "step": "第 {index} 步",
+    "steps": {
+      "connect": {
+        "title": "连接",
+        "copy": "连接您现有的扫描器，或运行 Athena 的智能体模块。Resolve 将它们的发现汇入共享的审查工作流。"
+      },
+      "sync": {
+        "title": "智能体同步",
+        "copy": "Agentic Code Analysis、DAST、WAF、API 与云模块实时共享上下文。同一路径上的代码缺陷、云暴露、实时探测与利用证明，合并为一个关联发现。"
+      },
+      "rank": {
+        "title": "审批与排序",
+        "copy": "Resolve 将 Athena 智能体的输出与第三方发现相关联。建议的资产权重由您的团队核验或调整，并结合可利用性与可达性综合评估。"
+      },
+      "remediate": {
+        "title": "修复",
+        "copy": "附带完整的跨模块上下文，将修复任务分派给对应团队。Athena 跟踪复测，并在各智能体一致确认漏洞消除后予以确认。"
+      }
+    }
+  },
+  "workflows": {
+    "eyebrow": "智能体工作流",
+    "title": "五个智能体。一个队列。<br></br><accent>完整上下文。</accent>",
+    "lead": "智能体之间相互传递发现，让每条告警都带有代码路径、利用证明、实时探测和暴露面上下文。"
+  },
+  "quotes": {
+    "eyebrow": "客户评价",
+    "title": "交付更快，<br></br>噪音更少。"
+  },
+  "event": {
+    "booth": "{booth} 号展位",
+    "details": "查看活动详情",
+    "calendar": "添加到日历",
+    "recap": "活动回顾",
+    "title": "Axiler 亮相 <accent>GovWare 2026</accent>",
+    "lead": "创始人登台演讲、与安全领袖三天的深入交流，以及 {booth} 号展位上的精彩瞬间。",
+    "readRecap": "阅读回顾"
+  },
+  "metrics": {
+    "eyebrow": "Agentic Code Analysis",
+    "title": "理解风险。<br></br>审查下一步。",
+    "copy": "在同一个审查工作流中扫描源代码、依赖项、基础设施、Android 安装包和容器镜像。",
+    "items": {
+      "sast": {
+        "title": "SAST",
+        "copy": "审查源代码发现"
+      },
+      "sca": {
+        "title": "SCA",
+        "copy": "检查存在漏洞的依赖包"
+      },
+      "iac": {
+        "title": "IaC",
+        "copy": "扫描基础设施即代码"
+      },
+      "apk": {
+        "title": "APK",
+        "copy": "扫描 Android 应用安装包"
+      },
+      "image": {
+        "title": "容器镜像扫描",
+        "copy": "扫描容器镜像中的已知风险"
+      }
+    }
+  },
+  "blog": {
+    "eyebrow": "博客精选",
+    "title": "AppSec 研究<br></br>与一线笔记。",
+    "lead": "Axiler 研究团队关于智能体安全、进攻性 AI 及其对防御者意义的观点。",
+    "readMore": "在 Medium 上阅读",
+    "allTitle": "全部文章",
+    "allCopy": "研究笔记、事件剖析与产品思考。"
+  },
+  "faq": {
+    "eyebrow": "常见问题",
+    "title": "您的问题，<accent>我们来解答。</accent>",
+    "copy": "没找到需要的信息？请发送邮件至 <mail>sales@axiler.com</mail>，我们的团队将为您解答。"
+  },
+  "cta": {
+    "eyebrow": "聊一聊",
+    "title": "准备好<br></br><accent>形成闭环了吗？</accent>",
+    "copy": "在 30 分钟的实时演示中，看 Athena 如何关联您真实技术栈中的发现。没有幻灯片，只有您的数据。",
+    "bookDemo": "预约演示",
+    "explore": "探索套件",
+    "proof": {
+      "demo": {
+        "title": "30 分钟",
+        "copy": "基于您技术栈的实时演示"
+      },
+      "review": {
+        "title": "审查",
+        "copy": "附带上下文的代码发现"
+      },
+      "soc2": {
+        "title": "SOC 2",
+        "copy": "Type II 认证"
+      }
+    }
+  }
+}

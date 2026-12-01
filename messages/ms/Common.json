@@ -1,0 +1,30 @@
+{
+  "bookDemo": "Tempah Demo",
+  "letsTalk": "Mari berbincang",
+  "exploreSuite": "Terokai suite",
+  "withAthena": "dengan Athena.",
+  "demoCta": {
+    "speedTitle": "Kami membalas dalam masa kurang 30 minit",
+    "speedLong": " balasan",
+    "stripTitle": "Balasan dalam masa kurang 30 minit",
+    "stripSub": "Maklum balas biasanya dalam masa <strong>kurang 30 minit</strong> pada hari bekerja selepas anda menempah.",
+    "note": "Kami biasanya membalas dalam masa <strong>kurang 30 minit</strong>"
+  },
+  "proof": {
+    "demo": {
+      "title": "30 min",
+      "copy": "Demo langsung pada stack anda"
+    },
+    "review": {
+      "title": "Semakan",
+      "copy": "Penemuan kod dengan konteks"
+    },
+    "soc2": {
+      "title": "SOC 2",
+      "copy": "Diperakui Type II"
+    }
+  },
+  "redirect": {
+    "movedTo": "Halaman ini telah dipindahkan ke <link>{label}</link>."
+  }
+}

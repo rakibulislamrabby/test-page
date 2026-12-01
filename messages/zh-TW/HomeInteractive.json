@@ -1,0 +1,470 @@
+{
+  "faq": [
+    {
+      "q": "Athena 會取代我們既有的掃描工具嗎？",
+      "a": "不會。Athena 可與您既有的工具協同運作，包括 Snyk、Semgrep、SonarQube 與 GitHub GHAS。保留您的掃描工具，並將其發現帶入共享的工作流程。"
+    },
+    {
+      "q": "智慧代理模組之間如何溝通？",
+      "a": "Agentic Code Analysis、DAST、WAF、API 與雲端資安模組即時共享發現。當 SAST 標記出一條程式碼路徑，DAST 就知道該測試哪裡，WAF 知道該監看哪些流量，雲端代理程式則標記出曝險的資產。這些共享脈絡經過人工審核，匯入單一排序佇列。"
+    },
+    {
+      "q": "AI 優先排序實際上如何運作？",
+      "a": "Athena 綜合 CVSS、漏洞利用預測、WAF 即時探測訊號、DAST 利用證明、程式碼可達性與您的業務脈絡。一個從未被呼叫的函式庫中的嚴重 CVE，分數會低於公開 API 上正遭探測且可達的問題。"
+    },
+    {
+      "q": "什麼是人機協作審核？",
+      "a": "在關聯後的發現進入排序佇列之前，您的團隊會審查所有代理程式整合的脈絡。自動化負責提議，人來審核。優先排序與分派的決定權始終在您手上。"
+    },
+    {
+      "q": "部署需要多久？",
+      "a": "多數團隊在串接第一個工具後 30 分鐘內，就能看到第一批關聯發現。完整部署智慧代理模組與整合，通常不到一天。"
+    },
+    {
+      "q": "Athena 會儲存我們的原始碼嗎？",
+      "a": "不會。Athena 處理的是發現的中繼資料：檔案路徑、弱點類型與嚴重性，而非您的原始碼。資料在靜態儲存與傳輸過程中皆經過加密。我們已通過 SOC 2 Type II 認證。"
+    }
+  ],
+  "workflow": {
+    "aria": "代理程式工作流程",
+    "detailsAria": "{label}詳情",
+    "note": "示意範例",
+    "tabs": {
+      "shared": {
+        "label": "共享脈絡",
+        "points": {
+          "picture": {
+            "title": "一項發現，全貌盡現",
+            "copy": "SAST 標記程式碼路徑，DAST 證明可被利用，WAF 顯示即時探測，雲端代理程式找出曝險資產。Resolve 將其合併為一項關聯項目。",
+            "example": {
+              "title": "POST /api/orders 的 SQL injection",
+              "badge": "嚴重",
+              "left": {
+                "label": "CVSS",
+                "value": "7.2"
+              },
+              "right": {
+                "label": "Resolve 排名",
+                "value": "847 項中第 1"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "可達路徑",
+                  "detail": "orders/service.ts:142 → db.query()",
+                  "chip": "已確認"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "已證實可利用",
+                  "detail": "Payload ' OR 1=1 -- 回傳 2,401 筆資料",
+                  "chip": "已證實"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "正遭探測",
+                  "detail": "過去一小時來自 37 個 IP 的 1,284 次請求",
+                  "chip": "進行中"
+                },
+                "cloud": {
+                  "agent": "雲端",
+                  "title": "對外公開",
+                  "detail": "ALB orders-prod · 公用子網路",
+                  "chip": "進行中"
+                }
+              },
+              "status": "等待人工審核",
+              "cta": "審核並分派"
+            }
+          },
+          "ranked": {
+            "title": "依當下真正重要的事排序",
+            "copy": "CVSS 只是起點，不是答案。排名會權衡可達性、即時流量、利用證明，以及代理程式已掌握的資訊。",
+            "example": {
+              "title": "為何排在 847 項中第 1",
+              "badge": "已排序",
+              "left": {
+                "label": "CVSS",
+                "value": "7.2"
+              },
+              "right": {
+                "label": "Resolve 排名",
+                "value": "847 項中第 1"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "正式環境中可達",
+                  "detail": "由 orders 結帳路徑呼叫",
+                  "chip": "已加權"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "已附利用證明",
+                  "detail": "Payload 回傳 2,401 筆資料",
+                  "chip": "已加權"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "當下即時流量",
+                  "detail": "過去一小時 1,284 次探測",
+                  "chip": "已加權"
+                },
+                "risk": {
+                  "agent": "風險",
+                  "title": "CVSS 不等於排名",
+                  "detail": "因可達且正遭探測，7.2 分躍升第 1",
+                  "chip": "當下"
+                }
+              },
+              "status": "依共享脈絡排序",
+              "cta": "查看排序因素"
+            }
+          },
+          "trusted": {
+            "title": "每個團隊都信任的同一份清單",
+            "copy": "不必再對帳七個儀表板。工程、AppSec 與維運團隊依據同一個排序佇列與相同證據行動。",
+            "example": {
+              "title": "優先修補項目",
+              "badge": "佇列",
+              "left": {
+                "label": "待處理項目",
+                "value": "12"
+              },
+              "right": {
+                "label": "本項",
+                "value": "#1"
+              },
+              "rows": {
+                "q1": {
+                  "agent": "01",
+                  "title": "SQL injection · /api/orders",
+                  "detail": "支付工程團隊 · 已附完整代理程式脈絡",
+                  "chip": "下一個"
+                },
+                "q2": {
+                  "agent": "02",
+                  "title": "公開儲存貯體",
+                  "detail": "雲端 + WAF 脈絡 · s3://billing-exports",
+                  "chip": "排隊中"
+                },
+                "q3": {
+                  "agent": "03",
+                  "title": "使用者物件 BOLA",
+                  "detail": "API + DAST 脈絡 · GET /v2/users/{id}",
+                  "chip": "排隊中"
+                },
+                "team": {
+                  "agent": "團隊",
+                  "title": "AppSec 與工程共用同一份清單",
+                  "detail": "不再有分開的 SAST、DAST 或 WAF 佇列",
+                  "chip": "共用"
+                }
+              },
+              "status": "單一排序佇列",
+              "cta": "開啟佇列"
+            }
+          }
+        }
+      },
+      "modules": {
+        "label": "智慧代理模組",
+        "points": {
+          "agents": {
+            "title": "五個代理程式，同一條路徑",
+            "copy": "SAST、DAST、WAF、API 與雲端模組同時監看同一個問題，各自補上只有自己看得到的脈絡。",
+            "example": {
+              "title": "監看 POST /api/orders 的代理程式",
+              "badge": "5 個代理程式",
+              "left": {
+                "label": "代理程式",
+                "value": "5 / 5"
+              },
+              "right": {
+                "label": "路徑",
+                "value": "1"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "已共享程式碼路徑",
+                  "detail": "orders/service.ts:142 → db.query()",
+                  "chip": "在路徑上"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "已附利用證明",
+                  "detail": "Payload ' OR 1=1 -- 回傳 2,401 筆資料",
+                  "chip": "在路徑上"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "已附即時探測",
+                  "detail": "過去一小時來自 37 個 IP 的 1,284 次請求",
+                  "chip": "在路徑上"
+                },
+                "api": {
+                  "agent": "API",
+                  "title": "已對應端點",
+                  "detail": "POST /api/orders · 公開 OpenAPI 路由",
+                  "chip": "在路徑上"
+                }
+              },
+              "status": "五個代理程式，同一條路徑",
+              "cta": "查看代理程式地圖"
+            }
+          },
+          "realtime": {
+            "title": "脈絡即時流動",
+            "copy": "當 SAST 標記出可達的查詢，DAST 就知道去哪裡證明可被利用，WAF 監看即時流量，雲端代理程式標記曝險資產。",
+            "example": {
+              "title": "POST /api/orders 的交接",
+              "badge": "即時",
+              "left": {
+                "label": "上次傳遞",
+                "value": "4 秒前"
+              },
+              "right": {
+                "label": "下一個",
+                "value": "雲端"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "標記可達查詢",
+                  "detail": "4 秒前已將路徑傳給 DAST",
+                  "chip": "已傳送"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "證實可被利用",
+                  "detail": "已將 payload 傳給 WAF",
+                  "chip": "已傳送"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "比對即時探測",
+                  "detail": "已將流量傳給雲端代理程式",
+                  "chip": "已傳送"
+                },
+                "cloud": {
+                  "agent": "雲端",
+                  "title": "檢查曝險中",
+                  "detail": "ALB orders-prod · 公用子網路",
+                  "chip": "當下"
+                }
+              },
+              "status": "代理程式正在傳遞脈絡",
+              "cta": "查看即時同步"
+            }
+          },
+          "merged": {
+            "title": "送到您面前前就已合併",
+            "copy": "Resolve 將這些訊號關聯為一個項目。您不必拼湊五個儀表板，才能判斷發現是否屬實。",
+            "example": {
+              "title": "五個訊號，一項發現",
+              "badge": "已合併",
+              "left": {
+                "label": "輸入訊號",
+                "value": "5"
+              },
+              "right": {
+                "label": "輸出項目",
+                "value": "1"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "含程式碼路徑",
+                  "detail": "orders/service.ts:142 → db.query()",
+                  "chip": "已合併"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "含利用證明",
+                  "detail": "Payload 回傳 2,401 筆資料",
+                  "chip": "已合併"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "含即時探測",
+                  "detail": "過去一小時 1,284 次請求",
+                  "chip": "已合併"
+                },
+                "cloud": {
+                  "agent": "雲端",
+                  "title": "含曝險資訊",
+                  "detail": "對外公開的 ALB orders-prod",
+                  "chip": "已合併"
+                }
+              },
+              "status": "一項關聯項目",
+              "cta": "開啟發現"
+            }
+          }
+        }
+      },
+      "approval": {
+        "label": "人工審核",
+        "points": {
+          "review": {
+            "title": "排序前由您審查",
+            "copy": "系統先彙整共享脈絡。在您這方有人審查之前，任何項目都不會進入團隊執行的佇列。",
+            "example": {
+              "title": "POST /api/orders 的 SQL injection",
+              "badge": "待審核",
+              "left": {
+                "label": "建議排名",
+                "value": "847 項中第 1"
+              },
+              "right": {
+                "label": "審查者",
+                "value": "AppSec"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "已確認可達路徑",
+                  "detail": "orders/service.ts:142 → db.query()",
+                  "chip": "就緒"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "已附利用證明",
+                  "detail": "Payload ' OR 1=1 -- 回傳 2,401 筆資料",
+                  "chip": "就緒"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "已附即時探測",
+                  "detail": "來自 37 個 IP 的 1,284 次請求",
+                  "chip": "就緒"
+                },
+                "gate": {
+                  "agent": "關卡",
+                  "title": "等待人工審查",
+                  "detail": "尚未進入排序佇列",
+                  "chip": "暫停"
+                }
+              },
+              "status": "等待人工審核",
+              "cta": "審查發現"
+            }
+          },
+          "override": {
+            "title": "必要時可覆寫",
+            "copy": "Resolve 依可利用性與可達性建議資產權重。團隊可在分派前驗證或調整該權重。",
+            "example": {
+              "title": "/api/orders 的建議權重",
+              "badge": "覆寫",
+              "left": {
+                "label": "建議",
+                "value": "嚴重"
+              },
+              "right": {
+                "label": "由您決定",
+                "value": "編輯"
+              },
+              "rows": {
+                "risk": {
+                  "agent": "風險",
+                  "title": "建議排名第 1",
+                  "detail": "可達、已遭利用、對外公開",
+                  "chip": "驗證"
+                },
+                "asset": {
+                  "agent": "資產",
+                  "title": "支付 API 權重",
+                  "detail": "建議為高 · 可調降或調升",
+                  "chip": "編輯"
+                },
+                "sast": {
+                  "agent": "SAST",
+                  "title": "證據持續保留",
+                  "detail": "覆寫不會移除代理程式脈絡",
+                  "chip": "保留"
+                },
+                "owner": {
+                  "agent": "負責人",
+                  "title": "仍分派給支付工程團隊",
+                  "detail": "除非您另選其他團隊",
+                  "chip": "保留"
+                }
+              },
+              "status": "權重由您確認",
+              "cta": "調整權重"
+            }
+          },
+          "route": {
+            "title": "審核後送交負責人",
+            "copy": "審核通過後，同一份證據會送到能修補的團隊。變更上線後，Athena 會追蹤重新測試。",
+            "example": {
+              "title": "將 SQL injection 分派給支付工程團隊",
+              "badge": "審核",
+              "left": {
+                "label": "審核後排名",
+                "value": "#1"
+              },
+              "right": {
+                "label": "負責人",
+                "value": "支付"
+              },
+              "rows": {
+                "owner": {
+                  "agent": "負責人",
+                  "title": "支付工程團隊",
+                  "detail": "orders-api 服務 · 建議負責人",
+                  "chip": "指派"
+                },
+                "sast": {
+                  "agent": "SAST",
+                  "title": "已附完整脈絡",
+                  "detail": "路徑、利用證明與即時探測一併附上",
+                  "chip": "已附上"
+                },
+                "retest": {
+                  "agent": "重測",
+                  "title": "部署後由代理程式確認",
+                  "detail": "SAST、DAST 與 WAF 重新測試同一路徑",
+                  "chip": "排隊中"
+                },
+                "gate": {
+                  "agent": "關卡",
+                  "title": "AppSec 已審核",
+                  "detail": "進入團隊執行的排序佇列",
+                  "chip": "下一個"
+                }
+              },
+              "status": "可審核並分派",
+              "cta": "審核並分派"
+            }
+          }
+        }
+      }
+    }
+  },
+  "quotes": {
+    "previous": "上一則見證",
+    "next": "下一則見證",
+    "items": [
+      {
+        "quote": "Athena 幫我們濾除了雜訊。團隊不必再分別追著 SAST 與 WAF 儀表板的警示，而是在單一排序佇列中作業，完整脈絡都已附上。",
+        "initials": "SG",
+        "role": "執行長",
+        "company": "Skilledin Green"
+      },
+      {
+        "quote": "Axiler 團隊協助我們串接既有的掃描工具，第一天就看到關聯後的發現。我們花在試算表上的時間更少，更專注修補真正重要的問題。",
+        "initials": "AP",
+        "role": "總經理",
+        "company": "aamarPay"
+      },
+      {
+        "quote": "Axiler 幫助我們更快補上資安缺口。弱點的優先排序依據利用證明與即時流量脈絡，而不只是孤立的 CVSS 分數。",
+        "initials": "RP",
+        "role": "IT 主管",
+        "company": "Renata PLC"
+      }
+    ]
+  }
+}

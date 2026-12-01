@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "title": "功能",
+    "description": "探索 Athena 的五大智能体模块（WAF、SAST、DAST、API、云），以及 Axiler Resolve 跨上下文分诊，汇聚为一个排序修复队列。"
+  },
+  "hero": {
+    "kickerLabel": "平台",
+    "kicker": "功能",
+    "title": "五大智能体模块。<br></br>一套互联的 <em>AppSec 体系。</em>",
+    "sub": "Athena 的智能体 WAF、SAST、DAST、API 和云安全模块自动共享上下文。Axiler Resolve 将来自每个智能体和第三方工具的发现分诊为一个排序队列。",
+    "subMcp": "Athena 的智能体 WAF、SAST、DAST、API 与 MCP 以及云安全模块自动共享上下文。Axiler Resolve 将来自每个智能体和第三方工具的发现分诊为一个排序队列。"
+  },
+  "metrics": {
+    "agents": {
+      "value": "5 个智能体",
+      "label": "WAF、SAST、DAST、API、云"
+    },
+    "resolve": {
+      "value": "Resolve",
+      "label": "跨上下文分诊"
+    },
+    "queue": {
+      "value": "1 个队列",
+      "label": "排序修复"
+    },
+    "hitl": {
+      "value": "HITL",
+      "label": "修复前人工审批"
+    }
+  },
+  "exploreModule": "探索 {title}",
+  "modules": {
+    "sast": {
+      "num": "模块 01",
+      "highlight": "结合可达性的代码缺陷",
+      "description": "扫描源代码、依赖项、基础设施、Android 应用包和容器镜像。与 DAST 和 WAF 共享发现，让每条结果都带有其他智能体可据以行动的源码上下文。",
+      "bullets": [
+        "SAST",
+        "SCA",
+        "IaC",
+        "APK",
+        "容器镜像扫描"
+      ],
+      "panel": {
+        "label": "SAST · SCA · IaC · APK · 容器镜像扫描",
+        "sqliSev": "严重 · SQLi",
+        "sqliBody": "<kw>student.py</kw> 中的 UserRepository.findByEmail()",
+        "sqliMeta": "可达 · 已与 WAF 探测上下文共享",
+        "secretsSev": "高危 · 密钥",
+        "secretsBody": "<kw>config/settings.py</kw> 中的 API 密钥"
+      }
+    },
+    "dast": {
+      "num": "模块 02",
+      "highlight": "预发布环境中的漏洞利用证明",
+      "description": "通过实时扫描终端和 AI 渗透测试助手探测运行中的应用。复测循环确保每次修复后 SAST、WAF 与 Resolve 保持一致。",
+      "bullets": [
+        "实时流式输出的扫描执行",
+        "主机与凭据管理",
+        "提供修复指导的 AI DAST 助手"
+      ],
+      "panel": {
+        "label": "实时扫描 · 预发布环境",
+        "loginBody": "<kw>POST /api/login</kw> · 已确认 SQL 注入",
+        "loginMeta": "已附漏洞利用证明 · 已为 SAST 路径排队复测",
+        "loginBadge": "严重",
+        "adminBody": "<kw>GET /admin/users</kw> · BOLA 检查通过",
+        "adminBadge": "安全"
+      }
+    },
+    "waf": {
+      "num": "模块 03",
+      "highlight": "实时攻击信号",
+      "description": "监控生产流量，实时拦截攻击，并告知其他智能体当前正被探测的目标。AI 规则生成器、虚拟补丁和调查功能集于一个控制台。",
+      "bullets": [
+        "ML 与特征签名双检测引擎",
+        "AI 规则生成器与虚拟补丁",
+        "对接 Jira 与 Slack 工作流的调查功能"
+      ],
+      "panel": {
+        "label": "实时流量 · 最近 60 分钟",
+        "lfiBody": "针对 <kw>/file-manager/ckeditor</kw> 的 LFI 探测",
+        "lfiMeta": "ML 87.2% · 已拦截 403 · 新加坡",
+        "blocked": "已拦截",
+        "botBody": "GPTBot 爬取 <kw>/pricing</kw>"
+      }
+    },
+    "api": {
+      "num": "模块 04",
+      "highlight": "映射每个端点",
+      "description": "发现影子 API，划分风险等级，并向 SAST、DAST 和 WAF 提供暴露面上下文。自动化测试在上线前捕获错误配置。",
+      "descriptionMcp": "发现影子 API 和 MCP 工具调用，划分风险等级，并向 SAST、DAST 和 WAF 提供暴露面上下文。自动化测试在上线前捕获错误配置。",
+      "bullets": [
+        "API 发现与资产清单",
+        "影子与僵尸端点分类",
+        "自动化 API 安全测试目录"
+      ],
+      "bulletsMcp": [
+        "API 发现与资产清单",
+        "MCP 安全覆盖",
+        "自动化 API 安全测试目录"
+      ],
+      "panel": {
+        "label": "API 清单 · 248 个端点",
+        "shadowBody": "影子路由 <kw>/api/internal/debug</kw>",
+        "shadowMeta": "未认证 · 已共享至 DAST 复测队列",
+        "mcpBody": "MCP 工具 <kw>file_read</kw> 权限范围过大",
+        "zombieBody": "僵尸路由 <kw>/api/v1/legacy/users</kw>"
+      }
+    },
+    "cloud": {
+      "num": "模块 05",
+      "highlight": "结合暴露面上下文的安全态势",
+      "description": "跨云扫描 IAM、存储和网络安全态势。面向互联网的错误配置与 SAST 和 WAF 共享上下文，使 Resolve 能够给出由您的团队核实的建议权重。",
+      "bullets": [
+        "多云 CSPM 式态势检查",
+        "IAM 与公网暴露检测",
+        "建议权重经核实，或由您的团队设定"
+      ],
+      "panel": {
+        "label": "云安全态势 · AWS 账户",
+        "bucketBody": "S3 存储桶 <kw>prod-assets</kw> 可公开读取",
+        "bucketMeta": "已与同一资产上的 WAF 流量关联",
+        "iamBody": "IAM 角色 <kw>deploy-bot</kw> 权限过大"
+      }
+    }
+  },
+  "resolve": {
+    "eyebrow": "跨上下文分诊",
+    "highlight": "聚焦真正重要的风险",
+    "lead": "汇入来自 Athena 智能体和第三方扫描器的发现。跨代码、运行时、API 和云进行关联。依据业务上下文、可利用性和实时探测评分。您的团队只需审批一次，即可在完整上下文中修复。",
+    "bullets": [
+      "第三方扫描器接入与去重",
+      "修复上线前的人机协同审批",
+      "带有已核实资产权重的排序队列"
+    ],
+    "link": "了解 Resolve 如何运作",
+    "panel": {
+      "label": "排序队列 · 已关联发现",
+      "firstSev": "#1 · SQL 注入",
+      "firstBody": "SAST 路径 + DAST 漏洞利用 + WAF 实时探测",
+      "firstMeta": "等待人工审批",
+      "secondSev": "#2 · 公开的 S3 存储桶",
+      "secondBody": "云暴露面 · 建议权重已核实"
+    }
+  },
+  "suite": {
+    "eyebrow": "AppSec Suite",
+    "title": "所有模块一览",
+    "sub": "快速跳转至 AppSec Suite 中的任一智能体模块。"
+  },
+  "integrations": {
+    "eyebrow": "无缝集成",
+    "title": "融入您已信赖的生态系统",
+    "sub": "将 Athena 连接到您已在使用的 SAST、DAST、WAF、SCA 和 CSPM 工具。Resolve 在几分钟内汇入并关联它们的发现，无需推倒重来。",
+    "logoAlt": "{name} 标志"
+  },
+  "cta": {
+    "title": "见证智能体模块<br></br><span>协同运作</span>",
+    "copy": "预约现场演示。我们将展示 Athena 智能体如何共享上下文，以及 Resolve 如何为您的环境排定真正重要的事项。",
+    "proofModules": "智能体模块",
+    "proofQueue": "排序修复队列"
+  }
+}

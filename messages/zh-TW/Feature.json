@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "title": "功能",
+    "description": "探索 Athena 的五大智慧代理模組（WAF、SAST、DAST、API、雲端），以及 Axiler Resolve 的跨情境分級處理，彙整成單一優先排序的修補佇列。"
+  },
+  "hero": {
+    "kickerLabel": "平台",
+    "kicker": "功能",
+    "title": "五大智慧代理模組。<br></br>一套互聯的 <em>AppSec 架構。</em>",
+    "sub": "Athena 的智慧代理 WAF、SAST、DAST、API 與雲端資安模組自動共享情境。Axiler Resolve 將所有代理程式與第三方工具的發現分級處理，彙整成單一優先排序佇列。",
+    "subMcp": "Athena 的智慧代理 WAF、SAST、DAST、API 與 MCP，以及雲端資安模組自動共享情境。Axiler Resolve 將所有代理程式與第三方工具的發現分級處理，彙整成單一優先排序佇列。"
+  },
+  "metrics": {
+    "agents": {
+      "value": "5 個代理程式",
+      "label": "WAF、SAST、DAST、API、雲端"
+    },
+    "resolve": {
+      "value": "Resolve",
+      "label": "跨情境分級處理"
+    },
+    "queue": {
+      "value": "1 個佇列",
+      "label": "優先排序的修補"
+    },
+    "hitl": {
+      "value": "HITL",
+      "label": "修補前經人工審核"
+    }
+  },
+  "exploreModule": "探索 {title}",
+  "modules": {
+    "sast": {
+      "num": "模組 01",
+      "highlight": "具可達性分析的程式碼缺陷",
+      "description": "掃描原始碼、相依套件、基礎設施、Android 應用套件與容器映像。將發現分享給 DAST 與 WAF，讓每項結果都帶有其他代理程式可據以行動的原始碼情境。",
+      "bullets": [
+        "SAST",
+        "SCA",
+        "IaC",
+        "APK",
+        "容器映像掃描"
+      ],
+      "panel": {
+        "label": "SAST · SCA · IaC · APK · 容器映像掃描",
+        "sqliSev": "CRITICAL · SQLi",
+        "sqliBody": "<kw>student.py</kw> 中的 UserRepository.findByEmail()",
+        "sqliMeta": "可達 · 已與 WAF 探測情境共享",
+        "secretsSev": "HIGH · 機密資訊",
+        "secretsBody": "<kw>config/settings.py</kw> 中的 API 金鑰"
+      }
+    },
+    "dast": {
+      "num": "模組 02",
+      "highlight": "在預備環境中驗證漏洞利用",
+      "description": "透過即時掃描終端機與 AI 滲透測試助理探測執行中的應用程式。每次修補後的重新測試迴圈，讓 SAST、WAF 與 Resolve 保持同步。",
+      "bullets": [
+        "即時串流的掃描執行",
+        "主機與憑證管理",
+        "提供修補指引的 AI DAST 助理"
+      ],
+      "panel": {
+        "label": "即時掃描 · 預備環境",
+        "loginBody": "<kw>POST /api/login</kw> · 已確認 SQL 注入",
+        "loginMeta": "已附漏洞利用證明 · 已排入 SAST 路徑重新測試",
+        "loginBadge": "嚴重",
+        "adminBody": "<kw>GET /admin/users</kw> · BOLA 檢查通過",
+        "adminBadge": "安全"
+      }
+    },
+    "waf": {
+      "num": "模組 03",
+      "highlight": "即時攻擊訊號",
+      "description": "監控正式環境流量、即時阻擋攻擊，並告知其他代理程式目前正遭受哪些探測。AI 規則產生器、虛擬修補與調查功能，整合於單一主控台。",
+      "bullets": [
+        "ML 與特徵碼雙重偵測引擎",
+        "AI 規則產生器與虛擬修補",
+        "結合 Jira 與 Slack 工作流程的調查"
+      ],
+      "panel": {
+        "label": "即時流量 · 最近 60 分鐘",
+        "lfiBody": "針對 <kw>/file-manager/ckeditor</kw> 的 LFI 探測",
+        "lfiMeta": "ML 87.2% · 已阻擋 403 · Singapore",
+        "blocked": "已阻擋",
+        "botBody": "GPTBot 爬取 <kw>/pricing</kw>"
+      }
+    },
+    "api": {
+      "num": "模組 04",
+      "highlight": "每個端點皆已對應",
+      "description": "探索影子 API、分類風險，並將暴露情境提供給 SAST、DAST 與 WAF。自動化測試在上線前就揪出錯誤設定。",
+      "descriptionMcp": "探索影子 API 與 MCP 工具呼叫、分類風險，並將暴露情境提供給 SAST、DAST 與 WAF。自動化測試在上線前就揪出錯誤設定。",
+      "bullets": [
+        "API 探索與清冊",
+        "影子與殭屍端點分類",
+        "自動化 API 資安測試目錄"
+      ],
+      "bulletsMcp": [
+        "API 探索與清冊",
+        "MCP 資安涵蓋",
+        "自動化 API 資安測試目錄"
+      ],
+      "panel": {
+        "label": "API 清冊 · 248 個端點",
+        "shadowBody": "影子路由 <kw>/api/internal/debug</kw>",
+        "shadowMeta": "未經驗證 · 已與 DAST 重新測試佇列共享",
+        "mcpBody": "MCP 工具 <kw>file_read</kw> 權限範圍過大",
+        "zombieBody": "殭屍路由 <kw>/api/v1/legacy/users</kw>"
+      }
+    },
+    "cloud": {
+      "num": "模組 05",
+      "highlight": "結合暴露情境的資安態勢",
+      "description": "掃描跨雲的 IAM、儲存與網路態勢。面向網際網路的錯誤設定會與 SAST 及 WAF 共享情境，讓 Resolve 提出建議權重，再由您的團隊確認。",
+      "bullets": [
+        "CSPM 式多雲態勢檢查",
+        "IAM 與公開暴露偵測",
+        "建議權重經驗證，或由您的團隊設定"
+      ],
+      "panel": {
+        "label": "雲端態勢 · AWS 帳戶",
+        "bucketBody": "S3 儲存貯體 <kw>prod-assets</kw> 可公開讀取",
+        "bucketMeta": "已與同一資產的 WAF 流量關聯",
+        "iamBody": "IAM 角色 <kw>deploy-bot</kw> 權限過高"
+      }
+    }
+  },
+  "resolve": {
+    "eyebrow": "跨情境分級處理",
+    "highlight": "排序真正重要的事",
+    "lead": "匯入 Athena 代理程式與第三方掃描器的發現。跨程式碼、執行階段、API 與雲端進行關聯。依業務情境、可利用性與即時探測評分。您的團隊只需核准一次，即可在完整情境下修補。",
+    "bullets": [
+      "第三方掃描器匯入與去重複",
+      "修補上線前經人工審核（human-in-the-loop）",
+      "附經驗證資產權重的優先排序佇列"
+    ],
+    "link": "了解 Resolve 的運作方式",
+    "panel": {
+      "label": "優先排序佇列 · 關聯發現",
+      "firstSev": "#1 · SQL 注入",
+      "firstBody": "SAST 路徑 + DAST 漏洞利用 + WAF 即時探測",
+      "firstMeta": "等待人工審核",
+      "secondSev": "#2 · 公開的 S3 儲存貯體",
+      "secondBody": "雲端暴露 · 建議權重已驗證"
+    }
+  },
+  "suite": {
+    "eyebrow": "AppSec Suite",
+    "title": "所有模組一覽",
+    "sub": "直接前往 AppSec Suite 中的任一智慧代理模組。"
+  },
+  "integrations": {
+    "eyebrow": "無縫整合",
+    "title": "融入您早已信賴的生態系",
+    "sub": "將 Athena 連接至您現有的 SAST、DAST、WAF、SCA 與 CSPM 工具。Resolve 能在幾分鐘內匯入並關聯它們的發現，無需汰換既有系統。",
+    "logoAlt": "{name} 標誌"
+  },
+  "cta": {
+    "title": "看智慧代理模組<br></br><span>如何協同運作</span>",
+    "copy": "預約即時展示。我們將展示 Athena 代理程式如何共享情境，以及 Resolve 如何為您的環境排序真正重要的事。",
+    "proofModules": "智慧代理模組",
+    "proofQueue": "優先排序的修補佇列"
+  }
+}

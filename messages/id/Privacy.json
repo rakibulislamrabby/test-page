@@ -1,0 +1,169 @@
+{
+  "intro": "Axiler (\"Axiler\", \"kami\", atau \"milik kami\") mengoperasikan Athena AppSec Suite dan platform triase Axiler Resolve. Kami menghormati privasi Anda dan berkomitmen untuk melindungi informasi pribadi sesuai dengan GDPR dan standar keamanan yang diakui.",
+  "summary": "<strong>Ringkasan:</strong> Kami memproses data akun dan kontak untuk menjalankan situs web dan platform kami. Untuk pelanggan Athena, kami terutama memproses metadata temuan keamanan, bukan kode sumber Anda. Kami tidak menjual data pribadi. Anda dapat menggunakan hak privasi Anda kapan saja. Axiler menerapkan kontrol SOC 2 Type II, ISO/IEC 27001, dan kontrol yang selaras dengan GDPR.",
+  "onThisPage": "Di halaman ini",
+  "needHelp": "Butuh bantuan?",
+  "termsLink": "Syarat dan Ketentuan →",
+  "sections": {
+    "scope": "1. Ruang Lingkup Kebijakan Privasi Ini",
+    "who-we-are": "2. Tentang Kami",
+    "information-we-collect": "3. Informasi yang Kami Kumpulkan",
+    "platform-data": "4. Data Platform Athena dan Resolve",
+    "cookies": "5. Cookie dan Teknologi Pelacakan",
+    "legal-basis": "6. Dasar Hukum Pemrosesan",
+    "how-we-use": "7. Cara Kami Menggunakan Informasi",
+    "data-sharing": "8. Berbagi Data dan Subprosesor",
+    "international-transfers": "9. Transfer Data Internasional",
+    "data-retention": "10. Retensi Data",
+    "security-compliance": "11. Keamanan dan Kepatuhan",
+    "rights": "12. Hak Privasi Anda",
+    "children": "13. Privasi Anak",
+    "changes": "14. Perubahan atas Kebijakan Privasi Ini",
+    "contact": "15. Informasi Kontak"
+  },
+  "scope": {
+    "lead": "Kebijakan Privasi ini menjelaskan cara kami mengumpulkan, menggunakan, menyimpan, dan melindungi informasi saat Anda:",
+    "items": [
+      "Mengunjungi axiler.com dan halaman pemasaran terkait",
+      "Menjadwalkan demo, menghubungi tim penjualan, atau mendaftar sebagai mitra",
+      "Berlangganan atau menggunakan Athena, Axiler Resolve, dan layanan AppSec Suite terkait",
+      "Berinteraksi dengan integrasi yang terhubung ke workspace Athena Anda"
+    ],
+    "alongside": "Kebijakan ini berlaku bersama dengan <link>Syarat dan Ketentuan</link> kami serta setiap perjanjian pemrosesan data yang ditandatangani dengan pelanggan enterprise."
+  },
+  "whoWeAre": {
+    "provides": "{legalName} (\"Axiler\") menyediakan AppSec Suite: modul agentik Athena (WAF, SAST, DAST, API Security, dan Cloud Security) beserta Axiler Resolve untuk ingesti, korelasi, dan remediasi berperingkat.",
+    "roles": "Untuk data situs web dan akun, Axiler umumnya bertindak sebagai pengendali data. Untuk temuan keamanan dan konten pelanggan yang diproses atas nama Anda di dalam Athena, Axiler umumnya bertindak sebagai prosesor data berdasarkan instruksi Anda dan perjanjian yang berlaku.",
+    "inquiries": "Pertanyaan terkait privasi: <mail>{email}</mail>"
+  },
+  "collect": {
+    "providedTitle": "Informasi yang Anda berikan",
+    "providedItems": [
+      "Nama, email kantor, perusahaan, jabatan, dan nomor telepon",
+      "Detail pemesanan demo dan pesan yang Anda kirim melalui formulir atau email",
+      "Kredensial akun dan konfigurasi workspace untuk Athena dan Resolve",
+      "Detail penagihan dan pengadaan yang diproses melalui penyedia pembayaran kami"
+    ],
+    "automaticTitle": "Informasi yang dikumpulkan secara otomatis",
+    "automaticItems": [
+      "Alamat IP, jenis browser, pengenal perangkat, dan lokasi umum",
+      "Halaman yang dikunjungi, URL rujukan, dan peristiwa interaksi di situs web kami",
+      "Log keamanan, peristiwa audit, dan telemetri penggunaan API untuk operasional platform"
+    ],
+    "thirdPartyTitle": "Informasi dari alat pihak ketiga yang Anda hubungkan",
+    "thirdPartyItems": [
+      "Metadata temuan dari pemindai dan alat keamanan (misalnya Snyk, Semgrep, SonarQube, GitHub, penyedia cloud, dan log WAF)",
+      "Konfigurasi integrasi yang diperlukan untuk mengorelasikan dan memprioritaskan temuan"
+    ]
+  },
+  "platform": {
+    "intro": "Athena dirancang untuk tim keamanan aplikasi. Axiler Resolve melakukan triase atas temuan dari stack Anda yang sudah ada ke dalam satu antrean berperingkat dengan konteks agen bersama dan persetujuan manusia (human-in-the-loop).",
+    "processTitle": "Apa yang kami proses di platform",
+    "processItems": [
+      "Metadata temuan keamanan: tingkat keparahan, jenis kerentanan, path file, nomor baris, pengenal aset, dan konteks korelasi",
+      "Sinyal runtime, metadata inventaris API, dan temuan postur cloud",
+      "Status remediasi, tindakan persetujuan, dan riwayat audit di dalam workspace Anda"
+    ],
+    "notCollectTitle": "Apa yang tidak kami maksudkan untuk dikumpulkan sebagai bagian dari operasional standar platform",
+    "notCollectItems": [
+      "Repositori kode sumber lengkap untuk disimpan atau untuk pelatihan pada kode milik Anda",
+      "Payload permintaan atau respons HTTP mentah dari trafik produksi Anda",
+      "PII pengguna akhir dari aplikasi pelanggan Anda, kecuali jika Anda mengonfigurasinya secara eksplisit",
+      "Secret, kredensial, atau kunci privat dari repositori Anda"
+    ],
+    "control": "Administrator pelanggan mengendalikan integrasi, pengaturan retensi, dan akses pengguna di dalam workspace mereka."
+  },
+  "cookies": {
+    "lead": "Kami menggunakan cookie dan teknologi serupa untuk:",
+    "items": [
+      "Menjalankan fungsi esensial situs web dan sesi",
+      "Mengingat pilihan persetujuan cookie",
+      "Mengukur kinerja situs dan meningkatkan konten jika Anda memberikan persetujuan",
+      "Mendukung atribusi pemasaran jika Anda memberikan persetujuan"
+    ],
+    "banner": "Saat Anda pertama kali mengunjungi situs kami, banner cookie memungkinkan Anda menerima semua cookie, menolak cookie non-esensial, atau mengelola preferensi untuk cookie analitik dan pemasaran. Cookie esensial tetap aktif karena diperlukan untuk keamanan dan fungsi inti.",
+    "browser": "Anda juga dapat mengendalikan cookie melalui pengaturan browser Anda. Menonaktifkan cookie esensial dapat memengaruhi fungsi situs."
+  },
+  "legalBasis": {
+    "lead": "Berdasarkan GDPR, kami mengandalkan dasar hukum berikut:",
+    "pills": ["Kontrak", "Kepentingan sah", "Persetujuan"],
+    "items": {
+      "contract": "<strong>Kontrak:</strong> Untuk menyediakan Athena, Resolve, dukungan, dan penagihan",
+      "legitimateInterest": "<strong>Kepentingan sah:</strong> Untuk mengamankan layanan kami, mencegah penyalahgunaan, dan meningkatkan platform",
+      "consent": "<strong>Persetujuan:</strong> Untuk analitik opsional, cookie pemasaran, dan komunikasi tertentu jika diwajibkan",
+      "legalObligation": "<strong>Kewajiban hukum:</strong> Jika retensi atau pengungkapan diwajibkan oleh hukum"
+    }
+  },
+  "howWeUse": {
+    "lead": "Kami menggunakan data pribadi dan data platform untuk:",
+    "items": [
+      "Menyediakan dan memelihara AppSec Suite serta dukungan pelanggan",
+      "Melakukan ingesti, korelasi, dan prioritisasi temuan keamanan melalui Resolve",
+      "Memungkinkan modul agentik berbagi konteks di seluruh WAF, SAST, DAST, API, dan cloud",
+      "Mengirim pengumuman layanan, advisori keamanan, dan notifikasi akun",
+      "Menanggapi permintaan demo, pertanyaan penjualan, dan pendaftaran mitra",
+      "Memantau keandalan platform, mendeteksi penyalahgunaan, dan meningkatkan kualitas produk",
+      "Mematuhi kewajiban hukum, regulasi, dan kontraktual"
+    ],
+    "noSale": "Kami tidak menjual informasi pribadi."
+  },
+  "sharing": {
+    "lead": "Kami dapat membagikan informasi kepada:",
+    "items": [
+      "Penyedia infrastruktur dan hosting yang membantu kami mengoperasikan Athena dan situs web kami",
+      "Pemroses pembayaran untuk penagihan dan pengelolaan langganan",
+      "Alat dukungan, analitik, dan komunikasi yang digunakan berdasarkan kontrak",
+      "Penasihat profesional atau otoritas jika diwajibkan oleh hukum"
+    ],
+    "subprocessors": "Subprosesor terikat oleh kewajiban kerahasiaan dan perlindungan data yang sesuai dengan layanan yang mereka berikan. Pelanggan enterprise dapat meminta detail subprosesor sebagai bagian dari perjanjian mereka.",
+    "noSale": "Kami tidak menjual atau menyewakan data pribadi kepada pihak ketiga untuk keperluan pemasaran mereka."
+  },
+  "transfers": {
+    "locations": "Axiler dapat memproses data di Britania Raya, Kawasan Ekonomi Eropa, Amerika Serikat, dan negara lain tempat kami atau subprosesor kami beroperasi.",
+    "safeguards": "Ketika data pribadi ditransfer ke luar Britania Raya atau EEA, kami menerapkan perlindungan yang memadai seperti Standard Contractual Clauses, UK International Data Transfer Agreements, atau mekanisme lain yang diakui berdasarkan hukum yang berlaku."
+  },
+  "retention": {
+    "lead": "Kami menyimpan informasi hanya selama diperlukan untuk tujuan yang dijelaskan di atas:",
+    "items": [
+      "Catatan akun dan penagihan: selama masa langganan dan jangka waktu terbatas setelah penutupan",
+      "Metadata temuan keamanan: sesuai dengan pengaturan retensi workspace dan ketentuan kontrak",
+      "Pertanyaan pemasaran dan demo: hingga pertanyaan diselesaikan atau Anda memilih berhenti berlangganan",
+      "Catatan persetujuan cookie: sebagaimana diperlukan untuk menunjukkan kepatuhan",
+      "Log dan data audit: untuk kebutuhan keamanan, pemecahan masalah, dan kepatuhan"
+    ],
+    "deletion": "Anda dapat meminta penghapusan dengan tunduk pada persyaratan retensi hukum, keamanan, dan kontraktual."
+  },
+  "security": {
+    "lead": "Kami menjalankan program keamanan yang dirancang untuk melindungi data pribadi dan data platform pelanggan, termasuk:",
+    "items": [
+      "Enkripsi saat transit (TLS) dan enkripsi saat disimpan (at rest) untuk data yang tersimpan",
+      "Kontrol akses berbasis peran, hak akses minimum (least privilege), dan pencatatan audit",
+      "Prosedur manajemen kerentanan, pemantauan, dan respons insiden",
+      "Pelatihan karyawan dan pemeriksaan latar belakang jika sesuai",
+      "Peninjauan rutin atas subprosesor dan kontrol keamanan"
+    ],
+    "frameworksLead": "Axiler selaras dengan kerangka kerja dan sertifikasi yang diakui, termasuk:",
+    "frameworks": {
+      "soc2": "<strong>SOC 2 Type II:</strong> Atestasi independen atas kontrol keamanan, ketersediaan, dan kerahasiaan",
+      "iso": "<strong>ISO/IEC 27001:</strong> Praktik sistem manajemen keamanan informasi",
+      "gdpr": "<strong>GDPR:</strong> Privasi sejak tahap desain (privacy by design), hak subjek data, dan kewajiban prosesor untuk data pelanggan"
+    },
+    "disclaimer": "Tidak ada metode transmisi atau penyimpanan yang sepenuhnya aman. Jika Anda yakin akun Anda telah disusupi, segera hubungi kami."
+  },
+  "rights": {
+    "overview": "Tergantung pada lokasi Anda, Anda mungkin memiliki hak untuk mengakses, memperbaiki, menghapus, membatasi, atau menolak pemrosesan tertentu, serta hak atas portabilitas data.",
+    "complaint": "Penduduk Uni Eropa dan Britania Raya juga mungkin memiliki hak untuk mengajukan keluhan kepada otoritas pengawas.",
+    "exercise": "Untuk menggunakan hak Anda, kirim email ke <mail>{email}</mail>. Kami akan merespons dalam jangka waktu yang ditetapkan oleh hukum yang berlaku, biasanya dalam 30 hari."
+  },
+  "children": {
+    "body": "Layanan kami ditujukan untuk penggunaan bisnis dan profesional. Kami tidak dengan sengaja mengumpulkan informasi pribadi dari anak-anak berusia di bawah 16 tahun. Jika Anda yakin seorang anak telah memberikan data pribadi kepada kami, hubungi kami dan kami akan mengambil langkah yang tepat untuk menghapusnya."
+  },
+  "changes": {
+    "body": "Kami dapat memperbarui Kebijakan Privasi ini untuk mencerminkan perubahan produk, hukum, atau operasional. Pembaruan material akan dipublikasikan di halaman ini dengan tanggal \"Terakhir Diperbarui\" yang telah direvisi. Penggunaan layanan kami secara berkelanjutan setelah perubahan berlaku merupakan bentuk penerimaan sejauh diizinkan oleh hukum."
+  },
+  "contact": {
+    "title": "Tim Privasi Axiler",
+    "email": "Email: <mail>{email}</mail>",
+    "website": "Situs web: <link>{website}</link>"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "solutions": {
+      "title": "Penyelesaian",
+      "description": "Modul agentik Athena mengesan risiko merentas kod, runtime, aplikasi, OS, API dan awan. Axiler Resolve mengkorelasikan penemuan daripada lebih 30 alat dan menyusun perkara yang perlu dibaiki dahulu oleh pasukan anda."
+    },
+    "resolve": {
+      "title": "Axiler Resolve",
+      "description": "Axiler Resolve menyerap ejen Athena dan pengimbas pihak ketiga, mengkorelasikan penemuan mereka, dan membina satu baris gilir berperingkat yang diluluskan pasukan anda sebelum pembaikan dilancarkan."
+    }
+  },
+  "hero": {
+    "kicker": "Produk",
+    "title": "Kesan dengan ejen.",
+    "titleEm": "Utamakan dengan Resolve.",
+    "sub": "Modul agentik Athena mengesan risiko merentas kod, runtime, aplikasi, OS, API dan awan. Axiler Resolve menghubungkan penemuan daripada alat anda dan membantu pasukan anda menentukan perkara yang perlu dibaiki dahulu.",
+    "seeWorkflow": "Lihat aliran kerja"
+  },
+  "board": {
+    "aria": "Contoh ilustrasi Resolve menyusun penemuan",
+    "label": "Contoh ilustrasi",
+    "synced": "Disegerakkan",
+    "agents": "Ejen Athena",
+    "thirdParty": "Pihak ketiga",
+    "cloud": "Awan",
+    "publicBucket": "Bucket awam",
+    "steps": "Korelasi · Timbang · Susun",
+    "humanApproval": "Kelulusan manusia"
+  },
+  "resolve": {
+    "title": "Triaj merentas konteks dan<br></br><span>keutamaan.</span>",
+    "lead": "Resolve menyerap ejen Athena dan pengimbas yang sedia anda miliki, mengkorelasikan output mereka, dan membina satu baris gilir berperingkat yang disahkan pasukan anda sebelum apa-apa dilancarkan.",
+    "ingestionCopy": "Sambungkan Snyk, Semgrep dan alat sedia ada anda"
+  },
+  "steps": {
+    "eyebrow": "Daripada pengesanan kepada pembaikan",
+    "title": "Empat langkah.<br></br><span>Satu gelung tertutup.</span>"
+  },
+  "modules": {
+    "eyebrow": "Lima modul agentik",
+    "title": "Athena meliputi<br></br><span>seluruh permukaan serangan.</span>",
+    "lead": "Dua kumpulan ejen, satu konteks dikongsi. Setiap penemuan masuk ke baris gilir berperingkat yang sama."
+  },
+  "cta": {
+    "title": "Sedia untuk menutup<br></br><span>gelung?</span>",
+    "copy": "Lihat Athena mengkorelasikan penemuan daripada stack sebenar anda dalam demo langsung 30 minit. Tiada slaid, hanya data anda."
+  }
+}

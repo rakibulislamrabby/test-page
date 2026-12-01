@@ -1,0 +1,40 @@
+{
+  "metaTitle": "{name} 解决方案",
+  "kicker": "解决方案",
+  "shiftLabel": "{name} 带来的改变",
+  "without": "没有 {name}",
+  "with": "使用 {name}",
+  "challenge": {
+    "eyebrow": "问题所在",
+    "title": "当下的<br></br><span>阻碍是什么。</span>",
+    "lead": "{name} 专为弥补这三大缺口而生。"
+  },
+  "steps": {
+    "eyebrow": "工作原理",
+    "title": "从信号<br></br><span>到安全修复。</span>"
+  },
+  "capabilities": {
+    "eyebrow": "核心能力",
+    "title": "所需一切，<br></br><span>尽在一个智能体。</span>",
+    "lead": "{name} 与其他所有 Athena 模块及 Axiler Resolve 共享上下文。",
+    "flowTag": "{name} · 流程"
+  },
+  "roles": {
+    "eyebrow": "适用对象",
+    "title": "为承担风险的<br></br><span>团队而打造。</span>",
+    "lead": "每个团队看到的是同一条发现，并附带其工作所需的上下文。"
+  },
+  "related": {
+    "eyebrow": "协同更强",
+    "title": "所有模块<br></br><span>共享同一上下文。</span>",
+    "lead": "所有 Athena 智能体与 Axiler Resolve 汇入同一个排序队列。探索套件的其余部分。"
+  },
+  "cta": {
+    "title": "在您的环境中<br></br><span>体验 {name}。</span>",
+    "copy": "30 分钟现场演示，使用您自己的流量、代码或云环境。没有幻灯片，只有您的数据。",
+    "queue": {
+      "title": "1 个队列",
+      "copy": "与所有模块共享"
+    }
+  }
+}

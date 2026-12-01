@@ -1,0 +1,21 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm use 20
+        - npm ci
+    build:
+      commands:
+        - env | grep -E '^(MS_TENANT_ID|MS_CLIENT_ID|MS_CLIENT_SECRET|MS_DEMO_SERVICE_ID|MS_PARTNER_SERVICE_ID|NEXT_PUBLIC_turnstile_site_key|NEXT_PUBLIC_TURNSTILE_SITE_KEY|turnstile_secret_key|TURNSTILE_SECRET_KEY)=' >> .env.production
+        - test -n "$(grep -E '^(NEXT_PUBLIC_turnstile_site_key|NEXT_PUBLIC_TURNSTILE_SITE_KEY)=' .env.production || true)" || (echo "Missing NEXT_PUBLIC_turnstile_site_key in Amplify env" && exit 1)
+        - test -n "$(grep -E '^(turnstile_secret_key|TURNSTILE_SECRET_KEY)=' .env.production || true)" || (echo "Missing turnstile_secret_key in Amplify env" && exit 1)
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
+      - .next/cache/**/*

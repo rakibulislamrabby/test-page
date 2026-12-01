@@ -1,0 +1,327 @@
+name: ci
+
+# PR pipeline for the Amplify static site + booking Lambda.
+# CD remains .forgejo/workflows/deploy-amplify.yaml on push to main.
+# Merge policy: HIGH/CRITICAL (and any secret / scanner error) block via
+# required status context "security-gate". Full scanner reports are posted
+# as a sticky PR comment (needs secret PR_COMMENT_TOKEN with issue write if the
+# default pull_request token is read-only). Forgejo forbids secret names starting
+# with FORGEJO_/GITEA_/GITHUB_; the job maps PR_COMMENT_TOKEN -> FORGEJO_TOKEN env.
+#
+# No container image publish: production artifact is out/ -> Amplify zip.
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Match deploy-amplify setup-node major (production build path).
+  GITLEAKS_VERSION: 8.30.1
+  GITLEAKS_SHA256_AMD64: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+  GITLEAKS_SHA256_ARM64: e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080
+  TRIVY_VERSION: 0.76.1
+  TRIVY_SHA256_AMD64: c7cbe3137fb8a48a17574bede3dd6beb16742d1e9772929940fc90082c39d9c0
+  TRIVY_SHA256_ARM64: e174dff2a6dba5e3ae41f8d0537a6324405bd08132497340304c6b20e0f16a1f
+  SYFT_VERSION: 1.56.0
+  SYFT_SHA256_AMD64: 1c2493cfcf52d3367d6cb25780d9190c111c2219c34c820574c43e8bae15c528
+  SYFT_SHA256_ARM64: ace61b9397ae28189c674ae332d67a8074dafd71e87724dfb8b22412d8253bb5
+  OPENGREP_VERSION: 1.16.4
+  OPENGREP_SHA256_AMD64: 42fe10d96e141974e22eabe9dbc1f3526757a406909f79f2b875d1c51179e245
+  OPENGREP_SHA256_ARM64: 702c9ffc60ab343f50683df89662a3140d074c0f8f33dffdc93c7471a08bfea6
+  ACTIONLINT_VERSION: 1.7.12
+  ACTIONLINT_SHA256_AMD64: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+  ACTIONLINT_SHA256_ARM64: 325e971b6ba9bfa504672e29be93c24981eeb1c07576d730e9f7c8805afff0c6
+
+jobs:
+  code-checks:
+    runs-on: docker
+    timeout-minutes: 30
+    # Full (non-slim) node image: the -slim variant has no git, so actions/checkout fails.
+    container: node:22.23.4-bookworm@sha256:18a6d90fd60542269850c80ca03b29b1d9b14d6b221ac7ee8e35b0d33ef904bd
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Use base-ref security policy (PRs cannot self-modify gates)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+        run: |
+          set -euo pipefail
+          git fetch origin "${BASE}"
+          git checkout FETCH_HEAD -- .forgejo
+      - name: Install website dependencies
+        run: npm ci --no-audit --no-fund
+      - name: ESLint
+        run: npm run lint
+      - name: Static export compile gate
+        env:
+          # PR builds must not need OpenBao. Embed mode skips Graph booking UI wiring.
+          NEXT_PUBLIC_BOOKING_PROVIDER: embed
+          NEXT_PUBLIC_turnstile_site_key: ci-placeholder
+        run: npm run build
+      - name: Check production licenses against policy
+        run: node .forgejo/security/check-licenses.mjs
+      - uses: actions/upload-artifact@a8a3f3ad30e3422c9c7b888a15615d19a852ae32 # v3.1.3
+        if: always()
+        with:
+          name: license-report
+          path: licenses.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Booking API typecheck + build
+        working-directory: services/booking-api
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm run build
+
+  source-security:
+    runs-on: docker
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Use base-ref security policy (PRs cannot self-modify gates)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+        run: |
+          set -euo pipefail
+          git fetch origin "${BASE}"
+          git checkout FETCH_HEAD -- .forgejo
+      - name: Install OpenGrep (checksum-pinned)
+        run: bash .forgejo/security/install-opengrep.sh "${RUNNER_TEMP:-/tmp}/opengrep"
+      - name: SAST report
+        run: |
+          set -euo pipefail
+          "${RUNNER_TEMP:-/tmp}/opengrep" scan --config .forgejo/opengrep/rules.yml \
+            --json -o opengrep-report-raw.json .
+          node .forgejo/security/sanitize-report.mjs opengrep-report-raw.json opengrep-report.json
+      - name: SAST ERROR gate
+        run: node .forgejo/security/gate-opengrep-report.mjs opengrep-report.json
+      - name: Install Gitleaks (checksum-pinned)
+        run: bash .forgejo/security/install-gitleaks.sh "${RUNNER_TEMP:-/tmp}/gitleaks"
+      - name: Exceptions register expiry (fail closed)
+        run: node .forgejo/security/check-exceptions.mjs
+      - name: Secret scan of the PR commit range (any finding blocks)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BASE}" ] || [ -z "${HEAD}" ]; then
+            echo "Missing PR range - fail closed"
+            exit 1
+          fi
+          "${RUNNER_TEMP:-/tmp}/gitleaks" detect -i .forgejo/gitleaksignore --source . --config .forgejo/gitleaks.toml --redact --verbose \
+            --log-opts="${BASE}..${HEAD}" \
+            --exit-code 1 --report-format json --report-path gitleaks-report.json
+      - uses: actions/upload-artifact@a8a3f3ad30e3422c9c7b888a15615d19a852ae32 # v3.1.3
+        if: always()
+        with:
+          name: source-security-reports
+          path: |
+            opengrep-report.json
+            gitleaks-report.json
+          if-no-files-found: error
+          retention-days: 14
+
+  trivy-source:
+    runs-on: docker
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Use base-ref security policy (PRs cannot self-modify gates)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+        run: |
+          set -euo pipefail
+          git fetch origin "${BASE}"
+          git checkout FETCH_HEAD -- .forgejo
+      - name: Install Trivy (checksum-pinned)
+        run: bash .forgejo/security/install-trivy.sh "${RUNNER_TEMP:-/tmp}/trivy"
+      - name: 'Trivy DB cache (bounded staleness: refreshed weekly)'
+        id: week
+        run: echo "week=$(date -u +%Y%W)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .trivy-cache
+          key: trivy-db-ci-${{ runner.os }}-${{ steps.week.outputs.week }}
+          restore-keys: trivy-db-ci-${{ runner.os }}-
+      - name: Download Trivy vulnerability DB
+        run: |
+          set -euo pipefail
+          mkdir -p .trivy-cache
+          if [ -f .trivy-cache/db/metadata.json ] || [ -f .trivy-cache/db/trivy.db ]; then
+            echo "Trivy DB present in cache - skip download"
+            exit 0
+          fi
+          for attempt in 1 2; do
+            if "${RUNNER_TEMP:-/tmp}/trivy" image --download-db-only --cache-dir .trivy-cache --timeout 30m; then
+              echo "Trivy DB downloaded (attempt ${attempt})"
+              exit 0
+            fi
+            echo "Trivy DB download failed (attempt ${attempt})"
+            sleep $((attempt * 20))
+          done
+          echo "::error::Trivy vulnerability DB download failed after retries"
+          exit 1
+      - name: Full dependency report
+        run: |
+          mkdir -p .trivy-cache
+          "${RUNNER_TEMP:-/tmp}/trivy" fs --ignorefile .forgejo/trivyignore --cache-dir .trivy-cache \
+            --scanners vuln --skip-db-update --format json -o trivy-fs-report.json .
+      - name: Gate - fs HIGH,CRITICAL
+        run: node .forgejo/security/gate-trivy-report.mjs trivy-fs-report.json
+      - name: Full IaC/config report
+        run: |
+          "${RUNNER_TEMP:-/tmp}/trivy" config --ignorefile .forgejo/trivyignore --cache-dir .trivy-cache \
+            --skip-check-update --format json -o trivy-config-report.json .
+      - name: Gate - config HIGH,CRITICAL
+        run: node .forgejo/security/gate-trivy-report.mjs trivy-config-report.json
+      - uses: actions/upload-artifact@a8a3f3ad30e3422c9c7b888a15615d19a852ae32 # v3.1.3
+        if: always()
+        with:
+          name: trivy-source-reports
+          path: |
+            trivy-fs-report.json
+            trivy-config-report.json
+          if-no-files-found: error
+          retention-days: 14
+
+  meta-checks:
+    runs-on: docker
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Use base-ref security policy (PRs cannot self-modify gates)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+        run: |
+          set -euo pipefail
+          git fetch origin "${BASE}"
+          git checkout FETCH_HEAD -- .forgejo
+      - name: Lint all workflow files (checksum-pinned)
+        run: |
+          set -euo pipefail
+          arch="$(uname -m)"
+          case "${arch}" in
+            x86_64|amd64) asset=linux_amd64; sum="${ACTIONLINT_SHA256_AMD64}" ;;
+            aarch64|arm64) asset=linux_arm64; sum="${ACTIONLINT_SHA256_ARM64}" ;;
+            *) echo "Unsupported arch: ${arch}"; exit 1 ;;
+          esac
+          tarball="actionlint_${ACTIONLINT_VERSION}_${asset}.tar.gz"
+          MIRROR="${TOOL_MIRROR:-http://192.168.125.107:8099}"
+          if ! curl -fsSL --connect-timeout 3 --max-time 120 -o "${tarball}" "${MIRROR}/${tarball}" 2>/dev/null; then
+            curl -fsSL --retry 10 --retry-delay 30 --retry-all-errors -o "${tarball}" \
+              "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/${tarball}"
+          fi
+          echo "${sum}  ${tarball}" | sha256sum -c -
+          tar xzf "${tarball}" actionlint
+          # Workflows use both .yml and .yaml (deploy-amplify.yaml).
+          # -ignore: enable-openid-connect is a Forgejo OIDC keyword.
+          ./actionlint -config-file .forgejo/actionlint.yaml -shellcheck "" \
+            -ignore 'unexpected key "enable-openid-connect"' \
+            .forgejo/workflows/*.yml .forgejo/workflows/*.yaml
+      - name: Install Syft (checksum-pinned)
+        run: bash .forgejo/security/install-syft.sh "${RUNNER_TEMP:-/tmp}/syft"
+      - name: Generate source SBOM
+        run: |
+          "${RUNNER_TEMP:-/tmp}/syft" dir:. -o cyclonedx-json=sbom-source.json
+      - uses: actions/upload-artifact@a8a3f3ad30e3422c9c7b888a15615d19a852ae32 # v3.1.3
+        if: always()
+        with:
+          name: meta-checks-reports
+          path: sbom-source.json
+          if-no-files-found: error
+          retention-days: 14
+
+  pr-security-report:
+    if: always() && !cancelled()
+    needs:
+      - code-checks
+      - source-security
+      - trivy-source
+      - meta-checks
+    runs-on: docker
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Use base-ref security policy (PRs cannot self-modify gates)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+        run: |
+          set -euo pipefail
+          git fetch origin "${BASE}"
+          git checkout FETCH_HEAD -- .forgejo
+      - name: Download scanner artifacts
+        uses: actions/download-artifact@9bc31d5ccc31df68ecc42ccf4149144866c47d8a # v3.0.2
+        with:
+          path: reports
+        continue-on-error: true
+      - name: Build PR security report markdown
+        env:
+          JOB_RESULTS_JSON: >-
+            {
+              "code-checks": "${{ needs.code-checks.result }}",
+              "source-security": "${{ needs.source-security.result }}",
+              "trivy-source": "${{ needs.trivy-source.result }}",
+              "meta-checks": "${{ needs.meta-checks.result }}"
+            }
+        run: node .forgejo/security/build-pr-security-report.mjs reports pr-security-report.md
+      - name: Post report on pull request
+        continue-on-error: true
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_API_URL: ${{ github.api_url }}
+          GITHUB_TOKEN: ${{ github.token }}
+          FORGEJO_TOKEN: ${{ secrets.PR_COMMENT_TOKEN }}
+          FORGEJO_API_URL: ${{ github.api_url }}
+        run: bash .forgejo/security/post-pr-comment.sh pr-security-report.md
+      - uses: actions/upload-artifact@a8a3f3ad30e3422c9c7b888a15615d19a852ae32 # v3.1.3
+        if: always()
+        with:
+          name: pr-security-report
+          path: pr-security-report.md
+          if-no-files-found: warn
+          retention-days: 14
+
+  security-gate:
+    if: always()
+    needs:
+      - code-checks
+      - source-security
+      - trivy-source
+      - meta-checks
+    runs-on: docker
+    timeout-minutes: 5
+    steps:
+      - name: Aggregate gate - every required job must be success
+        if: >-
+          always()
+          && !cancelled()
+          && !contains(needs.*.result, 'failure')
+          && !contains(needs.*.result, 'skipped')
+          && !contains(needs.*.result, 'cancelled')
+        run: echo "security-gate passed - all required security jobs succeeded"
+      - name: Gate failed
+        if: >-
+          always()
+          && (cancelled()
+              || contains(needs.*.result, 'failure')
+              || contains(needs.*.result, 'skipped')
+              || contains(needs.*.result, 'cancelled'))
+        run: |
+          echo "security-gate failed - one or more required jobs did not succeed"
+          exit 1

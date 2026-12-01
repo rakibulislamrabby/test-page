@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "solutions": {
+      "title": "解决方案",
+      "description": "Athena 智能体模块检测代码、运行时、应用、操作系统、API 和云中的风险。Axiler Resolve 关联来自 30 多种工具的发现，并排定团队应优先修复的问题。"
+    },
+    "resolve": {
+      "title": "Axiler Resolve",
+      "description": "Axiler Resolve 接入 Athena 智能体与第三方扫描器，关联其发现，并构建一个排序队列，经团队审批后再上线修复。"
+    }
+  },
+  "hero": {
+    "kicker": "产品",
+    "title": "用智能体检测。",
+    "titleEm": "用 Resolve 排定优先级。",
+    "sub": "Athena 智能体模块检测代码、运行时、应用、操作系统、API 和云中的风险。Axiler Resolve 连接来自各工具的发现，帮助团队决定先修复什么。",
+    "seeWorkflow": "查看工作流"
+  },
+  "board": {
+    "aria": "Resolve 对发现进行排序的示例",
+    "label": "示例说明",
+    "synced": "已同步",
+    "agents": "Athena 智能体",
+    "thirdParty": "第三方",
+    "cloud": "云",
+    "publicBucket": "公开存储桶",
+    "steps": "关联 · 加权 · 排序",
+    "humanApproval": "人工审批"
+  },
+  "resolve": {
+    "title": "跨上下文分诊与<br></br><span>优先级排序。</span>",
+    "lead": "Resolve 接入 Athena 智能体和您已有的扫描器，关联其输出，构建一个排序队列，并在任何内容上线前由团队核验。",
+    "ingestionCopy": "连接 Snyk、Semgrep 及您现有的工具"
+  },
+  "steps": {
+    "eyebrow": "从检测到修复",
+    "title": "四个步骤。<br></br><span>一个闭环。</span>"
+  },
+  "modules": {
+    "eyebrow": "五个智能体模块",
+    "title": "Athena 覆盖<br></br><span>整个攻击面。</span>",
+    "lead": "两组智能体，一个共享上下文。每个发现都汇入同一个排序队列。"
+  },
+  "cta": {
+    "title": "准备好<br></br><span>形成闭环了吗？</span>",
+    "copy": "在 30 分钟的实时演示中，看 Athena 如何关联您真实技术栈中的发现。没有幻灯片，只有您的数据。"
+  }
+}

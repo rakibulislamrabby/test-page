@@ -1,0 +1,11 @@
+# Time-limited trivy suppressions only. Every entry needs a matching
+# .forgejo/security/exceptions.yml record with expiry; after expiry trivy
+# fails closed on the finding again.
+
+# Amplify manual-deploy artifact bucket: SSE-S3 by design (SSE-KMS rejected).
+AWS-0132 # reg:trivy-aws-0132-amplify-sse-s3
+
+# picomatch ReDoS (CVE-2026-112366): no patched release exists (affected range
+# <=4.0.7, latest npm is 4.0.7). Dev-only transitive dep; glob patterns are
+# developer-controlled build-config literals, never attacker input.
+CVE-2026-112366 # reg:trivy-picomatch-redos-no-fix

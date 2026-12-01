@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "我们的团队",
+    "description": "认识 Axiler 背后的团队，由创始人兼 CEO Jubaer Al Nazi 带领，在新加坡和孟加拉国开创应用安全的新篇章。"
+  },
+  "foundations": {
+    "research": {
+      "label": "我们的根基",
+      "title": "安全研究。",
+      "body": "源自一线漏洞研究与企业网络安全实践经验。"
+    },
+    "challenge": {
+      "label": "面临的挑战",
+      "title": "从发现到修复之间的鸿沟。",
+      "body": "割裂的工具和手工交接拖慢了降低风险的工作。"
+    },
+    "focus": {
+      "label": "我们的重点",
+      "title": "打通闭环。",
+      "body": "以智能体安全连接完整工作流，并保留人工监督。"
+    }
+  },
+  "hero": {
+    "kicker": "公司",
+    "kickerSub": "立足新加坡",
+    "title": "应用安全。<br></br>从发现<br></br>到解决<em>。</em>",
+    "sub": "我们正在打造一种更加互联的应用安全方式——将发现、上下文与修复整合在一起，服务于负责保护软件的团队。",
+    "meetTeam": "认识团队",
+    "panelAria": "我们的根基与重点"
+  },
+  "talkToTeam": "联系我们的团队",
+  "purpose": {
+    "eyebrow": "我们为何存在",
+    "title": "发现漏洞<br></br><span>就应当修复它。</span>",
+    "p1": "安全团队从不缺少发现。更难的是弄清哪些重要、由谁负责，以及如何安全地解决。",
+    "p2": "Axiler 将这些工作连接起来。Athena 将应用安全信号置于上下文之中，Axiler Resolve 则帮助团队从已排序的发现推进到经过验证的修复，并在流程中内置人工审批。"
+  },
+  "story": {
+    "eyebrow": "我们的根基",
+    "title": "植根于研究。<br></br><span>为真实运营而生。</span>",
+    "startedLabel": "我们的起点",
+    "startedTitle": "从研究实验室到 Axiler。",
+    "startedBody": "我们的工作始于 2023 年在新加坡开展的研发项目。Axiler 成立于 2025 年，源自 Jubaer Al Nazi 在漏洞研究与安全自动化方面的经验。",
+    "buildingLabel": "我们在打造什么",
+    "buildingTitle": "一条互联的安全工作流。",
+    "buildingBody": "Athena 的智能体模块覆盖应用、API、云和代码安全。与 Axiler Resolve 一起，它们在同一工作流中将发现、优先级排序与修复连接起来。",
+    "explorePlatform": "探索我们的平台"
+  },
+  "founder": {
+    "eyebrow": "创始人",
+    "bio": "Jubaer 在网络安全领域深耕十年后创立了 Axiler，其研究曾在 500 多家公司中发现漏洞，包括 Google、Facebook、Uber 和 Yahoo。他曾在 Bitdefender 和 Axiata 从事安全自动化与渗透测试工作，以研究者的视角构建主动、自动化的防御体系。"
+  },
+  "linkedInAria": "{name} 的 LinkedIn（在新标签页中打开）",
+  "team": {
+    "eyebrow": "Axiler 背后的团队",
+    "title": "领导层与<br></br><span>董事会顾问。</span>",
+    "lead": "研究实力、商业领导力与企业视角。",
+    "customerEyebrow": "客户团队",
+    "customerTitle": "我们的客户团队。",
+    "customerLead": "扎根本地的合作关系，共同致力于更好的安全。",
+    "channelEyebrow": "渠道与合作伙伴团队",
+    "channelTitle": "我们的渠道与合作伙伴团队。",
+    "channelLead": "与亚洲各地的合作伙伴协作，让每一项计划都能成功。",
+    "moreAria": "另有 20 多位团队成员",
+    "more": "20+ 位成员"
+  },
+  "presence": {
+    "eyebrow": "我们的据点",
+    "title": "一个中心。<br></br><span>总部与研发。</span>",
+    "lead": "总部位于新加坡，我们在这里研究与构建。",
+    "mapsAria": "在 Google 地图中打开{city}办公室（在新标签页中打开）",
+    "openInMaps": "在地图中打开"
+  },
+  "cta": {
+    "title": "打造更强大的<br></br><span>安全运营。</span>",
+    "body": "探索平台、探讨您的安全挑战，或开启合作。",
+    "becomePartner": "成为合作伙伴"
+  }
+}

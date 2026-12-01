@@ -1,0 +1,470 @@
+{
+  "faq": [
+    {
+      "q": "Does Athena replace our existing scanners?",
+      "a": "No. Athena works with your existing tools, including Snyk, Semgrep, SonarQube, and GitHub GHAS. Keep your scanners and bring their findings into a shared workflow."
+    },
+    {
+      "q": "How do the agentic modules communicate?",
+      "a": "Agentic Code Analysis, DAST, WAF, API, and cloud security modules share findings in real time. When SAST flags a code path, DAST knows where to test, WAF knows what traffic to watch, and cloud agents flag exposed assets. That shared context flows through human approval into one ranked queue."
+    },
+    {
+      "q": "How does the AI prioritization actually work?",
+      "a": "Athena combines CVSS, exploit prediction, active WAF probe signals, DAST exploit proof, code reachability, and your business context. A severe CVE in a library you never call scores lower than a reachable issue on a public API that is being probed."
+    },
+    {
+      "q": "What is human-in-the-loop approval?",
+      "a": "Before a correlated finding enters your ranked queue, your team reviews the merged context from all agents. Automation proposes, humans approve. You stay in control of what gets prioritized and assigned."
+    },
+    {
+      "q": "How long does deployment take?",
+      "a": "Most teams see their first correlated findings within 30 minutes of connecting their first tool. Full deployment with the agentic modules and integrations typically takes less than a day."
+    },
+    {
+      "q": "Is our source code ever stored by Athena?",
+      "a": "No. Athena processes findings metadata: file paths, vulnerability types, and severity. Not your source code. Data is encrypted at rest and in transit. We are SOC 2 Type II certified."
+    }
+  ],
+  "workflow": {
+    "aria": "Agent workflows",
+    "detailsAria": "{label} details",
+    "note": "Illustrative example",
+    "tabs": {
+      "shared": {
+        "label": "Shared context",
+        "points": {
+          "picture": {
+            "title": "One finding, full picture",
+            "copy": "SAST flags the code path. DAST proves the exploit. WAF shows live probes. Cloud agents surface exposed assets. Resolve merges it into one correlated item.",
+            "example": {
+              "title": "SQL injection on POST /api/orders",
+              "badge": "Critical",
+              "left": {
+                "label": "CVSS",
+                "value": "7.2"
+              },
+              "right": {
+                "label": "Resolve rank",
+                "value": "#1 of 847"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "Reachable path",
+                  "detail": "orders/service.ts:142 → db.query()",
+                  "chip": "Confirmed"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "Exploit proven",
+                  "detail": "Payload ' OR 1=1 -- returned 2,401 rows",
+                  "chip": "Proven"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "Being probed now",
+                  "detail": "1,284 requests from 37 IPs in the last hour",
+                  "chip": "Active"
+                },
+                "cloud": {
+                  "agent": "Cloud",
+                  "title": "Internet-facing",
+                  "detail": "ALB orders-prod · public subnet",
+                  "chip": "Active"
+                }
+              },
+              "status": "Ready for human approval",
+              "cta": "Approve & route"
+            }
+          },
+          "ranked": {
+            "title": "Ranked by what matters now",
+            "copy": "CVSS is a starting point, not the answer. Rankings weigh reachability, active traffic, exploit proof, and what your agents already know.",
+            "example": {
+              "title": "Why this is rank #1 of 847",
+              "badge": "Ranked",
+              "left": {
+                "label": "CVSS",
+                "value": "7.2"
+              },
+              "right": {
+                "label": "Resolve rank",
+                "value": "#1 of 847"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "Reachable in production",
+                  "detail": "Called from orders checkout path",
+                  "chip": "Weighted"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "Exploit proof attached",
+                  "detail": "Payload returned 2,401 rows",
+                  "chip": "Weighted"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "Live traffic now",
+                  "detail": "1,284 probes in the last hour",
+                  "chip": "Weighted"
+                },
+                "risk": {
+                  "agent": "Risk",
+                  "title": "CVSS is not the rank",
+                  "detail": "7.2 becomes #1 because it is reachable and probed",
+                  "chip": "Now"
+                }
+              },
+              "status": "Ranked from shared context",
+              "cta": "See ranking factors"
+            }
+          },
+          "trusted": {
+            "title": "One list every team trusts",
+            "copy": "Stop reconciling seven dashboards. Engineering, AppSec, and ops act from the same ranked queue with the same evidence attached.",
+            "example": {
+              "title": "What to fix first",
+              "badge": "Queue",
+              "left": {
+                "label": "Open items",
+                "value": "12"
+              },
+              "right": {
+                "label": "This item",
+                "value": "#1"
+              },
+              "rows": {
+                "q1": {
+                  "agent": "01",
+                  "title": "SQL injection · /api/orders",
+                  "detail": "Payments eng · full agent context attached",
+                  "chip": "Next"
+                },
+                "q2": {
+                  "agent": "02",
+                  "title": "Public storage bucket",
+                  "detail": "Cloud + WAF context · s3://billing-exports",
+                  "chip": "Queued"
+                },
+                "q3": {
+                  "agent": "03",
+                  "title": "BOLA on user objects",
+                  "detail": "API + DAST context · GET /v2/users/{id}",
+                  "chip": "Queued"
+                },
+                "team": {
+                  "agent": "Team",
+                  "title": "Same list for AppSec and eng",
+                  "detail": "No separate SAST, DAST, or WAF queues",
+                  "chip": "Shared"
+                }
+              },
+              "status": "One ranked queue",
+              "cta": "Open the queue"
+            }
+          }
+        }
+      },
+      "modules": {
+        "label": "Agentic modules",
+        "points": {
+          "agents": {
+            "title": "Five agents on one path",
+            "copy": "SAST, DAST, WAF, API, and cloud modules watch the same issue at the same time. Each agent adds the context only it can see.",
+            "example": {
+              "title": "Agents watching POST /api/orders",
+              "badge": "5 agents",
+              "left": {
+                "label": "Agents",
+                "value": "5 of 5"
+              },
+              "right": {
+                "label": "Path",
+                "value": "1"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "Shared the code path",
+                  "detail": "orders/service.ts:142 → db.query()",
+                  "chip": "On path"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "Attached exploit proof",
+                  "detail": "Payload ' OR 1=1 -- returned 2,401 rows",
+                  "chip": "On path"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "Attached live probes",
+                  "detail": "1,284 requests from 37 IPs in the last hour",
+                  "chip": "On path"
+                },
+                "api": {
+                  "agent": "API",
+                  "title": "Mapped the endpoint",
+                  "detail": "POST /api/orders · public OpenAPI route",
+                  "chip": "On path"
+                }
+              },
+              "status": "Five agents, one path",
+              "cta": "See agent map"
+            }
+          },
+          "realtime": {
+            "title": "Context moves in real time",
+            "copy": "When SAST flags a reachable query, DAST knows where to prove the exploit, WAF watches live traffic, and cloud flags the exposed asset.",
+            "example": {
+              "title": "Handoff on POST /api/orders",
+              "badge": "Live",
+              "left": {
+                "label": "Last pass",
+                "value": "4s ago"
+              },
+              "right": {
+                "label": "Next",
+                "value": "Cloud"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "Flagged reachable query",
+                  "detail": "Passed path to DAST 4s ago",
+                  "chip": "Sent"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "Proved the exploit",
+                  "detail": "Passed payload to WAF",
+                  "chip": "Sent"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "Matched live probes",
+                  "detail": "Passed traffic to cloud agent",
+                  "chip": "Sent"
+                },
+                "cloud": {
+                  "agent": "Cloud",
+                  "title": "Checking exposure",
+                  "detail": "ALB orders-prod · public subnet",
+                  "chip": "Now"
+                }
+              },
+              "status": "Agents passing context now",
+              "cta": "See live sync"
+            }
+          },
+          "merged": {
+            "title": "Merged before it reaches you",
+            "copy": "Resolve correlates those signals into one item. You do not stitch five dashboards together to decide if the finding is real.",
+            "example": {
+              "title": "Five signals, one finding",
+              "badge": "Merged",
+              "left": {
+                "label": "Signals in",
+                "value": "5"
+              },
+              "right": {
+                "label": "Items out",
+                "value": "1"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "Code path included",
+                  "detail": "orders/service.ts:142 → db.query()",
+                  "chip": "Merged"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "Exploit proof included",
+                  "detail": "Payload returned 2,401 rows",
+                  "chip": "Merged"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "Live probes included",
+                  "detail": "1,284 requests in the last hour",
+                  "chip": "Merged"
+                },
+                "cloud": {
+                  "agent": "Cloud",
+                  "title": "Exposure included",
+                  "detail": "Internet-facing ALB orders-prod",
+                  "chip": "Merged"
+                }
+              },
+              "status": "One correlated item",
+              "cta": "Open finding"
+            }
+          }
+        }
+      },
+      "approval": {
+        "label": "Human approval",
+        "points": {
+          "review": {
+            "title": "You review before it ranks",
+            "copy": "Shared context is assembled first. Nothing enters the queue your team acts on until someone on your side reviews it.",
+            "example": {
+              "title": "SQL injection on POST /api/orders",
+              "badge": "Pending",
+              "left": {
+                "label": "Suggested rank",
+                "value": "#1 of 847"
+              },
+              "right": {
+                "label": "Reviewer",
+                "value": "AppSec"
+              },
+              "rows": {
+                "sast": {
+                  "agent": "SAST",
+                  "title": "Reachable path confirmed",
+                  "detail": "orders/service.ts:142 → db.query()",
+                  "chip": "Ready"
+                },
+                "dast": {
+                  "agent": "DAST",
+                  "title": "Exploit proof attached",
+                  "detail": "Payload ' OR 1=1 -- returned 2,401 rows",
+                  "chip": "Ready"
+                },
+                "waf": {
+                  "agent": "WAF",
+                  "title": "Live probes attached",
+                  "detail": "1,284 requests from 37 IPs",
+                  "chip": "Ready"
+                },
+                "gate": {
+                  "agent": "Gate",
+                  "title": "Waiting on human review",
+                  "detail": "Not in the ranked queue yet",
+                  "chip": "Hold"
+                }
+              },
+              "status": "Ready for human approval",
+              "cta": "Review finding"
+            }
+          },
+          "override": {
+            "title": "Override when you need to",
+            "copy": "Resolve suggests asset weight from exploitability and reachability. Your team can verify or change that weight before routing.",
+            "example": {
+              "title": "Suggested weight for /api/orders",
+              "badge": "Override",
+              "left": {
+                "label": "Suggested",
+                "value": "Critical"
+              },
+              "right": {
+                "label": "Your call",
+                "value": "Edit"
+              },
+              "rows": {
+                "risk": {
+                  "agent": "Risk",
+                  "title": "Suggested rank #1",
+                  "detail": "Reachable, exploited, internet-facing",
+                  "chip": "Verify"
+                },
+                "asset": {
+                  "agent": "Asset",
+                  "title": "Payments API weight",
+                  "detail": "Suggested high · can be lowered or raised",
+                  "chip": "Edit"
+                },
+                "sast": {
+                  "agent": "SAST",
+                  "title": "Evidence stays attached",
+                  "detail": "Override does not drop agent context",
+                  "chip": "Kept"
+                },
+                "owner": {
+                  "agent": "Owner",
+                  "title": "Still routes to payments eng",
+                  "detail": "Unless you pick another team",
+                  "chip": "Kept"
+                }
+              },
+              "status": "Weight is yours to confirm",
+              "cta": "Adjust weight"
+            }
+          },
+          "route": {
+            "title": "Approve and send to owners",
+            "copy": "Once approved, the same evidence goes to the team that can fix it. Athena tracks retests after the change ships.",
+            "example": {
+              "title": "Route SQL injection to payments eng",
+              "badge": "Approve",
+              "left": {
+                "label": "Queue after",
+                "value": "#1"
+              },
+              "right": {
+                "label": "Owner",
+                "value": "Payments"
+              },
+              "rows": {
+                "owner": {
+                  "agent": "Owner",
+                  "title": "Payments eng",
+                  "detail": "orders-api service · suggested assignee",
+                  "chip": "Assign"
+                },
+                "sast": {
+                  "agent": "SAST",
+                  "title": "Full context attached",
+                  "detail": "Path, exploit proof, and live probes go with it",
+                  "chip": "Included"
+                },
+                "retest": {
+                  "agent": "Retest",
+                  "title": "Agents confirm after deploy",
+                  "detail": "SAST, DAST, and WAF retest the same path",
+                  "chip": "Queued"
+                },
+                "gate": {
+                  "agent": "Gate",
+                  "title": "Approved by AppSec",
+                  "detail": "Enters the ranked queue your team acts on",
+                  "chip": "Next"
+                }
+              },
+              "status": "Ready to approve and route",
+              "cta": "Approve & route"
+            }
+          }
+        }
+      }
+    }
+  },
+  "quotes": {
+    "previous": "Previous quote",
+    "next": "Next quote",
+    "items": [
+      {
+        "quote": "Athena cut through the noise. Instead of chasing alerts across separate SAST and WAF dashboards, our team works from one ranked queue with the full context already attached.",
+        "initials": "SG",
+        "role": "CEO",
+        "company": "Skilledin Green"
+      },
+      {
+        "quote": "The Axiler team helped us connect our existing scanners and see correlated findings within the first day. We spend less time in spreadsheets and more time fixing what actually matters.",
+        "initials": "AP",
+        "role": "Managing Director",
+        "company": "aamarPay"
+      },
+      {
+        "quote": "Axiler helped us close security gaps faster. Vulnerabilities get prioritized with exploit proof and live traffic context, not just a CVSS score in isolation.",
+        "initials": "RP",
+        "role": "Head of IT",
+        "company": "Renata PLC"
+      }
+    ]
+  }
+}

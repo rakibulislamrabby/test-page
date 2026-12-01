@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "solutions": {
+      "title": "解決方案",
+      "description": "Athena 智慧代理模組偵測程式碼、執行階段、應用程式、作業系統、API 與雲端的風險。Axiler Resolve 關聯 30 多種工具的發現，並排定團隊應優先修補的項目。"
+    },
+    "resolve": {
+      "title": "Axiler Resolve",
+      "description": "Axiler Resolve 匯入 Athena 代理程式與第三方掃描工具的結果，關聯其發現，並建立單一排序佇列，經團隊審核後才推出修補。"
+    }
+  },
+  "hero": {
+    "kicker": "產品",
+    "title": "以代理程式偵測。",
+    "titleEm": "以 Resolve 排序。",
+    "sub": "Athena 智慧代理模組偵測程式碼、執行階段、應用程式、作業系統、API 與雲端的風險。Axiler Resolve 串連各工具的發現，協助團隊決定優先修補什麼。",
+    "seeWorkflow": "查看工作流程"
+  },
+  "board": {
+    "aria": "Resolve 排序發現的示意範例",
+    "label": "示意範例",
+    "synced": "已同步",
+    "agents": "Athena 代理程式",
+    "thirdParty": "第三方",
+    "cloud": "雲端",
+    "publicBucket": "公開儲存貯體",
+    "steps": "關聯 · 權衡 · 排序",
+    "humanApproval": "人工審核"
+  },
+  "resolve": {
+    "title": "跨脈絡分級處理與<br></br><span>優先排序。</span>",
+    "lead": "Resolve 匯入 Athena 代理程式與您既有的掃描工具，關聯其輸出，建立單一排序佇列，經團隊驗證後才會推出任何變更。",
+    "ingestionCopy": "串接 Snyk、Semgrep 與您既有的工具"
+  },
+  "steps": {
+    "eyebrow": "從偵測到修補",
+    "title": "四個步驟。<br></br><span>一個完整閉環。</span>"
+  },
+  "modules": {
+    "eyebrow": "五大智慧代理模組",
+    "title": "Athena 涵蓋<br></br><span>整個攻擊面。</span>",
+    "lead": "兩組代理程式，共享同一份脈絡。每一項發現都匯入同一個排序佇列。"
+  },
+  "cta": {
+    "title": "準備好<br></br><span>完成閉環了嗎？</span>",
+    "copy": "透過 30 分鐘即時展示，看 Athena 關聯您實際環境中的發現。不放投影片，只看您的資料。"
+  }
+}

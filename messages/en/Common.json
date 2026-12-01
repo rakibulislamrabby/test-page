@@ -1,0 +1,30 @@
+{
+  "bookDemo": "Book a Demo",
+  "letsTalk": "Let's talk",
+  "exploreSuite": "Explore the suite",
+  "withAthena": "with Athena.",
+  "demoCta": {
+    "speedTitle": "We respond in under 30 minutes",
+    "speedLong": " reply",
+    "stripTitle": "Reply in under 30 minutes",
+    "stripSub": "Typical response in <strong>under 30 minutes</strong> on business days after you book.",
+    "note": "We usually reply in <strong>under 30 minutes</strong>"
+  },
+  "proof": {
+    "demo": {
+      "title": "30 min",
+      "copy": "Live demo on your stack"
+    },
+    "review": {
+      "title": "Review",
+      "copy": "Code findings with context"
+    },
+    "soc2": {
+      "title": "SOC 2",
+      "copy": "Type II certified"
+    }
+  },
+  "redirect": {
+    "movedTo": "This page has moved to <link>{label}</link>."
+  }
+}

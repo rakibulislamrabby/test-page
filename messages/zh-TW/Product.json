@@ -1,0 +1,12 @@
+{
+  "kicker": "代理程式",
+  "dashboard": "儀表板",
+  "flowTag": "{product} · 流程",
+  "featureTag": "{product} · {feature}",
+  "capabilities": "功能特色",
+  "whatItDoes": "{product} 能做什麼",
+  "blocked": "已封鎖",
+  "allowed": "已允許",
+  "triage": "分級處理",
+  "ctaSubtext": "透過 30 分鐘即時展示，在您的環境上親眼見證。不放投影片，只看您的資料。"
+}

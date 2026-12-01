@@ -1,0 +1,297 @@
+/* Compound demo CTA with response-time badge */
+.demo-cta,
+.demo-cta:hover,
+.demo-cta:focus-visible {
+  text-decoration: none;
+}
+
+.demo-cta--navy,
+.demo-cta--navy:hover,
+.demo-cta--navy:focus-visible,
+.demo-cta--navy .demo-cta__main,
+.demo-cta--navy:hover .demo-cta__main,
+.demo-cta--navy:hover .demo-cta__speed,
+.demo-cta--nav-pill,
+.demo-cta--nav-pill:hover,
+.demo-cta--nav-pill:focus-visible,
+.demo-cta--nav-pill .demo-cta__main,
+.demo-cta--nav-pill:hover .demo-cta__main,
+.demo-cta--nav-pill:hover .demo-cta__speed,
+.demo-cta--footer-pill,
+.demo-cta--footer-pill:hover,
+.demo-cta--footer-pill:focus-visible,
+.demo-cta--footer-pill .demo-cta__main,
+.demo-cta--footer-pill:hover .demo-cta__main,
+.demo-cta--footer-pill:hover .demo-cta__speed {
+  color: #fff;
+}
+
+.demo-cta--white,
+.demo-cta--white:hover,
+.demo-cta--white:focus-visible,
+.demo-cta--white .demo-cta__main,
+.demo-cta--white:hover .demo-cta__main {
+  color: var(--navy);
+}
+
+.demo-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  text-decoration: none;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.demo-cta__main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.demo-cta__main svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.demo-cta__speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: stretch;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0 10px 0 9px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.demo-cta__speed svg {
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+/* Nav pill */
+.demo-cta--nav-pill {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--navy);
+  box-shadow: var(--shadow-sm);
+}
+
+.demo-cta--nav-pill .demo-cta__main {
+  padding: 9px 14px 9px 18px;
+}
+
+.demo-cta--nav-pill .demo-cta__speed {
+  padding: 9px 12px 9px 9px;
+}
+
+.nav-pill .demo-cta--nav-pill:hover {
+  background: var(--navy-2) !important;
+  color: #fff !important;
+  transform: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-pill .demo-cta--nav-pill:hover .demo-cta__speed {
+  background: rgba(255, 255, 255, 0.12);
+  border-left-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Standard buttons */
+.demo-cta--navy {
+  background: var(--navy);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.demo-cta--navy:hover {
+  background: var(--navy-2);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.demo-cta--navy:hover .demo-cta__speed {
+  background: rgba(255, 255, 255, 0.12);
+  border-left-color: rgba(255, 255, 255, 0.2);
+}
+
+.demo-cta--navy .demo-cta__main {
+  padding: 13px 18px 13px 28px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.demo-cta--navy .demo-cta__speed {
+  padding: 13px 14px;
+  font-size: 11px;
+}
+
+.demo-cta--navy.demo-cta--compact .demo-cta__main {
+  padding: 10px 14px 10px 18px;
+  font-size: 14px;
+}
+
+.demo-cta--navy.demo-cta--compact .demo-cta__speed {
+  padding: 10px 12px;
+}
+
+.demo-cta--navy.demo-cta--compact:hover {
+  transform: translateY(-1px);
+}
+
+/* White CTA on dark boxes */
+.demo-cta--white {
+  background: #fff;
+  color: var(--navy);
+}
+
+.demo-cta--white:hover {
+  background: #f8fafc;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.demo-cta--white .demo-cta__main {
+  padding: 13px 18px 13px 28px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.demo-cta--white .demo-cta__speed {
+  border-left-color: rgba(22, 32, 86, 0.1);
+  background: rgba(22, 32, 86, 0.05);
+  color: var(--text-2);
+  padding: 13px 14px;
+  font-size: 11px;
+}
+
+.demo-cta--white:hover .demo-cta__speed {
+  background: rgba(22, 32, 86, 0.07);
+  border-left-color: rgba(22, 32, 86, 0.12);
+  color: var(--text-2);
+}
+
+/* Footer pill */
+.demo-cta--footer-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border-radius: 100px;
+}
+
+.demo-cta--footer-pill:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.demo-cta--footer-pill:hover .demo-cta__speed {
+  background: rgba(255, 255, 255, 0.08);
+  border-left-color: rgba(255, 255, 255, 0.18);
+}
+
+.demo-cta--footer-pill .demo-cta__main {
+  padding: 9px 12px 9px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 6px;
+}
+
+.demo-cta--footer-pill .demo-cta__speed {
+  padding: 9px 12px 9px 8px;
+  border-left-color: rgba(255, 255, 255, 0.12);
+}
+
+.demo-cta-wrap {
+  display: inline-flex;
+}
+
+/* Standalone response strip (schedule page) */
+.demo-response-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+}
+
+.demo-response-strip__icon {
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+
+.demo-response-strip__copy {
+  min-width: 0;
+}
+
+.demo-response-strip__title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+.demo-response-strip__sub {
+  font-size: 12px;
+  color: var(--text-2);
+  margin-top: 2px;
+  line-height: 1.45;
+}
+
+.demo-response-strip__sub strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.demo-response-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.demo-response-note svg {
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+
+.demo-response-note strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .demo-cta--navy .demo-cta__speed,
+  .demo-cta--white .demo-cta__speed {
+    padding-left: 8px;
+    padding-right: 10px;
+  }
+
+  .demo-cta__speed-label-long {
+    display: none;
+  }
+}

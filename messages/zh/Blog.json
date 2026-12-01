@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "title": "博客",
+    "description": "来自 Athena 与 Axiler 团队的 AppSec 研究、产品动态与一线笔记。"
+  },
+  "hero": {
+    "kicker": "博客",
+    "kickerSub": "研究与一线笔记",
+    "title": "Axiler",
+    "titleEmphasis": " 博客。",
+    "sub": "Athena 与 Axiler 团队在 Medium 上发布的 AppSec 研究、产品动态与一线笔记。",
+    "follow": "在 Medium 上关注",
+    "bookDemo": "预约演示"
+  },
+  "latest": "最新",
+  "readOnMedium": "在 Medium 上阅读",
+  "empty": {
+    "copy": "文章正在从 Medium 加载。同步最新文章期间，您可以直接访问我们的专栏。",
+    "open": "打开 axilerblog.medium.com"
+  }
+}

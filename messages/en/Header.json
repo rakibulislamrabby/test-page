@@ -1,0 +1,23 @@
+{
+  "announcement": {
+    "message": "See the highlights from Singapore.",
+    "cta": "Read the recap"
+  },
+  "home": "Axiler home",
+  "team": "Team",
+  "blog": "Blog",
+  "partner": "Partner",
+  "applyPartner": "Apply as a Partner",
+  "bookDemo": "Book a Demo",
+  "bookCall": "Book a call",
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu",
+  "menuAria": "{label} menu",
+  "sectionsAria": "{label} sections",
+  "featured": "Featured",
+  "viewAll": "View all",
+  "overview": "Overview",
+  "switchAthena": "Athena",
+  "switchResolve": "Resolve",
+  "nav": {}
+}

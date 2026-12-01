@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "title": "Program Rakan Kongsi",
+    "description": "Jadi rakan kongsi Axiler untuk menyampaikan Athena AppSec Suite dan Axiler Resolve. Kenali rakan kongsi kami dan mohon untuk menyertai program ini."
+  },
+  "hero": {
+    "kickerTag": "Rakan Kongsi",
+    "kicker": "Program Rakan Kongsi",
+    "title": "Bekerjasama",
+    "titleAccent": "dengan Axiler.",
+    "sub": "Sampaikan Athena AppSec Suite dan Axiler Resolve. Bantu pelanggan menyatukan modul agentik ke dalam satu baris gilir remediasi berperingkat.",
+    "types": [
+      { "title": "Rakan kongsi saluran", "body": "Jual bersama modul Athena dan Resolve." },
+      { "title": "Rakan kongsi teknologi", "body": "Integrasikan pengimbas dan alat DevOps dengan Resolve." }
+    ]
+  },
+  "card": {
+    "title": "Tempah panggilan perkongsian",
+    "subtitle": "Perkongsian penjual semula, teknologi atau penyampaian.",
+    "iframeTitle": "Mesyuarat Perkongsian"
+  },
+  "benefits": {
+    "eyebrow": "Manfaat perkongsian",
+    "title": "Semua yang anda perlukan <span>untuk menjual dan menyampaikan.</span>",
+    "leadBefore": "Ada soalan dahulu? Tulis kepada",
+    "leadAfter": ".",
+    "items": [
+      { "title": "Portfolio AppSec", "body": "Sampaikan Athena dan Resolve tanpa membina platform sendiri." },
+      { "title": "Pemerkasaan", "body": "Latihan, demo dan sokongan teknikal untuk pasukan anda." },
+      { "title": "Go-to-market", "body": "Pemasaran bersama, prospek dan bahan jualan." },
+      { "title": "Sokongan penyampaian", "body": "Pelaksanaan, integrasi dan kejayaan pelanggan." }
+    ]
+  },
+  "network": {
+    "eyebrow": "Rangkaian rakan kongsi",
+    "title": "Rakan kongsi <span>kami.</span>",
+    "lead": "Rakan kongsi teknologi dan penyampaian yang membantu pelanggan menggunakan Athena dan Axiler Resolve.",
+    "logoAlt": "Logo {name}",
+    "emptyTitle": "Syarikat anda di sini",
+    "emptyBody": "Sertai rangkaian rakan kongsi Axiler."
+  },
+  "cta": {
+    "title": "Berkembang dengan<br></br><span>AppSec agentik.</span>",
+    "body": "Perkongsian penjual semula, teknologi atau penyampaian. Tempah panggilan dan kami akan memetakan model yang sesuai untuk perniagaan anda.",
+    "email": "E-mel pasukan"
+  }
+}

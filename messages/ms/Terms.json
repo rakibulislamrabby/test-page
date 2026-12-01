@@ -1,0 +1,161 @@
+{
+  "intro": "Terma dan Syarat ini mengawal akses dan penggunaan anda terhadap Athena AppSec Suite, Axiler Resolve, dan perkhidmatan berkaitan yang disediakan oleh {legalName}.",
+  "summary": "<strong>Ringkasan:</strong> Dengan menggunakan perkhidmatan kami, anda bersetuju dengan terma ini. Athena menyediakan modul AppSec agentik dengan konteks dikongsi. Resolve melakukan triaj ke atas penemuan daripada alat sedia ada anda ke dalam satu baris gilir remediasi berperingkat. Axiler mengekalkan kawalan SOC 2 Type II, ISO/IEC 27001, dan yang sejajar dengan GDPR. Lihat <privacy>Dasar Privasi</privacy> kami untuk cara kami mengendalikan data.",
+  "sections": {
+    "acceptance": "1. Penerimaan Terma",
+    "serviceDescription": "2. Penerangan Perkhidmatan",
+    "accounts": "3. Akaun dan Penggunaan yang Dibenarkan",
+    "subscriptions": "4. Langganan dan Lifetime Deal",
+    "intellectualProperty": "5. Harta Intelek",
+    "dataProtection": "6. Perlindungan Data dan Privasi",
+    "securityCompliance": "7. Keselamatan dan Pematuhan",
+    "limitationOfLiability": "8. Had Liabiliti",
+    "termination": "9. Penamatan",
+    "governingLaw": "10. Undang-undang Yang Mentadbir",
+    "contact": "11. Hubungi Kami"
+  },
+  "acceptance": {
+    "p1": "Dengan mengakses, mendaftar untuk, atau menggunakan perkhidmatan Axiler, termasuk Athena, Axiler Resolve, dan AppSec Suite (secara kolektif, \"Perkhidmatan\"), anda bersetuju untuk terikat dengan Terma dan Syarat ini.",
+    "p2": "Jika anda menggunakan Perkhidmatan bagi pihak sesebuah organisasi, anda menyatakan bahawa anda mempunyai kuasa untuk mengikat organisasi tersebut kepada Terma ini.",
+    "p3": "Jika anda tidak bersetuju dengan Terma ini, anda tidak boleh mengakses atau menggunakan Perkhidmatan.",
+    "p4": "Kami boleh mengemas kini Terma ini dari semasa ke semasa. Perubahan material akan disiarkan di halaman ini dengan tarikh \"Kemas Kini Terakhir\" yang disemak. Penggunaan berterusan selepas perubahan berkuat kuasa merupakan penerimaan setakat yang dibenarkan oleh undang-undang."
+  },
+  "serviceDescription": {
+    "intro": "Axiler menyediakan platform keselamatan aplikasi yang direka untuk pasukan kejuruteraan dan keselamatan moden:",
+    "athena": "<strong>Athena AppSec Suite:</strong> Modul keselamatan agentik yang berkongsi konteks merentasi stack anda, termasuk:",
+    "modules": {
+      "waf": {
+        "label": "WAF:",
+        "text": "Perlindungan masa jalan, penjanaan peraturan, dan korelasi serangan"
+      },
+      "sast": {
+        "label": "SAST:",
+        "text": "Analisis statik dengan penemuan yang diberi keutamaan mengikut konteks"
+      },
+      "dast": {
+        "label": "DAST:",
+        "text": "Pengujian dinamik yang sejajar dengan permukaan aplikasi anda"
+      },
+      "api": {
+        "label": "API Security:",
+        "text": "Inventori API dan keselamatan postur"
+      },
+      "cloud": {
+        "label": "Cloud Security:",
+        "text": "Penemuan postur awan dan salah konfigurasi"
+      }
+    },
+    "resolve": "<strong>Axiler Resolve:</strong> Lapisan triaj rentas konteks yang menerima penemuan daripada pengimbas dan alat pihak ketiga, mengorelasikannya dengan konteks masa jalan dan kod, serta menghasilkan baris gilir remediasi berperingkat dengan kelulusan manusia dalam gelung (human-in-the-loop).",
+    "changes": "Ciri, integrasi, dan ketersediaan Perkhidmatan mungkin berbeza mengikut pelan. Kami boleh mengubah suai, menambah baik, atau menghentikan ciri dengan notis yang munasabah jika dikehendaki oleh perjanjian anda atau undang-undang yang terpakai."
+  },
+  "accounts": {
+    "agreeIntro": "Anda bersetuju untuk:",
+    "agree": [
+      "Memberikan maklumat pendaftaran dan pengebilan yang tepat",
+      "Mengekalkan kerahsiaan kelayakan akaun",
+      "Memaklumkan kami dengan segera tentang akses tanpa kebenaran ke akaun anda",
+      "Menggunakan Perkhidmatan hanya untuk tujuan perniagaan yang sah",
+      "Mematuhi undang-undang kawalan eksport, privasi, dan keselamatan yang terpakai"
+    ],
+    "mayNotIntro": "Anda tidak boleh:",
+    "mayNot": [
+      "Melakukan kejuruteraan terbalik, menyahkompil, atau cuba mengekstrak kod sumber daripada Perkhidmatan",
+      "Menyiasat, mengimbas, atau menguji kerentanan sistem kami tanpa kebenaran bertulis",
+      "Mengganggu atau menjejaskan integriti atau prestasi Perkhidmatan",
+      "Menggunakan Perkhidmatan untuk membina produk atau perkhidmatan yang bersaing",
+      "Memuat naik perisian hasad, kandungan yang menyalahi undang-undang, atau data yang anda tidak mempunyai hak untuk memprosesnya",
+      "Menjual semula atau memberikan sublesen Perkhidmatan kecuali sebagaimana yang dibenarkan secara nyata secara bertulis"
+    ],
+    "responsibility": "Anda bertanggungjawab atas aktiviti di bawah akaun anda dan atas konfigurasi integrasi, kawalan akses, dan tetapan penyimpanan dalam ruang kerja anda."
+  },
+  "subscriptions": {
+    "paidTitle": "Langganan berbayar",
+    "paid": [
+      "Yuran, kitaran pengebilan, dan had pelan diterangkan semasa pembelian atau dalam borang pesanan anda",
+      "Langganan diperbaharui secara automatik melainkan dibatalkan mengikut perjanjian anda",
+      "Bayaran balik tertakluk kepada borang pesanan anda dan undang-undang yang terpakai"
+    ],
+    "lifetimeTitle": "Terma Lifetime Deal",
+    "lifetimeIntro": "Bagi Perkhidmatan yang diperoleh di bawah \"Lifetime Deal\":",
+    "lifetime": [
+      "\"Lifetime\" bermaksud tempoh hayat operasi komersial Axiler sebagai entiti perniagaan, bukan tempoh hayat pembeli",
+      "Akses terhad kepada fungsi teras yang tersedia pada masa pembelian, tertakluk kepada evolusi produk yang munasabah",
+      "Axiler boleh mengubah suai atau menggantikan ciri selepas tempoh awal dua belas (12) bulan",
+      "Ciri baharu atau premium mungkin ditawarkan sebagai tambahan berbayar",
+      "Tahap sokongan boleh disemak semula tertakluk kepada semakan berkala dan terma perjanjian yang terpakai",
+      "Lifetime Deal tidak boleh dipindah milik dan tidak boleh dibayar balik kecuali jika dikehendaki oleh undang-undang atau diluluskan secara bertulis oleh Axiler"
+    ]
+  },
+  "intellectualProperty": {
+    "p1": "Axiler dan pemberi lesennya memiliki semua hak dalam Perkhidmatan, termasuk perisian, model, dokumentasi, penjenamaan, dan harta intelek yang berkaitan.",
+    "p2": "Tertakluk kepada Terma ini dan pelan anda, kami memberikan anda hak yang terhad, tidak eksklusif, dan tidak boleh dipindah milik untuk mengakses dan menggunakan Perkhidmatan bagi tujuan perniagaan dalaman anda sepanjang tempoh langganan anda.",
+    "p3": "Anda mengekalkan pemilikan ke atas data, konfigurasi, dan kandungan yang anda serahkan kepada Perkhidmatan. Anda memberikan Axiler hak yang diperlukan untuk menjadi hos, memproses, dan memaparkan kandungan tersebut semata-mata untuk menyediakan dan menambah baik Perkhidmatan.",
+    "p4": "Maklum balas yang anda berikan boleh digunakan oleh Axiler tanpa sekatan atau pampasan, dengan syarat ia tidak mengandungi maklumat sulit anda."
+  },
+  "dataProtection": {
+    "privacyPolicy": "Pengumpulan dan penggunaan data peribadi oleh kami diterangkan dalam <privacy>Dasar Privasi</privacy> kami, yang digabungkan ke dalam Terma ini melalui rujukan.",
+    "commitmentsIntro": "Komitmen utama termasuk:",
+    "commitments": [
+      "Memproses data peribadi menurut GDPR dan undang-undang perlindungan data yang terpakai",
+      "Memproses metadata penemuan keselamatan bagi pihak anda di bawah arahan anda untuk operasi platform",
+      "Tidak menjual data peribadi kepada pihak ketiga untuk tujuan pemasaran mereka",
+      "Menyokong permintaan hak subjek data dalam tempoh masa yang dikehendaki oleh undang-undang yang terpakai",
+      "Melaksanakan perlindungan yang sewajarnya bagi pemindahan data antarabangsa"
+    ],
+    "dpa": "Pelanggan perusahaan boleh memeterai perjanjian pemprosesan data yang menambah Terma ini bagi kewajipan pemproses."
+  },
+  "securityCompliance": {
+    "program": "Axiler mengekalkan program keselamatan yang direka untuk melindungi data pelanggan dan operasi platform, termasuk penyulitan, kawalan akses, pemantauan, dan tindak balas insiden.",
+    "frameworksIntro": "Axiler sejajar dengan rangka kerja dan pensijilan yang diiktiraf, termasuk:",
+    "frameworks": {
+      "soc2": {
+        "label": "SOC 2 Type II:",
+        "text": "Pengesahan bebas ke atas kawalan keselamatan, ketersediaan, dan kerahsiaan"
+      },
+      "iso27001": {
+        "label": "ISO/IEC 27001:",
+        "text": "Amalan sistem pengurusan keselamatan maklumat"
+      },
+      "gdpr": {
+        "label": "GDPR:",
+        "text": "Privasi melalui reka bentuk, kewajipan pemproses, dan sokongan hak subjek data"
+      }
+    },
+    "responsibility": "Anda bertanggungjawab untuk melindungi kelayakan, mengkonfigurasi integrasi dengan sewajarnya, dan menyemak tindakan remediasi sebelum penggunaan dalam persekitaran pengeluaran.",
+    "risk": "Tiada kawalan keselamatan yang menghapuskan semua risiko. Anda mengakui bahawa hasil keselamatan aplikasi bergantung pada konfigurasi, kod, infrastruktur, dan amalan operasi anda."
+  },
+  "limitationOfLiability": {
+    "intro": "Setakat maksimum yang dibenarkan oleh undang-undang yang terpakai:",
+    "limits": [
+      "Jumlah agregat liabiliti Axiler yang timbul daripada Perkhidmatan adalah terhad kepada yuran yang dibayar oleh anda dalam tempoh dua belas (12) bulan sebelum peristiwa yang menimbulkan tuntutan tersebut",
+      "Axiler tidak bertanggungan atas ganti rugi tidak langsung, sampingan, berbangkit, khas, atau punitif, termasuk kehilangan keuntungan, hasil, data, muhibah, atau peluang perniagaan"
+    ],
+    "exclusionsIntro": "Axiler tidak bertanggungan atas kerugian atau kerosakan yang berpunca daripada:",
+    "exclusions": [
+      "Konfigurasi, integrasi anda, atau kegagalan anda untuk melaksanakan remediasi yang disyorkan",
+      "Perkhidmatan, alat, atau infrastruktur pihak ketiga di luar kawalan Axiler",
+      "Peristiwa di luar kawalan munasabah, termasuk peristiwa force majeure",
+      "Akses tanpa kebenaran yang disebabkan oleh kegagalan anda melindungi kelayakan akaun"
+    ],
+    "jurisdictions": "Sesetengah bidang kuasa tidak membenarkan had tertentu. Dalam kes sedemikian, had tersebut terpakai setakat penuh yang dibenarkan oleh undang-undang."
+  },
+  "termination": {
+    "p1": "Anda boleh berhenti menggunakan Perkhidmatan pada bila-bila masa. Langganan berbayar mungkin tertakluk kepada terma pembatalan dalam borang pesanan atau perjanjian pengebilan anda.",
+    "p2": "Kami boleh menggantung atau menamatkan akses jika anda melanggar Terma ini secara material, menimbulkan risiko keselamatan, atau menggunakan Perkhidmatan secara menyalahi undang-undang. Jika praktikal, kami akan memberikan notis sebelum penggantungan kecuali atas sebab keselamatan atau undang-undang yang mendesak.",
+    "p3": "Apabila penamatan berlaku, hak anda untuk menggunakan Perkhidmatan berakhir. Peruntukan yang menurut sifatnya sepatutnya kekal selepas penamatan akan terus berkuat kuasa, termasuk harta intelek, kerahsiaan, had liabiliti, dan undang-undang yang mentadbir."
+  },
+  "governingLaw": {
+    "p1": "Terma ini ditadbir oleh undang-undang England dan Wales (England and Wales), tanpa mengambil kira prinsip konflik undang-undang.",
+    "p2": "Anda bersetuju bahawa mahkamah England dan Wales (England and Wales) mempunyai bidang kuasa eksklusif ke atas pertikaian yang timbul daripada Terma ini, tertakluk kepada sebarang perlindungan pengguna mandatori dalam bidang kuasa anda."
+  },
+  "contact": {
+    "title": "Pasukan Undang-undang dan Privasi Axiler",
+    "email": "E-mel: <link>{email}</link>",
+    "website": "Laman web: <link>{website}</link>"
+  },
+  "toc": {
+    "title": "Di halaman ini",
+    "needHelp": "Perlukan bantuan?",
+    "privacyPolicy": "Dasar Privasi →"
+  }
+}

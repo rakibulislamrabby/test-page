@@ -1,0 +1,12 @@
+{
+  "kicker": "智能体",
+  "dashboard": "仪表盘",
+  "flowTag": "{product} · 流程",
+  "featureTag": "{product} · {feature}",
+  "capabilities": "功能",
+  "whatItDoes": "{product} 能做什么",
+  "blocked": "已拦截",
+  "allowed": "已放行",
+  "triage": "分诊",
+  "ctaSubtext": "在 30 分钟的实时演示中，看它在您的技术栈上运行。没有幻灯片，只有您的数据。"
+}

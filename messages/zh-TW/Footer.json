@@ -1,0 +1,35 @@
+{
+  "home": "Axiler 首頁",
+  "tagline": "5 個智慧代理模組。單一排序佇列。完整脈絡。在新加坡打造，專為負責保護軟體的團隊而生。",
+  "bookDemo": "預約展示",
+  "columns": {
+    "product": {
+      "title": "產品",
+      "features": "功能",
+      "products": "產品",
+      "solutions": "解決方案",
+      "integrations": "整合",
+      "bookDemo": "預約展示"
+    },
+    "company": {
+      "title": "公司",
+      "about": "關於我們",
+      "blog": "部落格",
+      "partners": "合作夥伴",
+      "contact": "聯絡我們"
+    },
+    "resources": {
+      "title": "資源",
+      "blog": "AppSec 部落格",
+      "howItWorks": "Athena 如何運作",
+      "govware": "GovWare 2026"
+    },
+    "legal": {
+      "title": "法律",
+      "privacy": "隱私權政策",
+      "terms": "服務條款"
+    }
+  },
+  "compliant": "符合規範",
+  "copyright": "© 2026 Axiler, Inc. 保留所有權利。"
+}

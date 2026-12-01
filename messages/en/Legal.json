@@ -1,0 +1,27 @@
+{
+  "kicker": "Legal",
+  "policies": "Policies",
+  "lastUpdated": "Last updated <strong>{date}</strong>",
+  "notice": {
+    "text": "This document is translated for your convenience. The English version is the legally binding version and prevails in case of any discrepancy.",
+    "link": "Read the English version"
+  },
+  "meta": {
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "How Axiler collects, uses, and protects your personal information when you use Athena and related services."
+    },
+    "terms": {
+      "title": "Terms and Conditions",
+      "description": "Terms and conditions governing your use of Axiler services, including the Athena AppSec Suite."
+    }
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "subtitle": "How we collect, use, and protect personal information across Athena, Axiler Resolve, and axiler.com."
+  },
+  "terms": {
+    "title": "Terms and Conditions",
+    "subtitle": "The terms that govern your use of Athena, Axiler Resolve, and related Axiler services."
+  }
+}

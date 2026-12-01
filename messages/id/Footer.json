@@ -1,0 +1,35 @@
+{
+  "home": "Beranda Axiler",
+  "tagline": "5 modul agentik. Satu antrean berperingkat. Konteks lengkap. Dibangun di Singapura untuk tim yang bertanggung jawab melindungi perangkat lunak.",
+  "bookDemo": "Jadwalkan Demo",
+  "columns": {
+    "product": {
+      "title": "Produk",
+      "features": "Fitur",
+      "products": "Produk",
+      "solutions": "Solusi",
+      "integrations": "Integrasi",
+      "bookDemo": "Jadwalkan Demo"
+    },
+    "company": {
+      "title": "Perusahaan",
+      "about": "Tentang Kami",
+      "blog": "Blog",
+      "partners": "Mitra",
+      "contact": "Kontak"
+    },
+    "resources": {
+      "title": "Sumber Daya",
+      "blog": "Blog AppSec",
+      "howItWorks": "Cara Kerja Athena",
+      "govware": "GovWare 2026"
+    },
+    "legal": {
+      "title": "Legal",
+      "privacy": "Kebijakan Privasi",
+      "terms": "Ketentuan Layanan"
+    }
+  },
+  "compliant": "Patuh",
+  "copyright": "© 2026 Axiler, Inc. Hak cipta dilindungi undang-undang."
+}

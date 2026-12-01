@@ -1,0 +1,291 @@
+{
+  "meta": {
+    "title": "Athena by Axiler | AppSec Suite",
+    "description": "AppSec Suite with Athena agentic modules and Axiler Resolve cross-context triage. WAF, SAST, DAST, API, and cloud security share context into one ranked queue."
+  },
+  "hero": {
+    "badge": "New",
+    "kicker": "AppSec Suite · Athena + Resolve",
+    "title": "Connect findings.<accent>Know what to fix.</accent>",
+    "sub": "One AppSec Suite for agentic modules and intelligent prioritization. Athena finds risk across your stack. Resolve triages findings across your tools and tells you what to fix first.",
+    "bookDemo": "Book a Demo",
+    "seeHow": "See how it works",
+    "proof": {
+      "card": "No credit card required",
+      "review": "Review code findings with context",
+      "soc2": "SOC 2 Type II certified"
+    }
+  },
+  "visual": {
+    "modulesLabel": "Athena · agentic modules",
+    "status": {
+      "pull": "Pulling Athena + scanners",
+      "process": "Resolve processing",
+      "noise": "Noise removed",
+      "approve": "Human approval",
+      "cases": "Cases ranked",
+      "solved": "Findings resolved"
+    },
+    "thirdParty": "Third-party",
+    "thirdPartySub": "scanners you own",
+    "noise": {
+      "title": "Noise removed",
+      "duplicates": "<b>{count}</b> duplicates",
+      "unreachable": "<b>{count}</b> unreachable",
+      "theoretical": "<b>{count}</b> theoretical"
+    },
+    "engineIdle": "Correlation engine",
+    "engineWork": "Processing context",
+    "signals": {
+      "reachable": "Reachable path",
+      "exploit": "Exploit proven",
+      "traffic": "Live traffic",
+      "owner": "Owner mapped"
+    },
+    "approveTitle": "Human approval",
+    "approveSub": "Review ranked work before fixes ship",
+    "approveWait": "Awaiting review",
+    "approveOk": "Approved",
+    "fixNote": "Illustrative example",
+    "fixTitle": "What to fix first",
+    "fixSolving": "Solving",
+    "fixFixed": "Resolved",
+    "fixResolved": "Resolved",
+    "fixRows": {
+      "sqli": "SQL injection",
+      "bucket": "Public storage bucket",
+      "bola": "BOLA on user objects"
+    }
+  },
+  "severity": {
+    "critical": "Critical",
+    "high": "High"
+  },
+  "logos": {
+    "title": "Organizations we secure",
+    "sub": "Brands who have trusted us",
+    "aria": "Customer brands",
+    "connect": "Connect",
+    "connectSub": "Your existing tools"
+  },
+  "problem": {
+    "eyebrow": "The problem",
+    "title": "AppSec is drowning<br></br>in its own signal.",
+    "lead": "Your scanners are doing their job. The problem is you have seven of them, each speaking a different language, each writing to a different dashboard. The data is there. The context isn’t.",
+    "overload": {
+      "label": "Alert overload",
+      "title": "A queue without clear priorities",
+      "copy": "Duplicate findings and missing context make it harder to distinguish actionable issues from findings that need investigation."
+    },
+    "tools": {
+      "label": "Separate tools",
+      "title": "Context spread across dashboards",
+      "copy": "Code, runtime, API, and cloud findings live in separate tools. Comparing their severity and context takes extra work."
+    },
+    "manual": {
+      "label": "Manual triage",
+      "title": "Time spent connecting the dots",
+      "copy": "Teams compare findings, check context, and coordinate ownership before they can decide what to fix."
+    },
+    "pipeline": {
+      "scan": "Scan",
+      "sort": "Sort",
+      "check": "Check",
+      "route": "Route",
+      "fix": "Fix"
+    }
+  },
+  "compare": {
+    "eyebrow": "Before & after",
+    "title": "From seven dashboards<br></br><accent>to one ranked queue.</accent>",
+    "without": "Without Axiler",
+    "oldTitle": "Every tool has a queue.",
+    "oldStrong": "Separate queues to review",
+    "oldSmall": "Across disconnected dashboards",
+    "source": "Source",
+    "reviewStatus": "Review status",
+    "review": "Review",
+    "oldPoints": {
+      "context": {
+        "title": "No shared context",
+        "copy": "Reachable or unused—findings look the same."
+      },
+      "triage": {
+        "title": "Manual triage",
+        "copy": "Manual spreadsheet correlation delays the fix."
+      },
+      "verify": {
+        "title": "No patch verification",
+        "copy": "Follow up manually to confirm the fix."
+      }
+    },
+    "with": "With Axiler",
+    "rank": {
+      "sqli": "SQL injection",
+      "bucket": "Public bucket",
+      "bola": "BOLA"
+    },
+    "newPoints": {
+      "queue": {
+        "title": "One prioritized queue",
+        "copy": "Agentic modules merge context into one ranked list, not hundreds of duplicate alerts"
+      },
+      "context": {
+        "title": "Full context per finding",
+        "copy": "SAST path, DAST exploit proof, WAF live probes, and API exposure in one view"
+      },
+      "approval": {
+        "title": "Human-in-the-loop approval",
+        "copy": "Shared context is reviewed before it enters the queue your team acts on"
+      },
+      "confirm": {
+        "title": "Agents confirm the fix",
+        "copy": "SAST, DAST, and WAF retest after deploy and sync when the vulnerability is gone"
+      }
+    }
+  },
+  "triage": {
+    "eyebrow": "Athena + Resolve",
+    "title": "Modules around<br></br><accent>one triage layer.</accent>",
+    "lead": "Athena’s five agentic modules detect and share context. Axiler Resolve correlates them with your existing scanners, then hands your team one ranked queue to approve.",
+    "modulesLabel": "Athena · agentic modules",
+    "modules": {
+      "sast": {
+        "title": "Agentic Code Analysis",
+        "copy": "Covers SAST, SCA, IaC, APK, and container images, and shares risky paths with every other agent."
+      },
+      "dast": {
+        "title": "Agentic DAST",
+        "copy": "Probes live apps and confirms what is actually exploitable."
+      },
+      "api": {
+        "title": "API Security",
+        "copy": "Maps API exposure for the rest of the stack."
+      },
+      "waf": {
+        "title": "Agentic WAF",
+        "copy": "Watches attack traffic and feeds live signals into Resolve."
+      },
+      "cloud": {
+        "title": "Agentic Cloud Security",
+        "copy": "Flags cloud posture and internet-facing assets for the queue."
+      },
+      "thirdParty": {
+        "title": "Third-party scanners",
+        "copy": "Ingest findings from tools you already use."
+      }
+    },
+    "core": "Cross-context triage",
+    "human": {
+      "title": "Human-in-the-loop",
+      "copy": "Shared context is reviewed before it enters the queue your team acts on."
+    },
+    "queue": {
+      "title": "One ranked queue",
+      "copy": "Correlated findings surface as a single prioritized list."
+    }
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "Agents communicate.<br></br>You approve. <accent>Then fix.</accent>",
+    "lead": "Athena’s agentic modules detect and share context. Axiler Resolve triages them across your existing stack and delivers one ranked queue to act on.",
+    "step": "Step {index}",
+    "steps": {
+      "connect": {
+        "title": "Connect",
+        "copy": "Connect your existing scanners or run Athena's agentic modules. Resolve brings their findings into a shared review workflow."
+      },
+      "sync": {
+        "title": "Agents sync",
+        "copy": "Agentic Code Analysis, DAST, WAF, API, and cloud modules share context in real time. A code flaw, cloud exposure, live probe, and exploit proof on the same path become one correlated finding."
+      },
+      "rank": {
+        "title": "Approve & rank",
+        "copy": "Resolve correlates Athena agent output with third-party findings. Suggested asset weight is verified or overridden by your team, alongside exploitability and reachability."
+      },
+      "remediate": {
+        "title": "Remediate",
+        "copy": "Route fixes to the right team with full cross-module context. Athena tracks retests and confirms when agents agree the vulnerability is gone."
+      }
+    }
+  },
+  "workflows": {
+    "eyebrow": "Agent workflows",
+    "title": "Five agents. One queue.<br></br><accent>Full context.</accent>",
+    "lead": "Agents pass findings to each other so every alert carries code paths, exploit proof, live probes, and exposure context."
+  },
+  "quotes": {
+    "eyebrow": "What customers say",
+    "title": "Teams shipping<br></br>with less noise."
+  },
+  "event": {
+    "booth": "Booth {booth}",
+    "details": "See event details",
+    "calendar": "Add to calendar",
+    "recap": "Event recap",
+    "title": "Axiler at <accent>GovWare 2026</accent>",
+    "lead": "Our founder on stage, three days of conversations with security leaders, and the moments in between at Booth {booth}.",
+    "readRecap": "Read the recap"
+  },
+  "metrics": {
+    "eyebrow": "Agentic Code Analysis",
+    "title": "Understand the risk.<br></br>Review the next step.",
+    "copy": "Scan source code, dependencies, infrastructure, Android packages, and container images in one review workflow.",
+    "items": {
+      "sast": {
+        "title": "SAST",
+        "copy": "Review source code findings"
+      },
+      "sca": {
+        "title": "SCA",
+        "copy": "Inspect vulnerable packages"
+      },
+      "iac": {
+        "title": "IaC",
+        "copy": "Scan infrastructure as code"
+      },
+      "apk": {
+        "title": "APK",
+        "copy": "Scan Android application packages"
+      },
+      "image": {
+        "title": "Container image scanning",
+        "copy": "Scan container images for known risks"
+      }
+    }
+  },
+  "blog": {
+    "eyebrow": "From the blog",
+    "title": "AppSec research<br></br>and field notes.",
+    "lead": "Perspectives from the Axiler research team on agentic security, offensive AI, and what it means for defenders.",
+    "readMore": "Read on Medium",
+    "allTitle": "All articles",
+    "allCopy": "Research notes, incident breakdowns, and product thinking."
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions, <accent>answered.</accent>",
+    "copy": "Can’t find what you need? Write to <mail>sales@axiler.com</mail> and our team will help with your questions."
+  },
+  "cta": {
+    "eyebrow": "Let's talk",
+    "title": "Ready to close<br></br><accent>the loop?</accent>",
+    "copy": "See Athena correlating findings from your actual stack in a 30-minute live demo. No slides, just your data.",
+    "bookDemo": "Book a Demo",
+    "explore": "Explore the suite",
+    "proof": {
+      "demo": {
+        "title": "30 min",
+        "copy": "Live demo on your stack"
+      },
+      "review": {
+        "title": "Review",
+        "copy": "Code findings with context"
+      },
+      "soc2": {
+        "title": "SOC 2",
+        "copy": "Type II certified"
+      }
+    }
+  }
+}

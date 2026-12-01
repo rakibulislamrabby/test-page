@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "title": "Ciri-ciri",
+    "description": "Terokai lima modul agentik Athena (WAF, SAST, DAST, API, awan) serta triaj rentas konteks Axiler Resolve untuk satu baris gilir pemulihan berperingkat."
+  },
+  "hero": {
+    "kickerLabel": "Platform",
+    "kicker": "Ciri-ciri",
+    "title": "Lima modul agentik.<br></br>Satu <em>sistem AppSec</em> yang bersambung.",
+    "sub": "Modul WAF, SAST, DAST, API dan keselamatan awan agentik Athena berkongsi konteks secara automatik. Axiler Resolve membuat triaj penemuan daripada setiap ejen dan alat pihak ketiga ke dalam satu baris gilir berperingkat.",
+    "subMcp": "Modul WAF, SAST, DAST, API & MCP dan keselamatan awan agentik Athena berkongsi konteks secara automatik. Axiler Resolve membuat triaj penemuan daripada setiap ejen dan alat pihak ketiga ke dalam satu baris gilir berperingkat."
+  },
+  "metrics": {
+    "agents": {
+      "value": "5 ejen",
+      "label": "WAF, SAST, DAST, API, awan"
+    },
+    "resolve": {
+      "value": "Resolve",
+      "label": "Triaj rentas konteks"
+    },
+    "queue": {
+      "value": "1 baris gilir",
+      "label": "Pemulihan berperingkat"
+    },
+    "hitl": {
+      "value": "HITL",
+      "label": "Kelulusan manusia sebelum pembaikan"
+    }
+  },
+  "exploreModule": "Terokai {title}",
+  "modules": {
+    "sast": {
+      "num": "Modul 01",
+      "highlight": "kelemahan kod dengan kebolehcapaian",
+      "description": "Imbas kod sumber, kebergantungan, infrastruktur, pakej Android dan imej kontena. Kongsi penemuan dengan DAST dan WAF supaya setiap hasil membawa konteks sumber yang boleh diambil tindakan oleh ejen lain.",
+      "bullets": [
+        "SAST",
+        "SCA",
+        "IaC",
+        "APK",
+        "Pengimbasan imej kontena"
+      ],
+      "panel": {
+        "label": "SAST · SCA · IaC · APK · Pengimbasan imej kontena",
+        "sqliSev": "KRITIKAL · SQLi",
+        "sqliBody": "UserRepository.findByEmail() dalam <kw>student.py</kw>",
+        "sqliMeta": "Boleh dicapai · dikongsi dengan konteks probe WAF",
+        "secretsSev": "TINGGI · Rahsia",
+        "secretsBody": "Kunci API dalam <kw>config/settings.py</kw>"
+      }
+    },
+    "dast": {
+      "num": "Modul 02",
+      "highlight": "bukti eksploit dalam staging",
+      "description": "Uji aplikasi yang sedang berjalan dengan terminal imbasan langsung dan pembantu pentest AI. Gelung uji semula memastikan SAST, WAF dan Resolve kekal sejajar selepas setiap pembaikan.",
+      "bullets": [
+        "Pelaksanaan imbasan langsung dengan penstriman masa nyata",
+        "Pengurusan hos dan kelayakan",
+        "Pembantu AI DAST untuk panduan pemulihan"
+      ],
+      "panel": {
+        "label": "Imbasan langsung · persekitaran staging",
+        "loginBody": "<kw>POST /api/login</kw> · suntikan SQL disahkan",
+        "loginMeta": "Bukti eksploit dilampirkan · uji semula dibaris gilir untuk laluan SAST",
+        "loginBadge": "Kritikal",
+        "adminBody": "<kw>GET /admin/users</kw> · semakan BOLA lulus",
+        "adminBadge": "Bersih"
+      }
+    },
+    "waf": {
+      "num": "Modul 03",
+      "highlight": "isyarat serangan langsung",
+      "description": "Pantau trafik pengeluaran, sekat serangan dalam masa nyata dan maklumkan ejen lain apa yang sedang diuji sekarang. Penjana peraturan AI, virtual patching dan siasatan dalam satu konsol.",
+      "bullets": [
+        "Enjin pengesanan dwi ML dan tandatangan",
+        "Penjana peraturan AI dan virtual patching",
+        "Siasatan dengan aliran kerja Jira dan Slack"
+      ],
+      "panel": {
+        "label": "Trafik langsung · 60 minit terakhir",
+        "lfiBody": "Probe LFI pada <kw>/file-manager/ckeditor</kw>",
+        "lfiMeta": "ML 87.2% · disekat 403 · Singapura",
+        "blocked": "Disekat",
+        "botBody": "Rangkakan GPTBot pada <kw>/pricing</kw>"
+      }
+    },
+    "api": {
+      "num": "Modul 04",
+      "highlight": "setiap titik akhir dipetakan",
+      "description": "Temui API bayangan, klasifikasikan risiko dan salurkan konteks pendedahan kepada SAST, DAST dan WAF. Ujian automatik mengesan salah konfigurasi sebelum pengeluaran.",
+      "descriptionMcp": "Temui API bayangan dan panggilan alat MCP, klasifikasikan risiko dan salurkan konteks pendedahan kepada SAST, DAST dan WAF. Ujian automatik mengesan salah konfigurasi sebelum pengeluaran.",
+      "bullets": [
+        "Penemuan dan inventori API",
+        "Klasifikasi titik akhir bayangan dan zombi",
+        "Katalog ujian keselamatan API automatik"
+      ],
+      "bulletsMcp": [
+        "Penemuan dan inventori API",
+        "Liputan keselamatan MCP",
+        "Katalog ujian keselamatan API automatik"
+      ],
+      "panel": {
+        "label": "Inventori API · 248 titik akhir",
+        "shadowBody": "Laluan bayangan <kw>/api/internal/debug</kw>",
+        "shadowMeta": "Tanpa pengesahan · dikongsi dengan baris gilir uji semula DAST",
+        "mcpBody": "Alat MCP <kw>file_read</kw> berskop berlebihan",
+        "zombieBody": "Laluan zombi <kw>/api/v1/legacy/users</kw>"
+      }
+    },
+    "cloud": {
+      "num": "Modul 05",
+      "highlight": "postur dengan konteks pendedahan",
+      "description": "Imbas postur IAM, storan dan rangkaian merentas awan. Salah konfigurasi yang terdedah ke internet berkongsi konteks dengan SAST dan WAF supaya Resolve boleh mencadangkan pemberat yang disahkan oleh pasukan anda.",
+      "bullets": [
+        "Semakan postur gaya CSPM berbilang awan",
+        "Pengesanan IAM dan pendedahan awam",
+        "Pemberat dicadangkan disahkan, atau ditetapkan oleh pasukan anda"
+      ],
+      "panel": {
+        "label": "Postur awan · akaun AWS",
+        "bucketBody": "Baldi S3 <kw>prod-assets</kw> boleh dibaca secara awam",
+        "bucketMeta": "Dikorelasikan dengan trafik WAF pada aset yang sama",
+        "iamBody": "Peranan IAM <kw>deploy-bot</kw> mempunyai kebenaran berlebihan"
+      }
+    }
+  },
+  "resolve": {
+    "eyebrow": "Triaj rentas konteks",
+    "highlight": "susun keutamaan yang penting",
+    "lead": "Serap penemuan daripada ejen Athena dan pengimbas pihak ketiga. Korelasikan merentas kod, masa jalan, API dan awan. Skor mengikut konteks perniagaan, kebolehan eksploit dan probe langsung. Pasukan anda meluluskan sekali, kemudian membaiki dengan konteks penuh.",
+    "bullets": [
+      "Penyerapan dan penyahduaan pengimbas pihak ketiga",
+      "Kelulusan manusia dalam gelung sebelum pemulihan dilaksanakan",
+      "Baris gilir berperingkat dengan pemberat aset yang disahkan"
+    ],
+    "link": "Lihat cara Resolve berfungsi",
+    "panel": {
+      "label": "Baris gilir berperingkat · penemuan berkorelasi",
+      "firstSev": "#1 · Suntikan SQL",
+      "firstBody": "Laluan SAST + eksploit DAST + probe langsung WAF",
+      "firstMeta": "Menunggu kelulusan manusia",
+      "secondSev": "#2 · Baldi S3 awam",
+      "secondBody": "Pendedahan awan · pemberat dicadangkan disahkan"
+    }
+  },
+  "suite": {
+    "eyebrow": "AppSec Suite",
+    "title": "Semua modul sepintas lalu",
+    "sub": "Pergi terus ke mana-mana modul agentik dalam AppSec Suite."
+  },
+  "integrations": {
+    "eyebrow": "Integrasi lancar",
+    "title": "Berintegrasi dengan ekosistem yang sudah anda percayai",
+    "sub": "Sambungkan Athena kepada alat SAST, DAST, WAF, SCA dan CSPM yang sudah anda gunakan. Resolve menyerap dan mengorelasikan penemuan mereka dalam beberapa minit, tanpa perlu menggantikan apa-apa.",
+    "logoAlt": "Logo {name}"
+  },
+  "cta": {
+    "title": "Lihat modul agentik<br></br><span>bekerja bersama</span>",
+    "copy": "Tempah demo langsung. Kami akan menunjukkan ejen Athena berkongsi konteks dan Resolve menyusun keutamaan perkara yang penting untuk sistem anda.",
+    "proofModules": "Modul agentik",
+    "proofQueue": "Baris gilir pemulihan berperingkat"
+  }
+}

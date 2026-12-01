@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "title": "Fitur",
+    "description": "Jelajahi lima modul agentik Athena (WAF, SAST, DAST, API, cloud) serta triase lintas konteks Axiler Resolve untuk satu antrean remediasi berperingkat."
+  },
+  "hero": {
+    "kickerLabel": "Platform",
+    "kicker": "Fitur",
+    "title": "Lima modul agentik.<br></br>Satu <em>stack AppSec</em> yang terhubung.",
+    "sub": "Modul agentik WAF, SAST, DAST, API, dan keamanan cloud dari Athena berbagi konteks secara otomatis. Axiler Resolve melakukan triase temuan dari setiap agen dan alat pihak ketiga ke dalam satu antrean berperingkat.",
+    "subMcp": "Modul agentik WAF, SAST, DAST, API & MCP, dan keamanan cloud dari Athena berbagi konteks secara otomatis. Axiler Resolve melakukan triase temuan dari setiap agen dan alat pihak ketiga ke dalam satu antrean berperingkat."
+  },
+  "metrics": {
+    "agents": {
+      "value": "5 agen",
+      "label": "WAF, SAST, DAST, API, cloud"
+    },
+    "resolve": {
+      "value": "Resolve",
+      "label": "Triase lintas konteks"
+    },
+    "queue": {
+      "value": "1 antrean",
+      "label": "Remediasi berperingkat"
+    },
+    "hitl": {
+      "value": "HITL",
+      "label": "Persetujuan manusia sebelum perbaikan"
+    }
+  },
+  "exploreModule": "Jelajahi {title}",
+  "modules": {
+    "sast": {
+      "num": "Modul 01",
+      "highlight": "celah kode dengan reachability",
+      "description": "Pindai kode sumber, dependensi, infrastruktur, paket Android, dan image kontainer. Bagikan temuan ke DAST dan WAF sehingga setiap hasil membawa konteks sumber yang dapat ditindaklanjuti agen lain.",
+      "bullets": [
+        "SAST",
+        "SCA",
+        "IaC",
+        "APK",
+        "Pemindaian image kontainer"
+      ],
+      "panel": {
+        "label": "SAST · SCA · IaC · APK · Pemindaian image kontainer",
+        "sqliSev": "KRITIS · SQLi",
+        "sqliBody": "UserRepository.findByEmail() di <kw>student.py</kw>",
+        "sqliMeta": "Dapat dijangkau · dibagikan dengan konteks probe WAF",
+        "secretsSev": "TINGGI · Secret",
+        "secretsBody": "API key di <kw>config/settings.py</kw>"
+      }
+    },
+    "dast": {
+      "num": "Modul 02",
+      "highlight": "bukti eksploitasi di staging",
+      "description": "Uji aplikasi yang sedang berjalan dengan terminal pemindaian langsung dan asisten pentest AI. Siklus uji ulang menjaga SAST, WAF, dan Resolve tetap selaras setelah setiap perbaikan.",
+      "bullets": [
+        "Eksekusi pemindaian langsung dengan streaming real-time",
+        "Manajemen host dan kredensial",
+        "Asisten AI DAST untuk panduan remediasi"
+      ],
+      "panel": {
+        "label": "Pemindaian langsung · lingkungan staging",
+        "loginBody": "<kw>POST /api/login</kw> · SQL injection terkonfirmasi",
+        "loginMeta": "Bukti eksploitasi terlampir · uji ulang diantrekan untuk jalur SAST",
+        "loginBadge": "Kritis",
+        "adminBody": "<kw>GET /admin/users</kw> · pemeriksaan BOLA lolos",
+        "adminBadge": "Aman"
+      }
+    },
+    "waf": {
+      "num": "Modul 03",
+      "highlight": "sinyal serangan langsung",
+      "description": "Pantau trafik produksi, blokir serangan secara real-time, dan beri tahu agen lain apa yang sedang di-probe saat ini. Generator aturan AI, Virtual Patching, dan investigasi dalam satu konsol.",
+      "bullets": [
+        "Mesin deteksi ganda ML dan signature",
+        "Generator aturan AI dan Virtual Patching",
+        "Investigasi dengan alur kerja Jira dan Slack"
+      ],
+      "panel": {
+        "label": "Trafik langsung · 60 menit terakhir",
+        "lfiBody": "Probe LFI pada <kw>/file-manager/ckeditor</kw>",
+        "lfiMeta": "ML 87.2% · diblokir 403 · Singapore",
+        "blocked": "Diblokir",
+        "botBody": "Crawl GPTBot pada <kw>/pricing</kw>"
+      }
+    },
+    "api": {
+      "num": "Modul 04",
+      "highlight": "setiap endpoint terpetakan",
+      "description": "Temukan shadow API, klasifikasikan risiko, dan kirim konteks eksposur ke SAST, DAST, dan WAF. Pengujian otomatis menangkap miskonfigurasi sebelum produksi.",
+      "descriptionMcp": "Temukan shadow API dan panggilan tool MCP, klasifikasikan risiko, dan kirim konteks eksposur ke SAST, DAST, dan WAF. Pengujian otomatis menangkap miskonfigurasi sebelum produksi.",
+      "bullets": [
+        "Penemuan dan inventaris API",
+        "Klasifikasi endpoint shadow dan zombie",
+        "Katalog pengujian keamanan API otomatis"
+      ],
+      "bulletsMcp": [
+        "Penemuan dan inventaris API",
+        "Cakupan keamanan MCP",
+        "Katalog pengujian keamanan API otomatis"
+      ],
+      "panel": {
+        "label": "Inventaris API · 248 endpoint",
+        "shadowBody": "Rute shadow <kw>/api/internal/debug</kw>",
+        "shadowMeta": "Tanpa autentikasi · dibagikan ke antrean uji ulang DAST",
+        "mcpBody": "Tool MCP <kw>file_read</kw> melebihi cakupan",
+        "zombieBody": "Rute zombie <kw>/api/v1/legacy/users</kw>"
+      }
+    },
+    "cloud": {
+      "num": "Modul 05",
+      "highlight": "postur dengan konteks eksposur",
+      "description": "Pindai postur IAM, storage, dan jaringan di seluruh cloud. Miskonfigurasi yang terekspos ke internet berbagi konteks dengan SAST dan WAF sehingga Resolve dapat menyarankan bobot yang diverifikasi tim Anda.",
+      "bullets": [
+        "Pemeriksaan postur multi-cloud ala CSPM",
+        "Deteksi IAM dan eksposur publik",
+        "Bobot yang disarankan diverifikasi, atau ditetapkan tim Anda"
+      ],
+      "panel": {
+        "label": "Postur cloud · akun AWS",
+        "bucketBody": "S3 bucket <kw>prod-assets</kw> dapat dibaca publik",
+        "bucketMeta": "Dikorelasikan dengan trafik WAF pada aset yang sama",
+        "iamBody": "IAM role <kw>deploy-bot</kw> memiliki izin berlebih"
+      }
+    }
+  },
+  "resolve": {
+    "eyebrow": "Triase lintas konteks",
+    "highlight": "peringkatkan yang penting",
+    "lead": "Serap temuan dari agen Athena dan pemindai pihak ketiga. Korelasikan lintas kode, runtime, API, dan cloud. Beri skor berdasarkan konteks bisnis, eksploitabilitas, dan probe langsung. Tim Anda menyetujui sekali, lalu memperbaiki dengan konteks lengkap.",
+    "bullets": [
+      "Penyerapan dan deduplikasi dari pemindai pihak ketiga",
+      "Persetujuan manusia sebelum remediasi diterapkan",
+      "Antrean berperingkat dengan bobot aset terverifikasi"
+    ],
+    "link": "Lihat cara kerja Resolve",
+    "panel": {
+      "label": "Antrean berperingkat · temuan terkorelasi",
+      "firstSev": "#1 · SQL Injection",
+      "firstBody": "Jalur SAST + eksploitasi DAST + probe langsung WAF",
+      "firstMeta": "Menunggu persetujuan manusia",
+      "secondSev": "#2 · S3 bucket publik",
+      "secondBody": "Eksposur cloud · bobot yang disarankan terverifikasi"
+    }
+  },
+  "suite": {
+    "eyebrow": "AppSec Suite",
+    "title": "Semua modul secara sekilas",
+    "sub": "Buka modul agentik mana pun di AppSec Suite."
+  },
+  "integrations": {
+    "eyebrow": "Integrasi mulus",
+    "title": "Terintegrasi dengan ekosistem yang sudah Anda percayai",
+    "sub": "Hubungkan Athena ke alat SAST, DAST, WAF, SCA, dan CSPM yang sudah Anda gunakan. Resolve menyerap dan mengorelasikan temuannya dalam hitungan menit, tanpa perlu mengganti sistem.",
+    "logoAlt": "Logo {name}"
+  },
+  "cta": {
+    "title": "Lihat modul agentik<br></br><span>bekerja bersama</span>",
+    "copy": "Jadwalkan demo langsung. Kami akan menunjukkan agen Athena berbagi konteks dan Resolve memeringkat hal yang penting bagi stack Anda.",
+    "proofModules": "Modul agentik",
+    "proofQueue": "Antrean remediasi berperingkat"
+  }
+}

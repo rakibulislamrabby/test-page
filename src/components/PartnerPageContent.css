@@ -1,0 +1,211 @@
+.partner-page {
+  padding-top: 96px;
+  padding-bottom: 64px;
+}
+
+.partner-page__grid {
+  gap: 40px;
+}
+
+.partner-page__intro {
+  font-size: 15px;
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+.partner-page__types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.partner-page__type {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--sky);
+}
+
+.partner-page__type strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+.partner-page__type span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.partner-listed {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.partner-listed__title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 8px;
+}
+
+.partner-listed__grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.partner-listed__card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  text-decoration: none;
+  transition: border-color 0.18s ease;
+}
+
+.partner-listed__card:hover {
+  border-color: var(--border-strong);
+}
+
+.partner-listed__logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 120px;
+  height: 48px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--border);
+}
+
+.partner-listed__logo {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 32px;
+  object-fit: contain;
+}
+
+.partner-listed__meta {
+  min-width: 0;
+}
+
+.partner-listed__name {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.partner-listed__url {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sky);
+  margin-top: 1px;
+}
+
+.partner-listed__desc {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-2);
+  margin: 4px 0 0;
+}
+
+.partner-page__benefits {
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.partner-page__benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+
+.partner-page__benefit-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+.partner-page__benefit-body {
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.partner-page__email {
+  font-size: 13px;
+  color: var(--text-2);
+  margin: 0;
+}
+
+.partner-page__email a {
+  color: var(--sky);
+  font-weight: 600;
+}
+
+.partner-page__booking {
+  padding: 24px;
+}
+
+.partner-page__booking .form-sub {
+  margin-bottom: 16px;
+}
+
+.partner-page .partner-booking-frame,
+.partner-page .partner-booking-loading {
+  min-height: 420px;
+}
+
+.partner-page h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  margin-bottom: 10px;
+}
+
+@media (max-width: 720px) {
+  .partner-page__types {
+    grid-template-columns: 1fr;
+  }
+
+  .partner-page__benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .partner-page {
+    padding-top: 88px;
+    padding-bottom: 48px;
+  }
+}
+
+@media (max-width: 480px) {
+  .partner-listed__card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .partner-listed__logo-wrap {
+    width: 100%;
+  }
+}

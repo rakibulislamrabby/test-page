@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "title": "Blog",
+    "description": "Penyelidikan AppSec, kemas kini produk dan catatan lapangan daripada pasukan Athena dan Axiler."
+  },
+  "hero": {
+    "kicker": "Blog",
+    "kickerSub": "Penyelidikan & catatan lapangan",
+    "title": "Blog",
+    "titleEmphasis": " Axiler.",
+    "sub": "Penyelidikan AppSec, kemas kini produk dan catatan lapangan daripada pasukan Athena dan Axiler di Medium.",
+    "follow": "Ikuti di Medium",
+    "bookDemo": "Tempah demo"
+  },
+  "latest": "Terkini",
+  "readOnMedium": "Baca di Medium",
+  "empty": {
+    "copy": "Hantaran sedang dimuatkan dari Medium. Lawati penerbitan kami terus sementara kami menyegerakkan artikel terkini.",
+    "open": "Buka axilerblog.medium.com"
+  }
+}

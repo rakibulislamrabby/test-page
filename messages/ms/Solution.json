@@ -1,0 +1,40 @@
+{
+  "metaTitle": "Solusi {name}",
+  "kicker": "Solusi",
+  "shiftLabel": "Apa yang berubah dengan {name}",
+  "without": "Tanpa {name}",
+  "with": "Dengan {name}",
+  "challenge": {
+    "eyebrow": "Masalahnya",
+    "title": "Apa yang menghalang<br></br><span>anda hari ini.</span>",
+    "lead": "Tiga jurang yang dibina untuk ditutup oleh {name}."
+  },
+  "steps": {
+    "eyebrow": "Cara ia berfungsi",
+    "title": "Daripada isyarat<br></br><span>kepada pembaikan selamat.</span>"
+  },
+  "capabilities": {
+    "eyebrow": "Keupayaan",
+    "title": "Semua yang anda perlukan,<br></br><span>dalam satu ejen.</span>",
+    "lead": "{name} berkongsi konteks dengan setiap modul Athena lain dan Axiler Resolve.",
+    "flowTag": "{name} · Aliran"
+  },
+  "roles": {
+    "eyebrow": "Untuk siapa",
+    "title": "Dibina untuk pasukan<br></br><span>yang memiliki risiko.</span>",
+    "lead": "Setiap pasukan melihat penemuan yang sama, dengan konteks yang diperlukan untuk tugas mereka."
+  },
+  "related": {
+    "eyebrow": "Lebih baik bersama",
+    "title": "Satu konteks dikongsi<br></br><span>merentas setiap modul.</span>",
+    "lead": "Setiap ejen Athena dan Axiler Resolve menyalurkan ke baris gilir berperingkat yang sama. Terokai suite yang selebihnya."
+  },
+  "cta": {
+    "title": "Lihat {name}<br></br><span>pada sistem anda.</span>",
+    "copy": "Demo langsung 30 minit dengan trafik, kod atau awan anda sendiri. Tiada slaid, hanya data anda.",
+    "queue": {
+      "title": "1 baris gilir",
+      "copy": "Dikongsi dengan setiap modul"
+    }
+  }
+}

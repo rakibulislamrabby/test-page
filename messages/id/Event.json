@@ -1,0 +1,41 @@
+{
+  "officialSite": "Situs resmi {name}",
+  "addToCalendar": "Tambahkan ke kalender",
+  "meetAtBooth": "Temui kami di Booth {booth}",
+  "visitUs": "Kunjungi kami",
+  "booth": "Booth {booth}",
+  "info": {
+    "label": "Informasi acara",
+    "title": "Konferensi dan Pameran {name}",
+    "visit": "Kunjungi GovWare",
+    "dates": "Tanggal",
+    "hours": "Jam",
+    "hoursNote": "Setiap hari, waktu Singapura (SGT)",
+    "venue": "Tempat"
+  },
+  "about": {
+    "overline": "Tentang sesi",
+    "details": "Detail sesi",
+    "date": "Tanggal",
+    "time": "Waktu",
+    "location": "Lokasi",
+    "track": "Track",
+    "level": "Level",
+    "format": "Format",
+    "addToGoogleCalendar": "Tambahkan ke Google Calendar"
+  },
+  "takeaways": {
+    "overline": "Yang akan Anda dapatkan",
+    "title": "Tiga gagasan dalam dua puluh menit"
+  },
+  "speaker": {
+    "overline": "Pembicara",
+    "linkedIn": "Terhubung di LinkedIn"
+  },
+  "cta": {
+    "title": "Temui tim kami di <span>Booth {booth}</span>",
+    "sub": "Saksikan modul agentik Athena dan Axiler Resolve mengorelasikan temuan menjadi satu antrean berperingkat secara langsung. Buka setiap hari pukul {hours} SGT di {venue}, Singapura.",
+    "bookMeeting": "Jadwalkan pertemuan",
+    "website": "Situs web GovWare"
+  }
+}

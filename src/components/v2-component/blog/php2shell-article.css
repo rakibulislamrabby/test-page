@@ -1,0 +1,974 @@
+@font-face {
+  font-family: Aeonik;
+  src: url("/fonts/Aeonik-400.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Aeonik;
+  src: url("/fonts/Aeonik-700.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+.php2shell-page {
+  background: #141c30;
+}
+
+.v2.php2shell-page {
+  --bg: #141c30;
+  --ink: #eff4fc;
+  --body: #c4d0e0;
+  --muted: #a5b5ca;
+  --blue: #b9dcff;
+  --line: rgba(185, 211, 242, 0.17);
+  --panel: #202d45;
+  font-family: Aeonik, "Plus Jakarta Sans", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.v2.php2shell-page .php2shell {
+  font-family: Aeonik, "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+.v2.php2shell-page .v2-announce {
+  background: #0b1428;
+  border-bottom: 1px solid rgba(185, 211, 242, 0.12);
+}
+
+.v2 .php2shell {
+  color: var(--body);
+  padding: 0;
+  background: #141c30;
+}
+
+.v2 .php2shell__wrap {
+  width: min(1224px, calc(100% - 96px));
+  margin: 0 auto;
+}
+
+.v2 .php2shell__hero-band {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--announce-h) + var(--nav-h) + 29px) 0 63px;
+  background:
+    radial-gradient(ellipse at 2% 10%, #54315c70, transparent 64%),
+    radial-gradient(ellipse at 96% 80%, #245a7c75, transparent 60%),
+    linear-gradient(110deg, #232039, #15243b);
+}
+
+.v2 .php2shell__hero-band::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #9ec5ec50, transparent);
+}
+
+.v2 .php2shell__hero {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  gap: 40px;
+  align-items: center;
+  margin: 0;
+}
+
+.v2 .php2shell__body {
+  padding: 66px 0 74px;
+  background: #141c30;
+}
+
+.v2 .php2shell__kicker {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 23px;
+  color: #bdcde4;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.v2 .php2shell__kicker::before {
+  content: "";
+  width: 25px;
+  height: 1px;
+  background: #a5d3ff;
+}
+
+.v2 .php2shell h1 {
+  margin: 0;
+  color: #eff4fc;
+  font-size: clamp(44px, 4.1vw, 62px);
+  font-weight: 400;
+  line-height: 1.07;
+  letter-spacing: -0.045em;
+}
+
+.v2 .php2shell h1 .php2shell__subject {
+  display: block;
+  margin-bottom: 14px;
+  color: #cedef2;
+  font-size: 0.58em;
+  letter-spacing: -0.025em;
+}
+
+.v2 .php2shell h1 em {
+  font-style: normal;
+  white-space: nowrap;
+  color: #c7e6ff;
+  font-weight: 700;
+  text-shadow: 0 1px #98bada, 0 2px #7295b9, 0 3px #3e6083;
+}
+
+.v2 .php2shell__lead {
+  max-width: 540px;
+  margin: 0;
+  color: #c0cfe2;
+  font-size: 21px;
+  line-height: 1.5;
+}
+
+.v2 .php2shell__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin: 27px 0 0;
+  color: #aabdd3;
+  font-size: 14px;
+}
+
+.v2 .php2shell__rule {
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.v2 .php2shell__diagram {
+  margin: 0;
+  position: relative;
+  padding-top: 20px;
+}
+
+.v2 .php2shell__scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.v2 .php2shell__scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.v2 .php2shell__diagram,
+.v2 .php2shell__diagram-box,
+.v2 .php2shell__timeline,
+.v2 .php2shell__scene,
+.v2 .php2shell__scene text {
+  font-family: Aeonik, "Plus Jakarta Sans", Arial, sans-serif !important;
+}
+.v2 .php2shell__scene .shield-title {
+  font-weight: 700;
+}
+.v2 .php2shell__scene .shield-subtitle,
+.v2 .php2shell__scene .hero-label {
+  font-weight: 400;
+}
+.v2 .php2shell__diagram-label,
+.v2 .php2shell__flow li,
+.v2 .php2shell__signal,
+.v2 .php2shell__signal strong,
+.v2 .php2shell__signal span,
+.v2 .php2shell__resolve,
+.v2 .php2shell__resolve strong,
+.v2 .php2shell__resolve span,
+.v2 .php2shell__diagram-box figcaption,
+.v2 .php2shell__timeline-title,
+.v2 .php2shell__milestones,
+.v2 .php2shell__track,
+.v2 .php2shell__timeline-steps,
+.v2 .php2shell__protect {
+  font-family: Aeonik, "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+.v2 .php2shell__timeline {
+  margin: 24px 0 0;
+  padding: 21px 24px 0;
+  border: 1px solid #a3c7eb4d;
+  border-radius: 14px;
+  background: #1d3149;
+  color: #c8d9ed;
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+.v2 .php2shell__timeline-title,
+.v2 .php2shell__steps > p,
+.v2 .php2shell__signals > p:first-child {
+  margin: 0 0 19px;
+  color: #9eb4ce;
+  font-size: 14px;
+  letter-spacing: 0.015em;
+}
+
+.v2 .php2shell__milestones {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: #e0edfc;
+  font-size: 16px;
+}
+
+.v2 .php2shell__milestones li {
+  max-width: 45%;
+  color: #e0edfc;
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.v2 .php2shell__milestones li:last-child {
+  text-align: right;
+}
+
+.v2 .php2shell__track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 14px 5px 0;
+  min-height: 27px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.v2 .php2shell__track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, #ab99c2, #accfec);
+}
+
+.v2 .php2shell__track::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid #accfec;
+  border-right: 1.5px solid #accfec;
+  transform: rotate(45deg);
+}
+
+.v2 .php2shell__track > span {
+  position: relative;
+  padding: 0 12px;
+  background: #1d3149;
+}
+
+.v2 .php2shell__track-start {
+  position: absolute;
+  left: -3px;
+  top: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  background: #c2afd9;
+  border-radius: 50%;
+}
+
+.v2 .php2shell__timeline-steps {
+  margin: 4px 0 20px;
+  text-align: center;
+  color: #a6bdd5;
+  font-size: 14px;
+}
+
+.v2 .php2shell__protect {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin: 0 -24px;
+  padding: 14px 16px;
+  background: #90c8f418;
+  border-top: 1px solid #a3c7eb30;
+  color: #c7e5ff;
+  font-size: 15px;
+  text-align: center;
+}
+
+.v2 .php2shell__protect-icon {
+  width: 19px;
+  height: 21px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.v2 .php2shell__layout {
+  display: grid;
+  grid-template-columns: 234px minmax(0, 790px);
+  gap: 82px;
+  align-items: start;
+}
+
+.v2 .php2shell__side {
+  position: sticky;
+  top: calc(var(--announce-h) + var(--nav-h) + 20px);
+}
+
+.v2 .php2shell__toc p {
+  margin: 0 0 19px;
+  color: #93a8c1;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.v2 .php2shell__toc a {
+  display: block;
+  margin: 0;
+  padding: 10px 0 10px 17px;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  color: #aabbd1;
+  font-size: 15px;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.v2 .php2shell__toc a:hover {
+  color: var(--ink);
+  background: #bddeff05;
+}
+
+.v2 .php2shell__toc a.is-active {
+  color: #d5ebff;
+  border-color: #b6dcff;
+  background: linear-gradient(90deg, #a5d6ff0e, transparent);
+}
+
+.v2 .php2shell__copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 27px;
+  padding: 23px 0 9px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: #b9cce4;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  min-height: 40px;
+  text-align: left;
+}
+
+.v2 .php2shell__copy:hover { color: #fff; }
+
+.v2 .php2shell__article {
+  min-width: 0;
+  color: var(--body);
+  font-size: 19px;
+  line-height: 1.72;
+}
+
+.v2 .php2shell__article p {
+  margin: 0 0 22px;
+  color: var(--body);
+  font-size: 19px;
+  line-height: 1.72;
+}
+
+.v2 .php2shell__article .php2shell__intro {
+  font-size: 20px;
+}
+
+.v2 .php2shell__article .php2shell__callout {
+  font-size: 27px;
+  line-height: 1.4;
+  color: var(--blue);
+  margin: 31px 0;
+  padding: 5px 0 5px 24px;
+  border-left: 2px solid #99c9ed;
+  letter-spacing: -0.015em;
+}
+
+.v2 .php2shell__section + .php2shell__section {
+  border-top: 1px solid var(--line);
+  margin-top: 49px;
+  padding-top: 47px;
+}
+
+.v2 .php2shell__article h2 {
+  margin: 0 0 26px;
+  color: var(--ink);
+  font-size: 35px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.v2 .php2shell__article h3 {
+  margin: 0 0 14px;
+  color: #dceaff;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.v2 .php2shell__capabilities {
+  margin: 32px 0 38px;
+  border-top: 1px solid var(--line);
+}
+
+.v2 .php2shell__capability {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 21px;
+  margin: 0;
+  padding: 28px 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.v2 .php2shell__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  border: 1px solid #9eb6df3b;
+  background: linear-gradient(135deg, #71658f2c, #437ca42b);
+  color: #c1dbf7;
+}
+
+.v2 .php2shell__article .php2shell__capability p {
+  font-size: 18px;
+  line-height: 1.65;
+  margin-bottom: 14px;
+}
+
+.v2 .php2shell__article .php2shell__capability p:last-child {
+  margin: 0;
+}
+
+.v2 .php2shell__diagram-box {
+  padding: 28px;
+  margin: 35px 0;
+  border: 1px solid #87a9ce4d;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #332c4a99, #1e3c546b);
+  overflow: hidden;
+}
+
+.v2 .php2shell__diagram-label {
+  display: block;
+  color: #c5d7ed;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 25px;
+  letter-spacing: 0.01em;
+}
+
+.v2 .php2shell__flow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.v2 .php2shell__flow li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+  color: #d5e3f4;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.v2 .php2shell__step-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid #a4c1e066;
+  background: #2b405a;
+  color: #c1dbf7;
+}
+
+.v2 .php2shell__flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  height: 1px;
+  top: 24px;
+  left: calc(50% + 25px);
+  width: calc(100% - 36px);
+  background: #8ba6c9;
+}
+
+.v2 .php2shell__flow li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-top: 1px solid #8ba6c9;
+  border-right: 1px solid #8ba6c9;
+  transform: rotate(45deg);
+  top: 21.5px;
+  left: calc(150% - 28px);
+}
+
+.v2 .php2shell__flow li:last-child .php2shell__step-icon {
+  border-color: #bddffa;
+  background: #3e5e7b;
+}
+
+.v2 .php2shell__notice {
+  display: flex;
+  gap: 16px;
+  padding: 22px 24px;
+  margin: 29px 0;
+  border-left: 2px solid #b3c7e4;
+  background: #bcd8fa06;
+  border-radius: 0 9px 9px 0;
+}
+
+.v2 .php2shell__notice-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin-top: 5px;
+  fill: none;
+  stroke: #bed9f4;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.v2 .php2shell__article .php2shell__notice p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.v2 .php2shell__notice strong {
+  color: #dceaff;
+  font-weight: 700;
+}
+
+.v2 .php2shell__signal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.v2 .php2shell__signal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 21px 12px;
+  text-align: center;
+  border: 1px solid #adc9e537;
+  border-radius: 12px;
+  background: #a6c5ed07;
+  color: #b5d9fc;
+}
+
+.v2 .php2shell__signal > svg {
+  width: 25px;
+  height: 25px;
+  margin-bottom: 5px;
+  color: #b5d9fc;
+}
+
+.v2 .php2shell__signal strong {
+  font-size: 17px;
+  color: #e4edfa;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.v2 .php2shell__signal span {
+  font-size: 14px;
+  color: #adbed4;
+  line-height: 1.5;
+}
+
+.v2 .php2shell__merge-lines {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+}
+
+.v2 .php2shell__merge-lines path {
+  fill: none;
+  stroke: #94b4d5;
+  stroke-width: 1;
+}
+
+.v2 .php2shell__resolve {
+  display: block;
+  margin: 0;
+  padding: 19px 22px;
+  border: 1px solid #adcff08c;
+  border-radius: 12px;
+  text-align: center;
+  background: linear-gradient(110deg, #5b5278, #315f7c);
+  box-shadow: inset 0 1px #d8eaff1a;
+}
+
+.v2 .php2shell__resolve strong {
+  display: block;
+  color: #edf6ff;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.3;
+  margin-bottom: 5px;
+}
+
+.v2 .php2shell__resolve span {
+  display: block;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #c9ddf2;
+}
+
+.v2 .php2shell__diagram-box figcaption {
+  font-size: 14px;
+  color: #aabfd6;
+  text-align: center;
+  margin-top: 17px;
+  line-height: 1.6;
+}
+
+.v2 .php2shell__closing {
+  font-size: 28px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  margin-top: 30px;
+  color: #cfdef0;
+}
+
+.v2 .php2shell__article .php2shell__closing p {
+  margin-bottom: 10px;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+.v2 .php2shell__article .php2shell__closing p:last-child {
+  color: #b9dfff;
+  font-size: 36px;
+  margin-bottom: 0;
+}
+
+.v2 .php2shell__cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  margin: 48px 0 0;
+  padding: 45px 44px;
+  border-radius: 21px;
+  border: 1px solid #91b7dd6b;
+  background: linear-gradient(110deg, #39304e, #244862);
+}
+
+.v2 .php2shell__article .php2shell__cta-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 17px;
+  color: #bdcde4;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.v2 .php2shell__article .php2shell__cta-eyebrow::before {
+  content: "";
+  width: 25px;
+  height: 1px;
+  background: #a5d3ff;
+}
+
+.v2 .php2shell__article .php2shell__cta h2 {
+  max-width: 570px;
+  width: 100%;
+  margin: 0 0 25px;
+  color: var(--ink);
+  font-size: 31px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: initial;
+}
+
+.v2 .php2shell__cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.v2 .php2shell__cta-button {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 23px;
+  border: 1px solid #bfddfa;
+  border-radius: 7px;
+  background: #bfddfa;
+  color: #172d48;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.v2 .php2shell__cta-button:hover {
+  background: #d6eaff;
+  box-shadow: 0 3px 22px #92c8ff1a;
+}
+
+.v2 .php2shell__cta-mail {
+  font-size: 15px;
+  color: #c4d8ee;
+  border-bottom: 1px solid #b4d8ff4a;
+  line-height: 1.7;
+  text-decoration: none;
+}
+
+.v2 .php2shell__cta-mail:hover {
+  border-color: #c6e2ff;
+}
+
+.v2 .php2shell__article .php2shell__cta-note {
+  margin: 16px 0 0 !important;
+  color: #b4c8df;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.v2 .php2shell__article .php2shell__cta-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.v2.php2shell-page footer.v2-footer {
+  margin-top: 0;
+  padding-top: 24px;
+  background: #111a2b;
+}
+
+@media (max-width: 1150px) {
+  .v2 .php2shell__wrap { width: calc(100% - 64px); }
+  .v2 .php2shell__hero { gap: 18px; }
+  .v2 .php2shell__layout {
+    grid-template-columns: 205px minmax(0, 1fr);
+    gap: 40px;
+  }
+  .v2 .php2shell__article { font-size: 18px; }
+  .v2 .php2shell__article p { font-size: 18px; }
+  .v2 .php2shell__article h2 { font-size: 32px; }
+  .v2 .php2shell__article .php2shell__intro { font-size: 19px; }
+  .v2 .php2shell__diagram-box { padding: 23px 20px; }
+  .v2 .php2shell__flow { gap: 10px; }
+  .v2 .php2shell__flow li { font-size: 13px; }
+  .v2 .php2shell__signal-grid { gap: 9px; }
+  .v2 .php2shell__signal { padding: 17px 8px; }
+  .v2 .php2shell__signal strong { font-size: 16px; }
+  .v2 .php2shell__cta { padding: 35px; }
+}
+
+@media (max-width: 900px) {
+  .v2 .php2shell__wrap { width: calc(100% - 64px); }
+  .v2 .php2shell__hero-band { padding-bottom: 43px; }
+  .v2 .php2shell__hero,
+  .v2 .php2shell__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .v2 .php2shell__side { display: none; }
+  .v2 .php2shell__body { padding: 38px 0 43px; }
+  .v2 .php2shell__article { font-size: 19px; }
+  .v2 .php2shell__article p { font-size: 19px; }
+  .v2 .php2shell__article .php2shell__intro { font-size: 20px; }
+  .v2 .php2shell__article h2 { font-size: 34px; }
+  .v2 .php2shell__diagram-box { padding: 27px; }
+  .v2 .php2shell__flow li { font-size: 14px; }
+  .v2 .php2shell__cta { padding: 35px; }
+  .v2 .php2shell__cta h2 { font-size: 31px; }
+}
+
+@media (max-width: 600px) {
+  .v2 .php2shell__wrap { width: calc(100% - 40px); }
+  .v2 .php2shell__hero-band { padding-bottom: 36px; }
+  .v2 .php2shell__body { padding: 29px 0 43px; }
+  .v2 .php2shell__article,
+  .v2 .php2shell__article p,
+  .v2 .php2shell__article .php2shell__intro {
+    font-size: 18px;
+    line-height: 1.7;
+  }
+  .v2 .php2shell__article p { margin-bottom: 20px; }
+  .v2 .php2shell__article h2 {
+    font-size: 29px;
+    line-height: 1.23;
+    margin-bottom: 22px;
+  }
+  .v2 .php2shell__section + .php2shell__section {
+    padding-top: 34px;
+    margin-top: 35px;
+  }
+  .v2 .php2shell__article .php2shell__callout {
+    font-size: 24px;
+    padding-left: 18px;
+    margin: 26px 0;
+  }
+  .v2 .php2shell__capability {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 15px;
+    padding: 24px 0;
+  }
+  .v2 .php2shell__icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 10px;
+  }
+  .v2 .php2shell__capability h3 { font-size: 23px; }
+  .v2 .php2shell__capability p {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .v2 .php2shell__diagram-box {
+    padding: 23px 20px;
+    margin: 28px 0;
+    border-radius: 15px;
+  }
+  .v2 .php2shell__diagram-label {
+    margin-bottom: 22px;
+    font-size: 14px;
+  }
+  .v2 .php2shell__flow {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+  .v2 .php2shell__flow li {
+    flex-direction: row;
+    text-align: left;
+    font-size: 16px;
+    gap: 16px;
+    min-height: 44px;
+  }
+  .v2 .php2shell__step-icon {
+    width: 44px;
+    height: 44px;
+    flex: none;
+  }
+  .v2 .php2shell__flow li:not(:last-child)::after {
+    top: 45px;
+    left: 21.5px;
+    width: 1px;
+    height: 21px;
+  }
+  .v2 .php2shell__flow li:not(:last-child)::before {
+    top: 61px;
+    left: 19.5px;
+    transform: rotate(135deg);
+  }
+  .v2 .php2shell__notice {
+    padding: 19px 17px;
+    gap: 12px;
+  }
+  .v2 .php2shell__notice p { font-size: 16px; }
+  .v2 .php2shell__notice-icon {
+    width: 19px;
+    height: 19px;
+  }
+  .v2 .php2shell__signal-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .v2 .php2shell__signal {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    align-items: center;
+    text-align: left;
+    column-gap: 14px;
+    padding: 16px;
+  }
+  .v2 .php2shell__signal > svg {
+    grid-row: 1 / 3;
+    margin: 0;
+  }
+  .v2 .php2shell__signal strong { font-size: 18px; }
+  .v2 .php2shell__signal span {
+    font-size: 15px;
+    grid-column: 2;
+  }
+  .v2 .php2shell__merge-lines { height: 30px; }
+  .v2 .php2shell__merge-lines .php2shell__outer-merge { display: none; }
+  .v2 .php2shell__resolve { padding: 20px 14px; }
+  .v2 .php2shell__resolve strong { font-size: 23px; }
+  .v2 .php2shell__resolve span { font-size: 15px; }
+  .v2 .php2shell__closing { font-size: 24px; }
+  .v2 .php2shell__article .php2shell__closing p:last-child { font-size: 30px; }
+  .v2 .php2shell__cta {
+    padding: 28px 23px;
+    border-radius: 16px;
+    margin-top: 32px;
+  }
+  .v2 .php2shell__cta h2 {
+    font-size: 27px;
+    line-height: 1.3;
+  }
+  .v2 .php2shell__cta-actions { gap: 15px; }
+  .v2 .php2shell__cta-button { width: 100%; }
+  .v2 .php2shell__cta-mail { margin: auto; }
+  .v2 .php2shell__cta-note {
+    text-align: center;
+    font-size: 14px;
+  }
+}

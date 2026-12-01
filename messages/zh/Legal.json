@@ -1,0 +1,27 @@
+{
+  "kicker": "法律",
+  "policies": "政策",
+  "lastUpdated": "最后更新：<strong>{date}</strong>",
+  "notice": {
+    "text": "本文件译文仅为方便阅读而提供。英文版本为具有法律约束力的版本，如有任何歧义，以英文版本为准。",
+    "link": "阅读英文版本"
+  },
+  "meta": {
+    "privacy": {
+      "title": "隐私政策",
+      "description": "Axiler 在您使用 Athena 及相关服务时如何收集、使用和保护您的个人信息。"
+    },
+    "terms": {
+      "title": "条款与条件",
+      "description": "约束您使用 Axiler 服务（包括 Athena AppSec Suite）的条款与条件。"
+    }
+  },
+  "privacy": {
+    "title": "隐私政策",
+    "subtitle": "我们如何在 Athena、Axiler Resolve 和 axiler.com 中收集、使用和保护个人信息。"
+  },
+  "terms": {
+    "title": "条款与条件",
+    "subtitle": "约束您使用 Athena、Axiler Resolve 及相关 Axiler 服务的条款。"
+  }
+}

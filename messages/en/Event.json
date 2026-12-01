@@ -1,0 +1,41 @@
+{
+  "officialSite": "{name} official website",
+  "addToCalendar": "Add to calendar",
+  "meetAtBooth": "Meet us at Booth {booth}",
+  "visitUs": "Visit us",
+  "booth": "Booth {booth}",
+  "info": {
+    "label": "Event information",
+    "title": "{name} Conference and Exhibition",
+    "visit": "Visit GovWare",
+    "dates": "Dates",
+    "hours": "Hours",
+    "hoursNote": "Daily, Singapore time (SGT)",
+    "venue": "Venue"
+  },
+  "about": {
+    "overline": "About the session",
+    "details": "Session details",
+    "date": "Date",
+    "time": "Time",
+    "location": "Location",
+    "track": "Track",
+    "level": "Level",
+    "format": "Format",
+    "addToGoogleCalendar": "Add to Google Calendar"
+  },
+  "takeaways": {
+    "overline": "What you'll take away",
+    "title": "Three ideas in twenty minutes"
+  },
+  "speaker": {
+    "overline": "Speaker",
+    "linkedIn": "Connect on LinkedIn"
+  },
+  "cta": {
+    "title": "Meet the team at <span>Booth {booth}</span>",
+    "sub": "See Athena's agentic modules and Axiler Resolve correlate findings into one ranked queue, live. Open {hours} SGT daily at the {venue}, Singapore.",
+    "bookMeeting": "Book a meeting",
+    "website": "GovWare website"
+  }
+}

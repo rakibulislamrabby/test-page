@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "title": "บล็อก",
+    "description": "งานวิจัยด้าน AppSec อัปเดตผลิตภัณฑ์ และบันทึกจากภาคสนามโดยทีม Athena และ Axiler"
+  },
+  "hero": {
+    "kicker": "บล็อก",
+    "kickerSub": "งานวิจัยและบันทึกภาคสนาม",
+    "title": "บล็อก",
+    "titleEmphasis": " Axiler",
+    "sub": "งานวิจัยด้าน AppSec อัปเดตผลิตภัณฑ์ และบันทึกจากภาคสนามโดยทีม Athena และ Axiler บน Medium",
+    "follow": "ติดตามบน Medium",
+    "bookDemo": "นัดหมายเดโม"
+  },
+  "latest": "ล่าสุด",
+  "readOnMedium": "อ่านบน Medium",
+  "empty": {
+    "copy": "กำลังโหลดบทความจาก Medium คุณสามารถเข้าชมบล็อกของเราได้โดยตรงระหว่างที่เราซิงก์บทความล่าสุด",
+    "open": "เปิด axilerblog.medium.com"
+  }
+}

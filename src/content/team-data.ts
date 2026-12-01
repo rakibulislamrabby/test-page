@@ -1,0 +1,116 @@
+import { localize } from "@/content/i18n/localize";
+import { overlaysFor } from "@/content/i18n/overlays";
+import { routing, type Locale } from "@/i18n/routing";
+
+/** Roles and locations confirmed by the site owner. */
+export const teamMembers = [
+  {
+    name: "Joseph K. Ratnam",
+    role: "Chief Commercial Officer & Board Advisor",
+    group: "leadership",
+    photo: "/images/teams/joseph2-axiler.jpeg",
+    photoPosition: "center 20%",
+    linkedIn: "https://www.linkedin.com/in/kennethjratnam/",
+    bio: "Joseph brings more than three decades of experience across telecommunications and cybersecurity. His background spans data security, application security, identity security, network infrastructure, and enterprise security architecture, with leadership experience at companies including British Telecom, SAVVIS, Skybox Security, ReaQta, Checkmarx, Saviynt, and SecuPi in the Asia Pacific region. Joseph leads all partnerships and sales across the globe for Axiler.",
+    source: "https://www.ntu.edu.sg/pace/for-individuals/SkillsFuture_Career_Transition_Programme/%28sctp%29-advanced-professional-certificate-in-ai-driven-enterprise-cybersecurity-defence",
+    location: { codes: ["SG"], name: "Singapore" },
+  },
+  {
+    name: "Masudur Rahman",
+    role: "Chief Strategy Officer",
+    group: "leadership",
+    photo: "/images/teams/masud2-axiler.jpeg",
+    linkedIn: "https://www.linkedin.com/in/mdmasud/",
+    bio: "Masudur brings two decades of experience in technology, cybersecurity, entrepreneurship and venture building, with work spanning Bangladesh, China, South Korea, Taiwan and Vietnam. He holds senior technology, business and venture leadership roles in Bangladesh. At Axiler, he leads strategy and operations across regions.",
+    location: { codes: ["BD"], name: "Bangladesh" },
+  },
+  {
+    name: "Stefano Murdaca",
+    role: "Chief Financial Officer",
+    group: "leadership",
+    photo: "/images/teams/stefano-axiler.jpeg",
+    linkedIn: "https://www.linkedin.com/in/stefano-murdaca-8579a1121/",
+    bio: "Stefano is Chief Financial Officer at Axiler, leading the global finance function. His background includes Head of Finance at Dekko ISHO Venture Capital, Founder and CFO at Greensect, and trading and investment banking roles at Barclays, with an MSc in Finance from Warwick Business School.",
+    location: { codes: ["EU", "SG"], name: "Europe, Singapore" },
+  },
+  {
+    name: "Vincent Toh",
+    role: "Director, Product Development & Engineering / Technical Consultancy",
+    group: "customer",
+    photo: "/images/teams/vincent-axiler.jpeg",
+    linkedIn: "https://www.linkedin.com/in/vincent-toh72/",
+    bio: "Based in Singapore, Vincent is Director of Product Development & Engineering and Technical Consultancy at Axiler, leading how the platform is built and how customers are supported technically. He has vast experience working at IBM, Orange Business Services, CSC, and Lumen Technologies.",
+    location: { codes: ["SG"], name: "Singapore" },
+  },
+  {
+    name: "Chandra Mahesh BL",
+    role: "Pre-Sales Engineering / 2IC Product Dev & Engineering",
+    group: "customer",
+    photo: "/images/teams/chandra4-axiler.jpeg",
+    photoPosition: "40% bottom",
+    linkedIn: "https://www.linkedin.com/in/chandramaheshbl/",
+    bio: "Chandra leads pre-sales engineering at Axiler and serves as second-in-command for product development and engineering, connecting customer needs with how the platform is built. He brings extensive IT and application security experience having worked across the region at Dynatrace and Checkmarx.",
+    location: { codes: ["IN"], name: "India" },
+  },
+  {
+    name: "Rubayat Matin",
+    role: "Account Executive, South Asia",
+    group: "customer",
+    photo: "/images/teams/rubayat2-axiler.jpeg",
+    linkedIn: "https://www.linkedin.com/in/rubayat-matin-46763329/",
+    bio: "Rubayat leads Axiler’s strategic push across Bangladesh, bringing deep enterprise technology and cybersecurity expertise to unlock security transformation opportunities in high-growth South Asian markets.",
+    location: { codes: ["BD"], name: "Bangladesh" },
+  },
+  {
+    name: "Orajit Jamsai",
+    role: "Account Executive, Indochina Region",
+    group: "customer",
+    photo: "/images/teams/orajit4-axiler.jpeg",
+    linkedIn: "https://www.linkedin.com/in/orajit-jamsai/",
+    bio: "Orajit brings deep market expertise to Axiler’s expansion across Thailand and Vietnam, driving enterprise adoption of next-generation application security in two of Southeast Asia’s fastest-growing markets.",
+    location: { codes: ["TH", "VN"], name: "Thailand, Vietnam" },
+  },
+  {
+    name: "Travis Soo",
+    role: "Account Executive, Core ASEAN & Taiwan",
+    group: "customer",
+    photo: "/images/teams/travis-axiler.jpeg",
+    linkedIn: "https://www.linkedin.com/in/travis-s00/",
+    bio: "Based in Singapore, Travis connects organizations across Singapore, Malaysia, Indonesia, and Taiwan with Axiler’s application security solutions, bridging the region’s most dynamic innovation hubs and enterprise ecosystems.",
+    location: { codes: ["SG", "MY", "ID", "TW"], name: "Singapore, Malaysia, Indonesia, Taiwan" },
+  },
+  {
+    name: "Ibnul Hasan",
+    role: "Pre-Sales Engineering, South Asia",
+    group: "customer",
+    photo: "/images/teams/ibnul2-axiler.jpeg",
+    linkedIn: "https://www.linkedin.com/in/mohammad-ibnul-hasan-2b87906a/",
+    bio: "Ibnul bridges Sales and technical delivery across South Asia, equipping our channels and enterprise teams with the engineering credibility needed to unlock complex application security conversations in South Asia. His hands-on expertise turns customer challenges into Axiler opportunities.",
+    location: { codes: ["BD", "MY"], name: "Bangladesh, Malaysia" },
+  },
+  {
+    name: "Gerard Chelliah",
+    role: "Business Operations & Channel Management Executive",
+    group: "channel",
+    photo: "/images/teams/gerard.jpeg",
+    photoPosition: "center 12%",
+    photoZoom: { scale: 1.6, origin: "98% 6%" },
+    linkedIn: "https://www.linkedin.com/in/gerardlowis/",
+    bio: "Gerard leads our Channel Management team and runs Business Operations across Asia. He works closely with our partners to ensure joint success for all our programs and initiatives.",
+    location: { codes: [], name: "ASEAN", logo: "/images/teams/asean-logo.png" },
+  },
+  {
+    name: "Sabbir Hossain",
+    role: "Channel Executive — ASEAN & Bangladesh",
+    group: "channel",
+    photo: "/images/teams/sabbir-axiler.jpeg",
+    photoPosition: "center 18%",
+    linkedIn: "https://www.linkedin.com/in/sabbir-hossain-8b71b71a4/",
+    bio: "Sabbir is part of our channel management team here in Asia and supports all streams of business and all partner needs to ensure we delight our customers.",
+    location: { codes: [], name: "ASEAN", logo: "/images/teams/asean-logo.png" },
+  },
+] as const;
+
+export function getTeamMembers(locale: Locale = routing.defaultLocale) {
+  return localize(teamMembers, locale, overlaysFor((o) => o.company?.members));
+}

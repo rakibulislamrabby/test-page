@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "title": "合作伙伴计划",
+    "description": "与 Axiler 合作，交付 Athena AppSec Suite 与 Axiler Resolve。了解我们的合作伙伴，并申请加入合作伙伴计划。"
+  },
+  "hero": {
+    "kickerTag": "合作伙伴",
+    "kicker": "合作伙伴计划",
+    "title": "携手",
+    "titleAccent": "Axiler。",
+    "sub": "交付 Athena AppSec Suite 与 Axiler Resolve，帮助客户将智能体模块整合为一个修复排序队列。",
+    "types": [
+      { "title": "渠道合作伙伴", "body": "联合销售 Athena 模块与 Resolve。" },
+      { "title": "技术合作伙伴", "body": "将扫描器与 DevOps 工具集成到 Resolve。" }
+    ]
+  },
+  "card": {
+    "title": "预约合作洽谈",
+    "subtitle": "经销、技术或交付合作。",
+    "iframeTitle": "合作洽谈会议"
+  },
+  "benefits": {
+    "eyebrow": "合作权益",
+    "title": "销售与交付所需，<span>一应俱全。</span>",
+    "leadBefore": "有问题想先咨询？请发送邮件至",
+    "leadAfter": "。",
+    "items": [
+      { "title": "AppSec 产品组合", "body": "无需自建平台，即可交付 Athena 与 Resolve。" },
+      { "title": "赋能支持", "body": "为您的团队提供培训、演示与技术支持。" },
+      { "title": "市场拓展", "body": "联合营销、销售线索与销售资料。" },
+      { "title": "交付支持", "body": "部署上线、集成与客户成功。" }
+    ]
+  },
+  "network": {
+    "eyebrow": "合作伙伴网络",
+    "title": "我们的<span>合作伙伴。</span>",
+    "lead": "帮助客户采用 Athena 与 Axiler Resolve 的技术与交付合作伙伴。",
+    "logoAlt": "{name} 标志",
+    "emptyTitle": "期待您的加入",
+    "emptyBody": "加入 Axiler 合作伙伴网络。"
+  },
+  "cta": {
+    "title": "携手成长，<br></br><span>共拓智能体 AppSec。</span>",
+    "body": "经销、技术或交付合作。预约洽谈，我们将为您的业务规划合适的合作模式。",
+    "email": "发送邮件给团队"
+  }
+}

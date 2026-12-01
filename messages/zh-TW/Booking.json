@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "title": "預約展示",
+    "description": "預約 AppSec Suite 即時展示。在您的環境上體驗 Athena 智慧代理模組與 Axiler Resolve。工作日通常會在 30 分鐘內回覆。"
+  },
+  "hero": {
+    "kickerTag": "展示",
+    "kicker": "與我們的團隊聊聊您的環境",
+    "title": "體驗 Athena",
+    "titleAccent": "在您的環境上運作。",
+    "sub": "預約 AppSec Suite 即時展示。在您的環境上體驗 Athena 智慧代理模組與 Axiler Resolve。不放投影片，只看您的資料。",
+    "points": [
+      {
+        "title": "Athena 代理程式在您的環境上運作",
+        "body": "WAF、SAST、DAST、API 與雲端模組即時共享脈絡。"
+      },
+      {
+        "title": "Resolve 的排序佇列",
+        "body": "關聯您既有掃描工具的發現，依重要性排序。"
+      },
+      {
+        "title": "人工審核工作流程",
+        "body": "團隊如何在任何變更推出前驗證脈絡。"
+      }
+    ]
+  },
+  "card": {
+    "title": "與我們的團隊聊聊",
+    "subtitle": "請提供一些資訊，方便團隊事先準備。",
+    "iframeTitle": "與 Axiler 預約展示",
+    "foot": "30 分鐘 · 新加坡時間",
+    "openNewTab": "在新分頁開啟",
+    "loading": "正在載入預約行事曆…"
+  },
+  "expect": {
+    "eyebrow": "展示內容",
+    "title": "以<span>您的環境</span>為核心的導覽。",
+    "quote": "「Athena 幫我們濾除了雜訊。團隊不必再分別追著 SAST 與 WAF 儀表板的警示，而是在單一排序佇列中作業，完整脈絡都已附上。」",
+    "walkthrough": "即時、量身打造的導覽",
+    "connect": "串接",
+    "integrations": "直接整合，無須汰換既有工具"
+  },
+  "scheduler": {
+    "timeZoneShort": "SGT",
+    "loading": "正在載入可預約時間…",
+    "prevMonth": "上個月",
+    "nextMonth": "下個月",
+    "noSlotsMonth": "本月沒有可預約時間，請查看下個月。",
+    "noSlotsDay": "這一天已沒有可預約時間。",
+    "booked": "已預約",
+    "pickDay": "請選擇日期和時間",
+    "confirm": "確認 {when}",
+    "detailsTitle": "您的資料",
+    "selectOption": "-- 請選擇 --",
+    "answerPlaceholder": "在此輸入您的回答",
+    "moreTitle": "補充資料",
+    "stepOf": "第 {current} 步，共 {total} 步",
+    "next": "下一步",
+    "back": "返回",
+    "changeTime": "變更時間",
+    "name": "姓名",
+    "email": "公司電子郵件",
+    "phone": "電話",
+    "notes": "還有什麼需要我們了解的嗎？",
+    "optional": "（選填）",
+    "required": "必填",
+    "invalidEmail": "請輸入有效的電子郵件地址",
+    "invalidPhone": "請輸入所選國家/地區的手機號碼",
+    "invalidName": "請輸入有效的姓名",
+    "invalidCompany": "請輸入有效的公司名稱",
+    "invalidJobTitle": "請輸入有效的職稱",
+    "invalidField": "請檢查此項回答",
+    "submit": "預約會議",
+    "submitting": "正在預約…",
+    "doneTitle": "預約成功",
+    "doneBody": "行事曆邀請已寄至 {email}。",
+    "joinTeams": "加入會議",
+    "loadError": "無法載入行事曆。",
+    "submitError": "無法完成預約，請再試一次。",
+    "slotTaken": "該時間剛剛被預約，請選擇其他時間。",
+    "retry": "再試一次",
+    "maintenance": "預約功能維護中。",
+    "verifying": "驗證中…",
+    "captchaHint": "請先完成上方驗證，再繼續。",
+    "captchaFailed": "無法驗證您的身分，請再試一次。"
+  },
+  "intake": {
+    "personalTitle": "個人資訊",
+    "companyTitle": "公司資訊",
+    "requirementsTitle": "您的需求",
+    "fullName": "姓名",
+    "businessEmail": "商務電子郵件",
+    "mobile": "手機號碼",
+    "country": "國家/地區",
+    "companyName": "公司名稱",
+    "jobTitle": "職稱",
+    "developers": "貴組織的軟體開發人員人數",
+    "devZero": "零",
+    "dev101": "101 及以上",
+    "audience": "您是合作夥伴還是終端使用者？",
+    "partner": "合作夥伴",
+    "endUser": "終端使用者",
+    "products": "您最感興趣的 Axiler 產品是？",
+    "productApplication": "應用程式保護",
+    "productCloud": "雲端合規與安全",
+    "productPlatform": "雲端原生安全平台",
+    "expectations": "您對這次通話有哪些期待？",
+    "expectationsPlaceholder": "請告訴我們您希望在通話中討論或了解的內容。",
+    "countrySearch": "搜尋國家/地區",
+    "countrySearchEmpty": "找不到國家/地區",
+    "businessEmailError": "須為商務信箱",
+    "thanksTitle": "謝謝",
+    "thanks": "感謝您對 Axiler 的關注。我們的團隊會審核您的請求並與您聯絡。"
+  }
+}

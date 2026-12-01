@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "title": "Jadwalkan Demo",
+    "description": "Jadwalkan demo langsung AppSec Suite. Lihat modul agentik Athena dan Axiler Resolve di stack Anda. Kami biasanya membalas dalam kurang dari 30 menit pada hari kerja."
+  },
+  "hero": {
+    "kickerTag": "Demo",
+    "kicker": "Bicarakan stack Anda dengan tim kami",
+    "title": "Lihat Athena",
+    "titleAccent": "di stack Anda.",
+    "sub": "Jadwalkan demo langsung AppSec Suite. Lihat modul agentik Athena dan Axiler Resolve di stack Anda. Tanpa slide, hanya data Anda.",
+    "points": [
+      {
+        "title": "Agen Athena di stack Anda",
+        "body": "Modul WAF, SAST, DAST, API, dan cloud yang berbagi konteks secara langsung."
+      },
+      {
+        "title": "Antrean berperingkat Resolve",
+        "body": "Temuan terkorelasi dari pemindai yang sudah Anda gunakan, diperingkat berdasarkan yang terpenting."
+      },
+      {
+        "title": "Alur kerja persetujuan manusia",
+        "body": "Cara tim Anda memverifikasi konteks sebelum apa pun dirilis."
+      }
+    ]
+  },
+  "card": {
+    "title": "Bicara dengan Tim Kami",
+    "subtitle": "Bagikan beberapa detail agar tim kami bisa bersiap.",
+    "iframeTitle": "Jadwalkan demo dengan Axiler",
+    "foot": "30 menit · waktu Singapore",
+    "openNewTab": "Buka di tab baru",
+    "loading": "Memuat kalender pemesanan…"
+  },
+  "expect": {
+    "eyebrow": "Yang akan Anda dapatkan",
+    "title": "Walkthrough yang disusun <span>sesuai stack Anda.</span>",
+    "quote": "“Athena memangkas kebisingan. Alih-alih mengejar peringatan di dasbor SAST dan WAF yang terpisah, tim kami bekerja dari satu antrean berperingkat dengan konteks lengkap yang sudah terlampir.”",
+    "walkthrough": "Walkthrough langsung yang disesuaikan",
+    "connect": "Terhubung",
+    "integrations": "Integrasi tanpa mengganti sistem"
+  },
+  "scheduler": {
+    "timeZoneShort": "SGT",
+    "loading": "Memuat waktu yang tersedia…",
+    "prevMonth": "Bulan sebelumnya",
+    "nextMonth": "Bulan berikutnya",
+    "noSlotsMonth": "Tidak ada waktu tersedia bulan ini. Coba bulan berikutnya.",
+    "noSlotsDay": "Tidak ada waktu tersisa di hari ini.",
+    "booked": "Dipesan",
+    "pickDay": "Pilih hari dan waktu",
+    "confirm": "Konfirmasi {when}",
+    "detailsTitle": "Data Anda",
+    "selectOption": "-- pilih opsi --",
+    "answerPlaceholder": "Tulis jawaban Anda di sini",
+    "moreTitle": "Beberapa detail lagi",
+    "stepOf": "Langkah {current} dari {total}",
+    "next": "Berikutnya",
+    "back": "Kembali",
+    "changeTime": "Ubah waktu",
+    "name": "Nama lengkap",
+    "email": "Email kantor",
+    "phone": "Telepon",
+    "notes": "Ada yang perlu kami ketahui?",
+    "optional": "(opsional)",
+    "required": "Wajib diisi",
+    "invalidEmail": "Masukkan alamat email yang valid",
+    "invalidPhone": "Masukkan nomor ponsel untuk negara yang dipilih",
+    "invalidName": "Masukkan nama yang valid",
+    "invalidCompany": "Masukkan nama perusahaan yang valid",
+    "invalidJobTitle": "Masukkan jabatan yang valid",
+    "invalidField": "Periksa jawaban ini",
+    "submit": "Pesan pertemuan",
+    "submitting": "Memesan…",
+    "doneTitle": "Pemesanan berhasil",
+    "doneBody": "Undangan kalender sedang dikirim ke {email}.",
+    "joinTeams": "Gabung rapat",
+    "loadError": "Kalender tidak dapat dimuat.",
+    "submitError": "Pemesanan tidak dapat diselesaikan. Silakan coba lagi.",
+    "slotTaken": "Waktu tersebut baru saja dipesan. Silakan pilih waktu lain.",
+    "retry": "Coba lagi",
+    "maintenance": "Pemesanan sedang dalam pemeliharaan.",
+    "verifying": "Memverifikasi…",
+    "captchaHint": "Selesaikan verifikasi di atas, lalu lanjutkan.",
+    "captchaFailed": "Kami tidak dapat memverifikasi Anda. Silakan coba lagi."
+  },
+  "intake": {
+    "personalTitle": "Informasi Pribadi",
+    "companyTitle": "Informasi Perusahaan",
+    "requirementsTitle": "Kebutuhan Anda",
+    "fullName": "Nama Lengkap",
+    "businessEmail": "Alamat Email Bisnis",
+    "mobile": "Nomor Ponsel",
+    "country": "Negara",
+    "companyName": "Nama Perusahaan",
+    "jobTitle": "Jabatan",
+    "developers": "Jumlah Pengembang Perangkat Lunak di Organisasi Anda",
+    "devZero": "Nol",
+    "dev101": "101 ke atas",
+    "audience": "Apakah Anda Mitra atau Pengguna Akhir?",
+    "partner": "Mitra",
+    "endUser": "Pengguna Akhir",
+    "products": "Produk Axiler mana yang paling Anda minati?",
+    "productApplication": "Perlindungan Aplikasi",
+    "productCloud": "Kepatuhan & Keamanan Cloud",
+    "productPlatform": "Platform Keamanan Cloud-Native",
+    "expectations": "Apa harapan Anda untuk panggilan ini?",
+    "expectationsPlaceholder": "Beri tahu kami apa yang ingin Anda diskusikan atau pelajari selama panggilan.",
+    "countrySearch": "Cari negara",
+    "countrySearchEmpty": "Negara tidak ditemukan",
+    "businessEmailError": "Email bisnis saja",
+    "thanksTitle": "Terima kasih",
+    "thanks": "Terima kasih atas minat Anda pada Axiler. Tim kami akan meninjau permintaan Anda dan menghubungi Anda."
+  }
+}

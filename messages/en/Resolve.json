@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "solutions": {
+      "title": "Solutions",
+      "description": "Athena agentic modules detect risk across code, runtime, apps, OS, APIs, and cloud. Axiler Resolve correlates findings from 30+ tools and ranks what your team should fix first."
+    },
+    "resolve": {
+      "title": "Axiler Resolve",
+      "description": "Axiler Resolve ingests Athena agents and third-party scanners, correlates their findings, and builds one ranked queue your team approves before fixes ship."
+    }
+  },
+  "hero": {
+    "kicker": "Products",
+    "title": "Detect with agents.",
+    "titleEm": "Prioritize with Resolve.",
+    "sub": "Athena agentic modules detect risk across code, runtime, apps, OS, APIs, and cloud. Axiler Resolve connects findings from your tools and helps your team decide what to fix first.",
+    "seeWorkflow": "See the workflow"
+  },
+  "board": {
+    "aria": "Illustrative example of Resolve ranking findings",
+    "label": "Illustrative example",
+    "synced": "Synced",
+    "agents": "Athena agents",
+    "thirdParty": "Third-party",
+    "cloud": "Cloud",
+    "publicBucket": "Public bucket",
+    "steps": "Correlate · Weigh · Rank",
+    "humanApproval": "Human approval"
+  },
+  "resolve": {
+    "title": "Cross-context triage and<br></br><span>prioritization.</span>",
+    "lead": "Resolve ingests Athena agents and the scanners you already own, correlates their output, and builds one ranked queue that your team verifies before anything ships.",
+    "ingestionCopy": "Connect Snyk, Semgrep, and your existing tools"
+  },
+  "steps": {
+    "eyebrow": "From detection to fix",
+    "title": "Four steps.<br></br><span>One closed loop.</span>"
+  },
+  "modules": {
+    "eyebrow": "Five agentic modules",
+    "title": "Athena covers the<br></br><span>whole attack surface.</span>",
+    "lead": "Two groups of agents, one shared context. Every finding feeds the same ranked queue."
+  },
+  "cta": {
+    "title": "Ready to close<br></br><span>the loop?</span>",
+    "copy": "See Athena correlating findings from your actual stack in a 30-minute live demo. No slides, just your data."
+  }
+}

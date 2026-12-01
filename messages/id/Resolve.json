@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "solutions": {
+      "title": "Solusi",
+      "description": "Modul agentik Athena mendeteksi risiko di seluruh kode, runtime, aplikasi, OS, API, dan cloud. Axiler Resolve mengorelasikan temuan dari 30+ alat dan memeringkat apa yang harus diperbaiki tim Anda terlebih dahulu."
+    },
+    "resolve": {
+      "title": "Axiler Resolve",
+      "description": "Axiler Resolve menyerap agen Athena dan pemindai pihak ketiga, mengorelasikan temuannya, dan membangun satu antrean berperingkat yang disetujui tim Anda sebelum perbaikan dirilis."
+    }
+  },
+  "hero": {
+    "kicker": "Produk",
+    "title": "Deteksi dengan agen.",
+    "titleEm": "Prioritaskan dengan Resolve.",
+    "sub": "Modul agentik Athena mendeteksi risiko di seluruh kode, runtime, aplikasi, OS, API, dan cloud. Axiler Resolve menghubungkan temuan dari alat Anda dan membantu tim Anda memutuskan apa yang harus diperbaiki terlebih dahulu.",
+    "seeWorkflow": "Lihat alur kerjanya"
+  },
+  "board": {
+    "aria": "Contoh ilustrasi Resolve memeringkat temuan",
+    "label": "Contoh ilustrasi",
+    "synced": "Tersinkron",
+    "agents": "Agen Athena",
+    "thirdParty": "Pihak ketiga",
+    "cloud": "Cloud",
+    "publicBucket": "Bucket publik",
+    "steps": "Korelasi · Bobot · Peringkat",
+    "humanApproval": "Persetujuan manusia"
+  },
+  "resolve": {
+    "title": "Triase lintas konteks dan<br></br><span>prioritisasi.</span>",
+    "lead": "Resolve menyerap agen Athena dan pemindai yang sudah Anda miliki, mengorelasikan hasilnya, dan membangun satu antrean berperingkat yang diverifikasi tim Anda sebelum apa pun dirilis.",
+    "ingestionCopy": "Hubungkan Snyk, Semgrep, dan alat yang sudah Anda miliki"
+  },
+  "steps": {
+    "eyebrow": "Dari deteksi hingga perbaikan",
+    "title": "Empat langkah.<br></br><span>Satu siklus tertutup.</span>"
+  },
+  "modules": {
+    "eyebrow": "Lima modul agentik",
+    "title": "Athena mencakup<br></br><span>seluruh permukaan serangan.</span>",
+    "lead": "Dua kelompok agen, satu konteks bersama. Setiap temuan masuk ke antrean berperingkat yang sama."
+  },
+  "cta": {
+    "title": "Siap menutup<br></br><span>siklusnya?</span>",
+    "copy": "Lihat Athena mengorelasikan temuan dari stack Anda yang sebenarnya dalam demo langsung 30 menit. Tanpa slide, hanya data Anda."
+  }
+}

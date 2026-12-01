@@ -1,0 +1,39 @@
+{
+  "title": "Cookie & privasi",
+  "badge": "GDPR",
+  "text": "Kami menggunakan cookie esensial untuk menjalankan axiler.com. Dengan izin Anda, kami juga menggunakan cookie opsional untuk analitik dan pemasaran. Lihat <link>Kebijakan Privasi</link> kami.",
+  "acceptAll": "Terima semua",
+  "rejectOptional": "Tolak opsional",
+  "manage": "Kelola preferensi",
+  "prefsTitle": "Preferensi cookie",
+  "prefsText": "Aktifkan atau nonaktifkan cookie opsional, lalu klik <strong>Simpan preferensi</strong>. Cookie esensial tetap aktif karena situs tidak dapat berfungsi tanpanya.",
+  "required": "Wajib",
+  "optional": "Opsional",
+  "examples": "Contoh: {examples}",
+  "alwaysOnAria": "Cookie esensial selalu aktif",
+  "alwaysOn": "Selalu aktif",
+  "on": "Aktif",
+  "off": "Nonaktif",
+  "toggleAria": "Cookie {label}, saat ini {state}",
+  "stateOn": "aktif",
+  "stateOff": "nonaktif",
+  "save": "Simpan preferensi",
+  "back": "Kembali",
+  "categories": {
+    "essential": {
+      "label": "Esensial",
+      "description": "Diperlukan agar situs berfungsi. Mencakup keamanan, penyeimbangan beban, dan mengingat pilihan cookie Anda.",
+      "examples": "Sesi, penyimpanan persetujuan"
+    },
+    "analytics": {
+      "label": "Analitik",
+      "description": "Membantu kami melihat halaman yang dikunjungi orang dan kinerja situs agar kami dapat memperbaikinya.",
+      "examples": "Tampilan halaman, sumber trafik"
+    },
+    "marketing": {
+      "label": "Pemasaran",
+      "description": "Digunakan untuk mengukur kampanye dan menampilkan penjangkauan yang relevan. Kami tidak menjual data Anda.",
+      "examples": "Atribusi kampanye, performa iklan"
+    }
+  }
+}

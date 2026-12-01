@@ -1,0 +1,13 @@
+title = "Axiler website gitleaks config"
+
+# Any detected secret blocks the merge gate. Use security/exceptions.yml for
+# reviewed, time-limited exceptions - do not grow this allowlist casually.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Known non-secret files: key-only registry"
+paths = [
+  '''^secret-registry\.yml$''',
+]

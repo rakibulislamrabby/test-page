@@ -1,0 +1,291 @@
+{
+  "meta": {
+    "title": "Athena by Axiler | AppSec Suite",
+    "description": "結合 Athena 智慧代理模組與 Axiler Resolve 跨脈絡分級處理的 AppSec Suite。WAF、SAST、DAST、API 與雲端資安共享脈絡，匯入單一排序佇列。"
+  },
+  "hero": {
+    "badge": "全新",
+    "kicker": "AppSec Suite · Athena + Resolve",
+    "title": "串連發現。<accent>知道先修什麼。</accent>",
+    "sub": "一套結合智慧代理模組與智慧優先排序的 AppSec Suite。Athena 找出您整個環境中的風險，Resolve 跨工具分級處理發現，告訴您該優先修補什麼。",
+    "bookDemo": "預約展示",
+    "seeHow": "了解運作方式",
+    "proof": {
+      "card": "無須信用卡",
+      "review": "審查附完整脈絡的程式碼發現",
+      "soc2": "通過 SOC 2 Type II 認證"
+    }
+  },
+  "visual": {
+    "modulesLabel": "Athena · 智慧代理模組",
+    "status": {
+      "pull": "正在擷取 Athena 與掃描工具",
+      "process": "Resolve 處理中",
+      "noise": "已移除雜訊",
+      "cases": "已排序案例",
+      "approve": "人工核准",
+      "solved": "問題已解決"
+    },
+    "thirdParty": "第三方",
+    "thirdPartySub": "您既有的掃描工具",
+    "noise": {
+      "title": "已移除雜訊",
+      "duplicates": "<b>{count}</b> 筆重複",
+      "unreachable": "<b>{count}</b> 筆不可達",
+      "theoretical": "<b>{count}</b> 筆僅理論風險"
+    },
+    "engineIdle": "關聯引擎",
+    "engineWork": "正在處理脈絡",
+    "signals": {
+      "reachable": "可達路徑",
+      "exploit": "已證實可利用",
+      "traffic": "即時流量",
+      "owner": "已對應負責人"
+    },
+    "fixNote": "示意範例",
+    "fixTitle": "優先修補項目",
+    "fixRows": {
+      "sqli": "SQL injection",
+      "bucket": "公開儲存貯體",
+      "bola": "使用者物件 BOLA"
+    },
+    "approveTitle": "人工核准",
+    "approveSub": "修復上線前先審核排序結果",
+    "approveWait": "等待審核",
+    "approveOk": "已核准",
+    "fixSolving": "修復中",
+    "fixFixed": "已解決",
+    "fixResolved": "已解決"
+  },
+  "severity": {
+    "critical": "嚴重",
+    "high": "高"
+  },
+  "logos": {
+    "title": "我們守護的組織",
+    "sub": "信任我們的品牌",
+    "aria": "客戶品牌",
+    "connect": "串接",
+    "connectSub": "您既有的工具"
+  },
+  "problem": {
+    "eyebrow": "問題所在",
+    "title": "AppSec 正被<br></br>自己的訊號淹沒。",
+    "lead": "您的掃描工具都盡責運作。問題在於您有七套工具，各說各話，各自寫入不同的儀表板。資料都在，脈絡卻不在。",
+    "overload": {
+      "label": "警示過載",
+      "title": "沒有明確優先順序的佇列",
+      "copy": "重複的發現與缺漏的脈絡，讓團隊更難分辨哪些問題需要處理、哪些還需要調查。"
+    },
+    "tools": {
+      "label": "工具各自為政",
+      "title": "脈絡分散在各個儀表板",
+      "copy": "程式碼、執行階段、API 與雲端的發現分散在不同工具中，比較其嚴重性與脈絡需要額外功夫。"
+    },
+    "manual": {
+      "label": "人工分級處理",
+      "title": "時間都花在拼湊線索",
+      "copy": "團隊必須比對發現、確認脈絡、協調負責人，才能決定要修補什麼。"
+    },
+    "pipeline": {
+      "scan": "掃描",
+      "sort": "整理",
+      "check": "確認",
+      "route": "分派",
+      "fix": "修補"
+    }
+  },
+  "compare": {
+    "eyebrow": "導入前後",
+    "title": "從七個儀表板<br></br><accent>到單一排序佇列。</accent>",
+    "without": "沒有 Axiler",
+    "oldTitle": "每個工具都有自己的佇列。",
+    "oldStrong": "多個佇列分別審查",
+    "oldSmall": "分散在互不相通的儀表板",
+    "source": "來源",
+    "reviewStatus": "審查狀態",
+    "review": "審查",
+    "oldPoints": {
+      "context": {
+        "title": "沒有共享脈絡",
+        "copy": "可達或未使用，發現看起來都一樣。"
+      },
+      "triage": {
+        "title": "人工分級處理",
+        "copy": "靠試算表人工關聯，拖慢修補。"
+      },
+      "verify": {
+        "title": "無法驗證修補",
+        "copy": "需人工追蹤才能確認已修補。"
+      }
+    },
+    "with": "有了 Axiler",
+    "rank": {
+      "sqli": "SQL injection",
+      "bucket": "公開儲存貯體",
+      "bola": "BOLA"
+    },
+    "newPoints": {
+      "queue": {
+        "title": "單一優先排序佇列",
+        "copy": "智慧代理模組將脈絡整合成一份排序清單，而非數百則重複警示"
+      },
+      "context": {
+        "title": "每項發現皆附完整脈絡",
+        "copy": "SAST 路徑、DAST 利用證明、WAF 即時探測與 API 曝險，一次看齊"
+      },
+      "approval": {
+        "title": "人機協作審核",
+        "copy": "共享脈絡會先經過審查，才進入團隊執行的佇列"
+      },
+      "confirm": {
+        "title": "代理程式確認修補",
+        "copy": "部署後由 SAST、DAST 與 WAF 重新測試，弱點消失時即同步更新"
+      }
+    }
+  },
+  "triage": {
+    "eyebrow": "Athena + Resolve",
+    "title": "模組環繞<br></br><accent>單一分級處理層。</accent>",
+    "lead": "Athena 的五大智慧代理模組負責偵測並共享脈絡。Axiler Resolve 將其與您既有的掃描工具關聯，再交給團隊一個待審核的排序佇列。",
+    "modulesLabel": "Athena · 智慧代理模組",
+    "modules": {
+      "sast": {
+        "title": "Agentic Code Analysis",
+        "copy": "涵蓋 SAST、SCA、IaC、APK 與容器映像，並與其他代理程式共享高風險路徑。"
+      },
+      "dast": {
+        "title": "Agentic DAST",
+        "copy": "探測線上應用程式，確認哪些弱點真的可被利用。"
+      },
+      "api": {
+        "title": "API Security",
+        "copy": "為整個環境繪製 API 曝險地圖。"
+      },
+      "waf": {
+        "title": "Agentic WAF",
+        "copy": "監看攻擊流量，將即時訊號送入 Resolve。"
+      },
+      "cloud": {
+        "title": "Agentic Cloud Security",
+        "copy": "標記雲端態勢與對外公開的資產，送入佇列。"
+      },
+      "thirdParty": {
+        "title": "第三方掃描工具",
+        "copy": "匯入您既有工具的發現。"
+      }
+    },
+    "core": "跨脈絡分級處理",
+    "human": {
+      "title": "人機協作",
+      "copy": "共享脈絡會先經過審查，才進入團隊執行的佇列。"
+    },
+    "queue": {
+      "title": "單一排序佇列",
+      "copy": "關聯後的發現彙整為一份優先排序清單。"
+    }
+  },
+  "how": {
+    "eyebrow": "運作方式",
+    "title": "代理程式彼此溝通。<br></br>您來審核。<accent>接著修補。</accent>",
+    "lead": "Athena 的智慧代理模組負責偵測並共享脈絡。Axiler Resolve 在您既有的環境中分級處理，交付單一排序佇列供您行動。",
+    "step": "步驟 {index}",
+    "steps": {
+      "connect": {
+        "title": "串接",
+        "copy": "串接您既有的掃描工具，或執行 Athena 的智慧代理模組。Resolve 將其發現帶入共享的審查工作流程。"
+      },
+      "sync": {
+        "title": "代理程式同步",
+        "copy": "Agentic Code Analysis、DAST、WAF、API 與雲端模組即時共享脈絡。同一路徑上的程式碼缺陷、雲端曝險、即時探測與利用證明，會合併為一項關聯發現。"
+      },
+      "rank": {
+        "title": "審核與排序",
+        "copy": "Resolve 將 Athena 代理程式的輸出與第三方發現關聯。建議的資產權重由團隊驗證或覆寫，並同時考量可利用性與可達性。"
+      },
+      "remediate": {
+        "title": "修補",
+        "copy": "將修補工作連同完整的跨模組脈絡分派給對的團隊。Athena 追蹤重新測試，並在代理程式一致確認弱點消失時回報。"
+      }
+    }
+  },
+  "workflows": {
+    "eyebrow": "代理程式工作流程",
+    "title": "五個代理程式。單一佇列。<br></br><accent>完整脈絡。</accent>",
+    "lead": "代理程式彼此傳遞發現，讓每則警示都附帶程式碼路徑、利用證明、即時探測與曝險脈絡。"
+  },
+  "quotes": {
+    "eyebrow": "客戶怎麼說",
+    "title": "更少雜訊，<br></br>更快交付。"
+  },
+  "event": {
+    "booth": "{booth} 號攤位",
+    "details": "查看活動詳情",
+    "calendar": "加入行事曆",
+    "recap": "活動回顧",
+    "title": "Axiler 亮相 <accent>GovWare 2026</accent>",
+    "lead": "創辦人登台演講、與資安領袖三天的深入交流，以及 {booth} 號攤位上的精彩時刻。",
+    "readRecap": "閱讀回顧"
+  },
+  "metrics": {
+    "eyebrow": "Agentic Code Analysis",
+    "title": "理解風險。<br></br>審查下一步。",
+    "copy": "在同一個審查工作流程中，掃描原始碼、相依套件、基礎設施、Android 安裝包與容器映像。",
+    "items": {
+      "sast": {
+        "title": "SAST",
+        "copy": "審查原始碼發現"
+      },
+      "sca": {
+        "title": "SCA",
+        "copy": "檢查有弱點的套件"
+      },
+      "iac": {
+        "title": "IaC",
+        "copy": "掃描基礎設施即程式碼"
+      },
+      "apk": {
+        "title": "APK",
+        "copy": "掃描 Android 應用程式安裝包"
+      },
+      "image": {
+        "title": "容器映像掃描",
+        "copy": "掃描容器映像中的已知風險"
+      }
+    }
+  },
+  "blog": {
+    "eyebrow": "部落格精選",
+    "title": "AppSec 研究<br></br>與實戰筆記。",
+    "lead": "Axiler 研究團隊對智慧代理資安、攻擊性 AI，以及這些對防禦者意義的觀點。",
+    "readMore": "在 Medium 上閱讀",
+    "allTitle": "所有文章",
+    "allCopy": "研究筆記、事件剖析與產品思考。"
+  },
+  "faq": {
+    "eyebrow": "常見問題",
+    "title": "您的問題，<accent>我們來解答。</accent>",
+    "copy": "找不到需要的資訊嗎？請來信 <mail>sales@axiler.com</mail>，我們的團隊將協助解答。"
+  },
+  "cta": {
+    "eyebrow": "聊聊吧",
+    "title": "準備好<br></br><accent>完成閉環了嗎？</accent>",
+    "copy": "透過 30 分鐘即時展示，看 Athena 關聯您實際環境中的發現。不放投影片，只看您的資料。",
+    "bookDemo": "預約展示",
+    "explore": "探索套件",
+    "proof": {
+      "demo": {
+        "title": "30 分鐘",
+        "copy": "在您的環境上即時展示"
+      },
+      "review": {
+        "title": "審查",
+        "copy": "附完整脈絡的程式碼發現"
+      },
+      "soc2": {
+        "title": "SOC 2",
+        "copy": "通過 Type II 認證"
+      }
+    }
+  }
+}

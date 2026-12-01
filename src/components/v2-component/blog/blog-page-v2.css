@@ -1,0 +1,90 @@
+/* Blog index: V2 chrome and hero around the existing Medium post layout.
+   Scoped under .v2 so these outrank the shared `.v2 h1/h2/h3/p` resets in home.css. */
+
+.v2 .v2-blog-hero {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--announce-h) + var(--nav-h) + 120px) 0 152px;
+  background: linear-gradient(180deg, #070c2b 0%, #0d1646 28%, #162056 70%, #1c2c74 100%);
+  color: #fff;
+  text-align: center;
+}
+.v2 .v2-blog-hero .v2-hero__grid { opacity: 0.9; }
+.v2 .v2-blog-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 760px;
+}
+.v2 .v2-blog-hero h1 {
+  margin: 28px 0 0;
+  color: #fff;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 70px;
+  letter-spacing: -2.4px;
+}
+.v2 .v2-blog-hero h1 span { color: #7dc8e8; }
+.v2 .v2-blog-hero__sub {
+  margin: 22px auto 0;
+  max-width: 560px;
+  color: #c3d0ea;
+  font-size: 18px;
+  line-height: 29px;
+}
+.v2 .v2-blog-hero__actions {
+  justify-content: center;
+  margin-top: 36px;
+}
+.v2 .v2-blog-hero .v2-btn {
+  height: 50px;
+  min-height: 50px;
+  padding: 0 20px;
+  border-radius: 12px;
+}
+.v2 .v2-blog-hero .v2-btn-light { box-shadow: 0 10px 30px -10px rgba(79, 168, 216, 0.6); }
+
+/* Restore the original blog spacing that the .v2 resets remove. */
+.v2 .blog-page__content { background: #f4f8fc; }
+.v2 .blog-page__featured .overline { margin-bottom: 14px; }
+.v2 .blog-post-card__title { margin: 0 0 8px; color: var(--navy); }
+.v2 .blog-post-card__excerpt { margin: 0 0 16px; }
+.v2 .blog-post-card--featured .blog-post-card__excerpt { margin-bottom: 20px; }
+.v2 .blog-page__empty .blog-page__sub { margin: 0 auto 28px; }
+
+/* Medium banners are ~16:9 with text to the edges; show the whole image instead of cropping. */
+.v2 .blog-post-card__media {
+  flex: none;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+}
+.v2 .blog-post-card--featured .blog-post-card__media {
+  align-self: center;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  margin: 24px 0 24px 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+@media (max-width: 960px) {
+  .v2 .blog-post-card--featured .blog-post-card__media {
+    margin: 16px 16px 0;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .v2 .v2-blog-hero { padding: calc(var(--announce-h) + 72px + 64px) 0 96px; }
+  .v2 .v2-blog-hero h1 {
+    font-size: 40px;
+    line-height: 46px;
+    letter-spacing: -1.4px;
+  }
+  .v2 .v2-blog-hero__sub { font-size: 16px; line-height: 26px; }
+  .v2 .v2-blog-hero__actions { flex-direction: column; width: 100%; }
+  .v2 .v2-blog-hero .v2-btn { width: 100%; }
+}

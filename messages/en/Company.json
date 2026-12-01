@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "Our team",
+    "description": "Meet the people behind Axiler, led by founder and CEO Jubaer Al Nazi. Building the next chapter of application security from Singapore and Bangladesh."
+  },
+  "foundations": {
+    "research": {
+      "label": "Our foundation",
+      "title": "Security research.",
+      "body": "Built on hands-on vulnerability research and experience in enterprise cybersecurity."
+    },
+    "challenge": {
+      "label": "The challenge",
+      "title": "The gap between finding and fixing.",
+      "body": "Disconnected tools and manual handoffs slow down the work that reduces risk."
+    },
+    "focus": {
+      "label": "Our focus",
+      "title": "Closing the loop.",
+      "body": "Agentic security that connects the full workflow, with human oversight."
+    }
+  },
+  "hero": {
+    "kicker": "Company",
+    "kickerSub": "Built in Singapore",
+    "title": "Application security.<br></br>From discovery<br></br>to resolution<em>.</em>",
+    "sub": "We’re building a more connected approach to application security—bringing discovery, context, and remediation together for the teams responsible for protecting software.",
+    "meetTeam": "Meet the team",
+    "panelAria": "Our foundation and focus"
+  },
+  "talkToTeam": "Talk to our team",
+  "purpose": {
+    "eyebrow": "Why we exist",
+    "title": "Finding a vulnerability<br></br><span>should lead to fixing it.</span>",
+    "p1": "Security teams have no shortage of findings. The harder task is understanding what matters, who owns it, and what it takes to resolve it safely.",
+    "p2": "Axiler connects that work. Athena brings application security signals into context, while Axiler Resolve helps move from prioritized findings to verified remediation, with human approval built into the process."
+  },
+  "story": {
+    "eyebrow": "Our foundation",
+    "title": "Grounded in research.<br></br><span>Built for real operations.</span>",
+    "startedLabel": "How we started",
+    "startedTitle": "From a research lab to Axiler.",
+    "startedBody": "Our work began in 2023 as a research and development effort in Singapore. Founded in 2025, Axiler grew from Jubaer Al Nazi’s experience in vulnerability research and security automation.",
+    "buildingLabel": "What we’re building",
+    "buildingTitle": "One connected security workflow.",
+    "buildingBody": "Athena’s agentic modules cover application, API, cloud, and code security. Together with Axiler Resolve, they connect discovery and prioritization to remediation in one workflow.",
+    "explorePlatform": "Explore our platform"
+  },
+  "founder": {
+    "eyebrow": "Founder",
+    "bio": "Jubaer founded Axiler after a decade in cybersecurity, with research uncovering vulnerabilities across 500+ companies, including Google, Facebook, Uber, and Yahoo. Previously working in security automation and penetration testing at Bitdefender and Axiata, he brings a researcher’s perspective to building proactive, automated defense."
+  },
+  "linkedInAria": "{name} on LinkedIn (opens in a new tab)",
+  "team": {
+    "eyebrow": "The people behind Axiler",
+    "title": "Leadership &<br></br><span>board advisors.</span>",
+    "lead": "Research, commercial leadership, and enterprise perspective.",
+    "customerEyebrow": "Customer team",
+    "customerTitle": "Our customer team.",
+    "customerLead": "Local relationships. A shared commitment to better security.",
+    "channelEyebrow": "Channel & partner team",
+    "channelTitle": "Our channel & partner team.",
+    "channelLead": "Working with partners across Asia so every program succeeds.",
+    "moreAria": "20 or more additional team members",
+    "more": "20+ more"
+  },
+  "presence": {
+    "eyebrow": "Where we build",
+    "title": "One hub.<br></br><span>Headquarters & R&D.</span>",
+    "lead": "Headquartered in Singapore, where we research and build.",
+    "mapsAria": "Open {city} office in Google Maps (opens in a new tab)",
+    "openInMaps": "Open in Maps"
+  },
+  "cta": {
+    "title": "Build a stronger<br></br><span>security operation.</span>",
+    "body": "Explore the platform, discuss your security challenges, or start a partnership.",
+    "becomePartner": "Become a partner"
+  }
+}

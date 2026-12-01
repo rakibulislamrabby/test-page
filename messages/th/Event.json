@@ -1,0 +1,41 @@
+{
+  "officialSite": "เว็บไซต์ทางการของ {name}",
+  "addToCalendar": "เพิ่มลงปฏิทิน",
+  "meetAtBooth": "พบเราที่บูธ {booth}",
+  "visitUs": "แวะมาพบเรา",
+  "booth": "บูธ {booth}",
+  "info": {
+    "label": "ข้อมูลงาน",
+    "title": "{name} การประชุมและนิทรรศการ",
+    "visit": "เยี่ยมชม GovWare",
+    "dates": "วันที่",
+    "hours": "เวลา",
+    "hoursNote": "ทุกวัน ตามเวลาสิงคโปร์ (SGT)",
+    "venue": "สถานที่"
+  },
+  "about": {
+    "overline": "เกี่ยวกับเซสชัน",
+    "details": "รายละเอียดเซสชัน",
+    "date": "วันที่",
+    "time": "เวลา",
+    "location": "สถานที่",
+    "track": "แทร็ก",
+    "level": "ระดับ",
+    "format": "รูปแบบ",
+    "addToGoogleCalendar": "เพิ่มลง Google Calendar"
+  },
+  "takeaways": {
+    "overline": "สิ่งที่คุณจะได้รับ",
+    "title": "สามแนวคิดในยี่สิบนาที"
+  },
+  "speaker": {
+    "overline": "วิทยากร",
+    "linkedIn": "เชื่อมต่อบน LinkedIn"
+  },
+  "cta": {
+    "title": "พบทีมของเราที่<span>บูธ {booth}</span>",
+    "sub": "ชมโมดูลเอเจนต์ของ Athena และ Axiler Resolve เชื่อมโยงผลการตรวจพบเป็นคิวที่จัดลำดับแล้วเพียงคิวเดียวแบบสด เปิดทุกวัน เวลา {hours} SGT ที่ {venue} สิงคโปร์",
+    "bookMeeting": "นัดหมายการพบปะ",
+    "website": "เว็บไซต์ GovWare"
+  }
+}

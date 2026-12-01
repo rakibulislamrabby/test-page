@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "title": "Features",
+    "description": "Explore Athena's five agentic modules (WAF, SAST, DAST, API, cloud) plus Axiler Resolve cross-context triage for one ranked remediation queue."
+  },
+  "hero": {
+    "kickerLabel": "Platform",
+    "kicker": "Features",
+    "title": "Five agentic modules.<br></br>One connected <em>AppSec stack.</em>",
+    "sub": "Athena's agentic WAF, SAST, DAST, API, and cloud security modules share context automatically. Axiler Resolve triages findings from every agent and third-party tool into one ranked queue.",
+    "subMcp": "Athena's agentic WAF, SAST, DAST, API & MCP, and cloud security modules share context automatically. Axiler Resolve triages findings from every agent and third-party tool into one ranked queue."
+  },
+  "metrics": {
+    "agents": {
+      "value": "5 agents",
+      "label": "WAF, SAST, DAST, API, cloud"
+    },
+    "resolve": {
+      "value": "Resolve",
+      "label": "Cross-context triage"
+    },
+    "queue": {
+      "value": "1 queue",
+      "label": "Ranked remediation"
+    },
+    "hitl": {
+      "value": "HITL",
+      "label": "Human approval before fix"
+    }
+  },
+  "exploreModule": "Explore {title}",
+  "modules": {
+    "sast": {
+      "num": "Module 01",
+      "highlight": "code flaws with reachability",
+      "description": "Scan source code, dependencies, infrastructure, Android packages, and container images. Share findings with DAST and WAF so every result carries source context the other agents can act on.",
+      "bullets": [
+        "SAST",
+        "SCA",
+        "IaC",
+        "APK",
+        "Container image scanning"
+      ],
+      "panel": {
+        "label": "SAST · SCA · IaC · APK · Container image scanning",
+        "sqliSev": "CRITICAL · SQLi",
+        "sqliBody": "UserRepository.findByEmail() in <kw>student.py</kw>",
+        "sqliMeta": "Reachable · shared with WAF probe context",
+        "secretsSev": "HIGH · Secrets",
+        "secretsBody": "API key in <kw>config/settings.py</kw>"
+      }
+    },
+    "dast": {
+      "num": "Module 02",
+      "highlight": "exploit proof in staging",
+      "description": "Probe running apps with live scan terminals and an AI pentest assistant. Retest loops keep SAST, WAF, and Resolve aligned after every fix.",
+      "bullets": [
+        "Live scan execution with real-time streaming",
+        "Host and credential management",
+        "AI DAST assistant for remediation guidance"
+      ],
+      "panel": {
+        "label": "Live scan · staging environment",
+        "loginBody": "<kw>POST /api/login</kw> · SQL injection confirmed",
+        "loginMeta": "Exploit proof attached · retest queued for SAST path",
+        "loginBadge": "Critical",
+        "adminBody": "<kw>GET /admin/users</kw> · BOLA check passed",
+        "adminBadge": "Clear"
+      }
+    },
+    "waf": {
+      "num": "Module 03",
+      "highlight": "live attack signals",
+      "description": "Monitor production traffic, block attacks in real time, and tell other agents what is being probed right now. AI rule generator, virtual patching, and investigations in one console.",
+      "bullets": [
+        "ML and signature dual detection engines",
+        "AI rule generator and virtual patching",
+        "Investigations with Jira and Slack workflows"
+      ],
+      "panel": {
+        "label": "Live traffic · last 60 min",
+        "lfiBody": "LFI probe on <kw>/file-manager/ckeditor</kw>",
+        "lfiMeta": "ML 87.2% · blocked 403 · Singapore",
+        "blocked": "Blocked",
+        "botBody": "GPTBot crawl on <kw>/pricing</kw>"
+      }
+    },
+    "api": {
+      "num": "Module 04",
+      "highlight": "every endpoint mapped",
+      "description": "Discover shadow APIs, classify risk, and feed exposure context to SAST, DAST, and WAF. Automated test runs catch misconfigurations before production.",
+      "descriptionMcp": "Discover shadow APIs and MCP tool calls, classify risk, and feed exposure context to SAST, DAST, and WAF. Automated test runs catch misconfigurations before production.",
+      "bullets": [
+        "API discovery and inventory",
+        "Shadow and zombie endpoint classification",
+        "Automated API security test catalogue"
+      ],
+      "bulletsMcp": [
+        "API discovery and inventory",
+        "MCP security coverage",
+        "Automated API security test catalogue"
+      ],
+      "panel": {
+        "label": "API inventory · 248 endpoints",
+        "shadowBody": "Shadow route <kw>/api/internal/debug</kw>",
+        "shadowMeta": "Unauthenticated · shared with DAST retest queue",
+        "mcpBody": "MCP tool <kw>file_read</kw> over-scoped",
+        "zombieBody": "Zombie route <kw>/api/v1/legacy/users</kw>"
+      }
+    },
+    "cloud": {
+      "num": "Module 05",
+      "highlight": "posture with exposure context",
+      "description": "Scan IAM, storage, and network posture across clouds. Internet-facing misconfigs share context with SAST and WAF so Resolve can suggest weight your team verifies.",
+      "bullets": [
+        "Multi-cloud CSPM-style posture checks",
+        "IAM and public exposure detection",
+        "Suggested weight verified, or set by your team"
+      ],
+      "panel": {
+        "label": "Cloud posture · AWS account",
+        "bucketBody": "S3 bucket <kw>prod-assets</kw> publicly readable",
+        "bucketMeta": "Correlated with WAF traffic on same asset",
+        "iamBody": "IAM role <kw>deploy-bot</kw> excessive permissions"
+      }
+    }
+  },
+  "resolve": {
+    "eyebrow": "Cross-context triage",
+    "highlight": "rank what matters",
+    "lead": "Ingest findings from Athena agents and third-party scanners. Correlate across code, runtime, APIs, and cloud. Score by business context, exploitability, and live probes. Your team approves once, then fixes with full context.",
+    "bullets": [
+      "Third-party scanner ingestion and deduplication",
+      "Human-in-the-loop approval before remediation ships",
+      "Ranked queue with verified asset weight"
+    ],
+    "link": "See how Resolve works",
+    "panel": {
+      "label": "Ranked queue · correlated finding",
+      "firstSev": "#1 · SQL Injection",
+      "firstBody": "SAST path + DAST exploit + WAF live probe",
+      "firstMeta": "Awaiting human approval",
+      "secondSev": "#2 · Public S3 bucket",
+      "secondBody": "Cloud exposure · suggested weight verified"
+    }
+  },
+  "suite": {
+    "eyebrow": "AppSec Suite",
+    "title": "All modules at a glance",
+    "sub": "Jump to any agentic module in the AppSec Suite."
+  },
+  "integrations": {
+    "eyebrow": "Seamless integration",
+    "title": "Integrates into ecosystems you already trust",
+    "sub": "Connect Athena to the SAST, DAST, WAF, SCA, and CSPM tools you already run. Resolve ingests and correlates their findings in minutes, with no rip-and-replace.",
+    "logoAlt": "{name} logo"
+  },
+  "cta": {
+    "title": "See agentic modules<br></br><span>working together</span>",
+    "copy": "Book a live demo. We will show Athena agents sharing context and Resolve ranking what matters for your stack.",
+    "proofModules": "Agentic modules",
+    "proofQueue": "Ranked remediation queue"
+  }
+}

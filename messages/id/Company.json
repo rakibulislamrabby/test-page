@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "Tim kami",
+    "description": "Kenali orang-orang di balik Axiler, dipimpin oleh pendiri dan CEO Jubaer Al Nazi. Membangun babak baru keamanan aplikasi dari Singapura dan Bangladesh."
+  },
+  "foundations": {
+    "research": {
+      "label": "Fondasi kami",
+      "title": "Riset keamanan.",
+      "body": "Dibangun di atas riset kerentanan langsung dan pengalaman di keamanan siber perusahaan."
+    },
+    "challenge": {
+      "label": "Tantangannya",
+      "title": "Kesenjangan antara menemukan dan memperbaiki.",
+      "body": "Alat yang tidak terhubung dan serah terima manual memperlambat pekerjaan yang mengurangi risiko."
+    },
+    "focus": {
+      "label": "Fokus kami",
+      "title": "Menutup siklusnya.",
+      "body": "Keamanan agentik yang menghubungkan seluruh alur kerja, dengan pengawasan manusia."
+    }
+  },
+  "hero": {
+    "kicker": "Perusahaan",
+    "kickerSub": "Dibangun di Singapura",
+    "title": "Keamanan aplikasi.<br></br>Dari penemuan<br></br>hingga penyelesaian<em>.</em>",
+    "sub": "Kami membangun pendekatan keamanan aplikasi yang lebih terhubung—menyatukan penemuan, konteks, dan remediasi bagi tim yang bertanggung jawab melindungi perangkat lunak.",
+    "meetTeam": "Kenali tim kami",
+    "panelAria": "Fondasi dan fokus kami"
+  },
+  "talkToTeam": "Bicara dengan tim kami",
+  "purpose": {
+    "eyebrow": "Mengapa kami ada",
+    "title": "Menemukan kerentanan<br></br><span>seharusnya berujung pada perbaikan.</span>",
+    "p1": "Tim keamanan tidak pernah kekurangan temuan. Tugas yang lebih sulit adalah memahami apa yang penting, siapa pemiliknya, dan apa yang diperlukan untuk menyelesaikannya dengan aman.",
+    "p2": "Axiler menghubungkan pekerjaan tersebut. Athena menghadirkan sinyal keamanan aplikasi ke dalam konteks, sementara Axiler Resolve membantu bergerak dari temuan yang telah diprioritaskan menuju remediasi yang terverifikasi, dengan persetujuan manusia sebagai bagian dari prosesnya."
+  },
+  "story": {
+    "eyebrow": "Fondasi kami",
+    "title": "Berakar pada riset.<br></br><span>Dibangun untuk operasional nyata.</span>",
+    "startedLabel": "Bagaimana kami memulai",
+    "startedTitle": "Dari laboratorium riset menjadi Axiler.",
+    "startedBody": "Pekerjaan kami dimulai pada 2023 sebagai upaya riset dan pengembangan di Singapura. Didirikan pada 2025, Axiler tumbuh dari pengalaman Jubaer Al Nazi dalam riset kerentanan dan otomatisasi keamanan.",
+    "buildingLabel": "Apa yang kami bangun",
+    "buildingTitle": "Satu alur kerja keamanan yang terhubung.",
+    "buildingBody": "Modul agentik Athena mencakup keamanan aplikasi, API, cloud, dan kode. Bersama Axiler Resolve, modul-modul ini menghubungkan penemuan dan prioritisasi dengan remediasi dalam satu alur kerja.",
+    "explorePlatform": "Jelajahi platform kami"
+  },
+  "founder": {
+    "eyebrow": "Pendiri",
+    "bio": "Jubaer mendirikan Axiler setelah satu dekade berkarier di keamanan siber, dengan riset yang mengungkap kerentanan di lebih dari 500 perusahaan, termasuk Google, Facebook, Uber, dan Yahoo. Sebelumnya bekerja di bidang otomatisasi keamanan dan pengujian penetrasi di Bitdefender dan Axiata, ia membawa perspektif seorang peneliti untuk membangun pertahanan yang proaktif dan otomatis."
+  },
+  "linkedInAria": "{name} di LinkedIn (terbuka di tab baru)",
+  "team": {
+    "eyebrow": "Orang-orang di balik Axiler",
+    "title": "Pimpinan &<br></br><span>penasihat dewan.</span>",
+    "lead": "Riset, kepemimpinan komersial, dan perspektif enterprise.",
+    "customerEyebrow": "Tim pelanggan",
+    "customerTitle": "Tim pelanggan kami.",
+    "customerLead": "Hubungan lokal. Komitmen bersama untuk keamanan yang lebih baik.",
+    "channelEyebrow": "Tim kanal & mitra",
+    "channelTitle": "Tim kanal & mitra kami.",
+    "channelLead": "Bekerja bersama mitra di seluruh Asia agar setiap program berhasil.",
+    "moreAria": "20 anggota tim tambahan atau lebih",
+    "more": "20+ lainnya"
+  },
+  "presence": {
+    "eyebrow": "Tempat kami membangun",
+    "title": "Satu pusat.<br></br><span>Kantor Pusat & R&D.</span>",
+    "lead": "Berkantor pusat di Singapura, tempat kami melakukan riset dan membangun.",
+    "mapsAria": "Buka kantor {city} di Google Maps (terbuka di tab baru)",
+    "openInMaps": "Buka di Maps"
+  },
+  "cta": {
+    "title": "Bangun operasi keamanan<br></br><span>yang lebih kuat.</span>",
+    "body": "Jelajahi platform, diskusikan tantangan keamanan Anda, atau mulai kemitraan.",
+    "becomePartner": "Menjadi mitra"
+  }
+}

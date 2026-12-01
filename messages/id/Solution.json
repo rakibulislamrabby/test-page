@@ -1,0 +1,40 @@
+{
+  "metaTitle": "Solusi {name}",
+  "kicker": "Solusi",
+  "shiftLabel": "Apa yang berubah dengan {name}",
+  "without": "Tanpa {name}",
+  "with": "Dengan {name}",
+  "challenge": {
+    "eyebrow": "Masalahnya",
+    "title": "Apa yang menghambat<br></br><span>saat ini.</span>",
+    "lead": "Tiga celah yang dirancang untuk ditutup oleh {name}."
+  },
+  "steps": {
+    "eyebrow": "Cara kerjanya",
+    "title": "Dari sinyal<br></br><span>ke perbaikan yang aman.</span>"
+  },
+  "capabilities": {
+    "eyebrow": "Kapabilitas",
+    "title": "Semua yang Anda butuhkan,<br></br><span>dalam satu agen.</span>",
+    "lead": "{name} berbagi konteks dengan setiap modul Athena lainnya dan Axiler Resolve.",
+    "flowTag": "{name} · Alur"
+  },
+  "roles": {
+    "eyebrow": "Untuk siapa",
+    "title": "Dibuat untuk tim<br></br><span>yang memegang risiko.</span>",
+    "lead": "Setiap tim melihat temuan yang sama, dengan konteks yang dibutuhkan pekerjaannya."
+  },
+  "related": {
+    "eyebrow": "Lebih baik bersama",
+    "title": "Satu konteks bersama<br></br><span>di setiap modul.</span>",
+    "lead": "Setiap agen Athena dan Axiler Resolve mengisi antrean berperingkat yang sama. Jelajahi suite selengkapnya."
+  },
+  "cta": {
+    "title": "Lihat {name}<br></br><span>di stack Anda.</span>",
+    "copy": "Demo langsung 30 menit dengan traffic, kode, atau cloud Anda sendiri. Tanpa slide, hanya data Anda.",
+    "queue": {
+      "title": "1 antrean",
+      "copy": "Dibagikan ke setiap modul"
+    }
+  }
+}

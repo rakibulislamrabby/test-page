@@ -1,0 +1,71 @@
+# OpenGrep rules for the Axiler website (Next.js / TypeScript).
+# All rules are version-controlled here - changes to this file require security review.
+# Severity mapping (see opengrep/SEVERITY_POLICY.md):
+#   ERROR   -> High/Critical -> blocks the merge gate
+#   WARNING -> Medium        -> reported, allowed
+#   INFO    -> Low           -> reported, allowed
+
+rules:
+  - id: hardcoded-sensitive-env-default
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Sensitive env var fall back to a hardcoded literal
+    patterns:
+      - pattern: 'process.env.$ENV || "$LIT"'
+      - pattern-not: 'process.env.SECRETS_FILE || "$LIT"'
+      - metavariable-regex:
+          metavariable: $ENV
+          regex: (?i).*(secret|password|token|api[_-]?key|private[_-]?key).*
+      - metavariable-regex:
+          metavariable: $LIT
+          regex: .{8,}
+    fix: process.env.$ENV
+
+  - id: exec-with-shell-true
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Command execution with shell:true enables shell injection
+    pattern-either:
+      - pattern: 'exec($CMD, { shell: true })'
+      - pattern: 'execSync($CMD, { shell: true })'
+      - pattern: 'spawn($CMD, $ARGS, { shell: true })'
+      - pattern: 'spawnSync($CMD, $ARGS, { shell: true })'
+
+  - id: tls-reject-unauthorized-false
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: 'TLS certificate verification disabled (rejectUnauthorized: false)'
+    # TIME-LIMITED ROLLOUT BASELINE (expires 2026-12-31): 9 pre-existing
+    # findings accepted at rollout. Fix TLS verification properly (configurable
+    # CA bundle) and remove entries. Tracked in security/exceptions.yml.
+    # New occurrences in OTHER files still block.
+    paths:
+      exclude:
+        - src/common/email/email.service.ts
+        - src/modules/advanced-access-control/crawler-bot-detection/crawler-bot-detection.service.ts
+        - src/modules/dashboard/dashboard.service.ts
+        - src/modules/domain-health/domain-health.service.ts
+        - src/modules/server-logs/log-exporter/exporters/beats-sender.util.ts
+        - src/modules/server-logs/log-exporter/exporters/http-ingest.util.ts
+        - src/modules/server-logs/log-exporter/exporters/tcp-ingest.util.ts
+    pattern: 'rejectUnauthorized: false'
+
+  - id: eval-usage
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: eval() executes dynamic code
+    pattern-either:
+      - pattern: 'eval($X)'
+      - pattern: 'new Function($X)'
+
+  - id: hardcoded-credentials-in-url
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: Credentials embedded in a URL
+    pattern-regex: '[a-z][a-z0-9+.-]*://[^/\s:]+:[^@\s]+@'
+
+  - id: jwt-decode-without-verify
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: JWT decoded without signature verification - confirm intent
+    pattern: 'jwt.decode($TOKEN)'
