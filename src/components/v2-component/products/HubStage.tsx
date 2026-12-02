@@ -74,9 +74,9 @@ const resolveScenes: Scene[] = [
     label: "Ingest",
     icon: "plug",
     kicker: "Sources",
-    title: "Athena and the scanners you already run",
-    body: "Resolve takes the SQLi from the WAF, the code agent, and DAST, plus findings from Snyk, Semgrep, and the rest of the tools you did not replace.",
-    points: ["Athena agents", "Snyk · Semgrep", "No rip-and-replace"],
+    title: "Athena findings, one intake",
+    body: "Resolve takes the SQLi from WAAP, the reachable path from code analysis, and the live proof from DAST, then keeps them as one finding.",
+    points: ["WAAP", "Code analysis", "DAST"],
   },
   {
     id: "correlate",
@@ -158,7 +158,10 @@ function WaapScene() {
         <div className="v2-scene__col">
           <p>WAF · incoming</p>
           <span className="v2-chip is-ok d1">GET /health</span>
-          <span className="v2-chip is-bad is-pulse d2">POST /api/orders · SQLi</span>
+          <span className="v2-chip is-bad is-pulse d2">
+            POST /api/orders
+            <em>SQLi</em>
+          </span>
           <span className="v2-chip is-ok d3">GET /login</span>
         </div>
         <div className="v2-scene__mid" aria-hidden="true">
@@ -174,8 +177,14 @@ function WaapScene() {
         <div className="v2-scene__col">
           <p>API Security</p>
           <span className="v2-chip is-block d5">403 · blocked</span>
-          <span className="v2-chip is-bad d6">Shadow · /internal/export</span>
-          <span className="v2-chip is-share d7">BOLA · /api/orders/{"{id}"}</span>
+          <span className="v2-chip is-bad d6">
+            Shadow
+            <em>/internal/export</em>
+          </span>
+          <span className="v2-chip is-share d7">
+            BOLA
+            <em>/api/orders/{"{id}"}</em>
+          </span>
         </div>
       </div>
       <Foot>
@@ -317,7 +326,7 @@ function IngestScene() {
         <div className="v2-scene__col">
           <p>Athena</p>
           <span className="v2-chip d1">WAAP · SQLi</span>
-          <span className="v2-chip d2">Code · SAST reachable</span>
+          <span className="v2-chip d2">Code · reachable</span>
           <span className="v2-chip d3">DAST · Issues</span>
         </div>
         <div className="v2-scene__mid" aria-hidden="true">
@@ -330,14 +339,14 @@ function IngestScene() {
           </div>
         </div>
         <div className="v2-scene__col">
-          <p>Your tools</p>
-          <span className="v2-chip d2">Snyk</span>
-          <span className="v2-chip d3">Semgrep</span>
-          <span className="v2-chip d4">Wiz · +27</span>
+          <p>Same finding</p>
+          <span className="v2-chip d2">API · BOLA</span>
+          <span className="v2-chip d3">Cloud · exposure</span>
+          <span className="v2-chip d4">One queue</span>
         </div>
       </div>
       <Foot>
-        <span className="d6">30+ scanners · no rip-and-replace</span>
+        <span className="d6">Athena agents · one intake</span>
       </Foot>
     </div>
   );

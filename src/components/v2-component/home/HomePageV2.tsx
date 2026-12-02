@@ -813,9 +813,6 @@ function HeroVisual({ t }: { t: HomeT }) {
                 .join(" ")}
             >
               <span className="v2-fix__n">{row.n}</span>
-              <span className="v2-fix__check" aria-hidden="true">
-                <CircleCheck size={14} />
-              </span>
               <div>
                 <b>{t(`visual.fixRows.${row.key}`)}</b>
                 <small>{row.path}</small>

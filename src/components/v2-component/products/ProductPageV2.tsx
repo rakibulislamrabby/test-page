@@ -116,8 +116,10 @@ export async function ProductPageV2({
               <ul className="v2-pd-pills">
                 {content.pills.map((pill) => (
                   <li key={pill.label}>
-                    {pill.icon ? <LucideIcon name={pill.icon} size={14} /> : null}
-                    {pill.label}
+                    <span>
+                      {pill.icon ? <LucideIcon name={pill.icon} size={14} /> : null}
+                      {pill.label}
+                    </span>
                   </li>
                 ))}
               </ul>

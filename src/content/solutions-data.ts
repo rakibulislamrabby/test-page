@@ -35,7 +35,7 @@ export const workflowSteps = [
     num: "01",
     title: "Connect",
     description:
-      "Connect Athena agentic modules or your existing scanners. Bring their findings into Resolve without replacing your tools.",
+      "Connect the Athena agents. Their findings land in Resolve as one intake.",
   },
   {
     num: "02",

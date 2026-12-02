@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildPageMetadata({
     title: "Axiler Resolve",
     description:
-      "Axiler Resolve is the triage layer under Athena. It merges findings from Athena agents and third-party scanners, verifies asset weight with your team, and ranks one queue.",
+      "Axiler Resolve is the triage layer under Athena. It merges findings from Athena agents, verifies asset weight with your team, and ranks one queue.",
     path: resolveProductPath,
     keywords: [
       "Axiler Resolve",

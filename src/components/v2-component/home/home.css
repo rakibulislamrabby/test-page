@@ -1737,14 +1737,39 @@
   pointer-events: none;
 }
 .v2-fix i.is-solving {
+  gap: 5px;
   color: #1e3a8a;
   background: rgba(125, 200, 232, 0.28);
   border: 1px solid rgba(79, 168, 216, 0.45);
 }
+.v2-fix i.is-solving::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border: 1.5px solid rgba(30, 58, 138, 0.22);
+  border-top-color: #1d4ed8;
+  border-radius: 50%;
+  animation: v2-solve-spin 0.7s linear infinite;
+}
+@keyframes v2-solve-spin {
+  to { transform: rotate(360deg); }
+}
 .v2-fix i.is-fixed {
+  gap: 4px;
   color: #15803d;
   background: rgba(34, 197, 94, 0.14);
   border: 1px solid rgba(34, 197, 94, 0.35);
+}
+.v2-fix i.is-fixed::before {
+  content: "";
+  width: 7px;
+  height: 4px;
+  flex: none;
+  margin-top: -1px;
+  border-left: 1.5px solid #15803d;
+  border-bottom: 1.5px solid #15803d;
+  transform: rotate(-45deg);
 }
 .v2-fix__row.is-solve-a { animation-name: v2-fix-solve-a; }
 .v2-fix__row.is-solve-b { animation-name: v2-fix-solve-b; }
@@ -1755,15 +1780,9 @@
 .v2-fix__row.is-solve-a .is-solving { animation: v2-solving-a var(--scene) ease-in-out infinite; }
 .v2-fix__row.is-solve-b .is-solving { animation: v2-solving-b var(--scene) ease-in-out infinite; }
 .v2-fix__row.is-solve-c .is-solving { animation: v2-solving-c var(--scene) ease-in-out infinite; }
-.v2-fix__row.is-solve-a .is-fixed,
-.v2-fix__row.is-solve-a .v2-fix__check { animation: v2-fixed-a var(--scene) ease-in-out infinite; }
-.v2-fix__row.is-solve-b .is-fixed,
-.v2-fix__row.is-solve-b .v2-fix__check { animation: v2-fixed-b var(--scene) ease-in-out infinite; }
-.v2-fix__row.is-solve-c .is-fixed,
-.v2-fix__row.is-solve-c .v2-fix__check { animation: v2-fixed-c var(--scene) ease-in-out infinite; }
-.v2-fix__row.is-solve-a .v2-fix__n { animation: v2-n-a var(--scene) ease-in-out infinite; }
-.v2-fix__row.is-solve-b .v2-fix__n { animation: v2-n-b var(--scene) ease-in-out infinite; }
-.v2-fix__row.is-solve-c .v2-fix__n { animation: v2-n-c var(--scene) ease-in-out infinite; }
+.v2-fix__row.is-solve-a .is-fixed { animation: v2-fixed-a var(--scene) ease-in-out infinite; }
+.v2-fix__row.is-solve-b .is-fixed { animation: v2-fixed-b var(--scene) ease-in-out infinite; }
+.v2-fix__row.is-solve-c .is-fixed { animation: v2-fixed-c var(--scene) ease-in-out infinite; }
 
 .v2-section { padding: 120px 0; scroll-margin-top: calc(var(--announce-h) + var(--nav-h) + 12px); }
 .v2-logos { padding: 24px 0 40px; background: #f5f8fd; }
@@ -3704,7 +3723,9 @@
   .v2-fix__count .is-mid,
   .v2-fix__count .is-low,
   .v2-fix i.is-solving,
+  .v2-fix i.is-solving::before,
   .v2-fix i.is-sev { opacity: 0; }
+  .v2-fix i.is-solving::before { animation: none; }
   .v2-fix i.is-fixed,
   .v2-fix__check { opacity: 1; transform: none; }
   .v2-btn:hover,

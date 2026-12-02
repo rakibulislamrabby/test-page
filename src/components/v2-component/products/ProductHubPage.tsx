@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import {
   ArrowDown,
   ArrowRight,
@@ -79,17 +78,6 @@ type HubCopy = {
   ctaCopy: string;
 };
 
-const scanners = [
-  { name: "Snyk", logo: "/assets/integration-tools/snyk.svg" },
-  { name: "Semgrep", logo: "/assets/integration-tools/semgrep.jpeg" },
-  { name: "SonarQube", logo: "/assets/integration-tools/sonarqube.svg" },
-  { name: "GitHub", logo: "/assets/integration-tools/github.svg" },
-  { name: "Wiz", logo: "/assets/integration-tools/wiz.jpeg" },
-  { name: "Socket", logo: "/assets/integration-tools/socket.svg" },
-  { name: "Aikido", logo: "/assets/integration-tools/aikido.svg" },
-  { name: "Cloudflare", logo: "/assets/integration-tools/cloudflare.svg" },
-];
-
 const resolveAnchors = [
   "scanner-ingestion",
   "correlation",
@@ -156,7 +144,7 @@ const resolveStory: StoryBeat[] = [
   {
     num: "01",
     title: "Ingest",
-    description: "Athena agents and 30+ scanners feed the same intake.",
+    description: "WAAP, code analysis, DAST, API, and cloud feed the same intake.",
   },
   {
     num: "02",
@@ -235,7 +223,7 @@ function athenaCopy(): HubCopy {
     siblingEyebrow: "Next",
     siblingTitle: "Findings leave Athena in Axiler Resolve",
     siblingCopy:
-      "Resolve merges Athena’s output with the scanners you already own, checks asset weight with your team, and ranks one queue.",
+      "Resolve merges Athena’s findings, checks asset weight with your team, and ranks one queue.",
     siblingHref: resolveProductPath,
     siblingCta: "Open Axiler Resolve",
     ctaTitle: "See Athena",
@@ -252,7 +240,7 @@ function resolveCopy(steps: Step[]): HubCopy {
     title: "Every finding.",
     titleEm: "One ranked queue.",
     description:
-      "Axiler Resolve is the triage layer under Athena. It takes findings from the Athena agents and from scanners you already run, merges duplicates, checks how important each asset is with your team, and ranks what to fix first.",
+      "Axiler Resolve is the triage layer under Athena. It takes findings from the Athena agents, merges duplicates, checks how important each asset is with your team, and ranks what to fix first.",
     secondaryHref: "#platform",
     secondaryLabel: "How Resolve works",
     pills: [
@@ -266,19 +254,19 @@ function resolveCopy(steps: Step[]): HubCopy {
     aboutEyebrow: "What it is",
     aboutTitle: "Resolve decides the order of work",
     aboutLead:
-      "Detection stays in Athena and in the tools you already own. Resolve is where those findings become one queue, ordered by what matters to the business.",
+      "Detection stays in Athena. Resolve is where those findings become one queue, ordered by what matters to the business.",
     points: [
       {
         icon: "layers",
         title: "The layer under the agents",
         description:
-          "Athena and your existing scanners detect. Resolve does not replace them. It decides which finding your team should fix first.",
+          "Athena detects. Resolve decides which finding your team should fix first.",
       },
       {
         icon: "git-merge",
-        title: "One finding, even when five tools report it",
+        title: "One finding, even when several agents report it",
         description:
-          "SAST, DAST, WAF, cloud, and a third-party scanner can describe the same issue. Resolve merges them and keeps each tool’s context.",
+          "WAAP, code analysis, DAST, API, and cloud can describe the same issue. Resolve merges them and keeps each agent’s context.",
       },
       {
         icon: "user-check",
@@ -290,18 +278,18 @@ function resolveCopy(steps: Step[]): HubCopy {
     storyEyebrow: "One queue",
     storyTitle: "From Athena modules to work you can ship",
     storyLead:
-      "WAAP, Code Analysis, DAST, Cloud, plus Snyk or Semgrep, all land here. Resolve correlates them, you confirm the weight, then a person approves the fix.",
+      "WAAP, Code Analysis, DAST, and Cloud all land here. Resolve correlates them, you confirm the weight, then a person approves the fix.",
     story: resolveStory,
     howEyebrow: "How it works",
     howTitle: "From raw findings to a queue you trust",
     howLead:
-      "Connect Athena modules and the scanners you already run. Resolve correlates, you confirm the weight, then the ranked work starts.",
+      "Athena modules send their findings here. Resolve correlates them, you confirm the weight, then the ranked work starts.",
     howId: "platform",
     steps,
     overviewEyebrow: "Total overview",
     overviewTitle: "Everything Resolve does",
     overviewLead:
-      "Five jobs, from the moment a finding arrives to the moment someone approves the fix — fed by the Athena modules below.",
+      "Four jobs, from the moment a finding arrives to the moment someone approves the fix — fed by the Athena modules below.",
     overviewId: "resolve",
     siblingEyebrow: "Where findings start",
     siblingTitle: "The agents live in Athena",
@@ -312,7 +300,7 @@ function resolveCopy(steps: Step[]): HubCopy {
     ctaTitle: "See Resolve",
     ctaAccent: "on your queue.",
     ctaCopy:
-      "Bring a sample of findings from Athena or from the scanners you already use. We’ll show the ranked queue and the approval step.",
+      "Bring a sample of findings from Athena. We’ll show the ranked queue and the approval step.",
   };
 }
 
@@ -348,10 +336,10 @@ function AthenaBoard() {
 
 function ResolveBoard() {
   const sources = [
-    { label: "Athena", value: 38, tone: "#7dc8e8" },
-    { label: "Snyk", value: 24, tone: "#60a5fa" },
-    { label: "Semgrep", value: 18, tone: "#34d399" },
-    { label: "Sonar", value: 12, tone: "#a78bfa" },
+    { label: "WAAP", value: 34, tone: "#7dc8e8" },
+    { label: "Code", value: 26, tone: "#60a5fa" },
+    { label: "DAST", value: 20, tone: "#34d399" },
+    { label: "API", value: 12, tone: "#a78bfa" },
     { label: "Cloud", value: 8, tone: "#fbbf24" },
   ];
   const queue = [
@@ -442,43 +430,106 @@ function ResolveBoard() {
   );
 }
 
-function AboutSection({ copy }: { copy: HubCopy }) {
-  return (
-    <section className="v2-section">
-      <div className="v2-wrap">
-        <div className="v2-pd-head">
-          <p className="v2-eyebrow">{copy.aboutEyebrow}</p>
-          <h2>{copy.aboutTitle}</h2>
-          <p className="v2-pd-lead">{copy.aboutLead}</p>
+function AboutSection({ copy, variant }: { copy: HubCopy; variant: "athena" | "resolve" }) {
+  if (variant === "athena") {
+    return (
+      <section className="v2-section v2-athena-about">
+        <div className="v2-wrap v2-athena-about__grid">
+          <div className="v2-athena-about__intro">
+            <p className="v2-eyebrow">{copy.aboutEyebrow}</p>
+            <h2>{copy.aboutTitle}</h2>
+            <p>{copy.aboutLead}</p>
+          </div>
+          <ol>
+            {copy.points.map((point, index) => (
+              <li key={point.title}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3>
+                    <Icon name={point.icon} size={16} />
+                    {point.title}
+                  </h3>
+                  <p>{point.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
-        <ul className="v2-hub-points">
-          {copy.points.map((point) => (
+      </section>
+    );
+  }
+
+  const [first, ...rest] = copy.points;
+  return (
+    <section className="v2-section v2-resolve-order">
+      <div className="v2-wrap v2-resolve-order__grid">
+        <div className="v2-resolve-order__lead">
+          <p className="v2-eyebrow is-light">{copy.aboutEyebrow}</p>
+          <h2>{copy.aboutTitle}</h2>
+          <p className="v2-resolve-order__copy">{copy.aboutLead}</p>
+          {first ? (
+            <div className="v2-resolve-order__note">
+              <span>01</span>
+              <h3>
+                <Icon name={first.icon} size={16} />
+                {first.title}
+              </h3>
+              <p>{first.description}</p>
+            </div>
+          ) : null}
+        </div>
+        <ol>
+          {rest.map((point, index) => (
             <li key={point.title}>
-              <span className="v2-hub-tile" aria-hidden="true">
-                <Icon name={point.icon} size={18} />
-              </span>
-              <h3>{point.title}</h3>
+              <span>{String(index + 2).padStart(2, "0")}</span>
+              <h3>
+                <Icon name={point.icon} size={16} />
+                {point.title}
+              </h3>
               <p>{point.description}</p>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   );
 }
 
-function StorySection({ copy }: { copy: HubCopy }) {
+function StorySection({ copy, variant }: { copy: HubCopy; variant: "athena" | "resolve" }) {
+  if (variant === "athena") {
+    return (
+      <section className="v2-section v2-athena-path">
+        <div className="v2-wrap">
+          <div className="v2-athena-path__head">
+            <p className="v2-eyebrow is-light">{copy.storyEyebrow}</p>
+            <h2>{copy.storyTitle}</h2>
+            <p>{copy.storyLead}</p>
+          </div>
+          <ol>
+            {copy.story.map((beat) => (
+              <li key={beat.num}>
+                <span>{beat.num}</span>
+                <h3>{beat.title}</h3>
+                <p>{beat.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    );
+  }
+
   return (
-    <section className="v2-section v2-section--soft">
+    <section className="v2-section v2-section--soft v2-resolve-queue">
       <div className="v2-wrap">
-        <div className="v2-pd-head">
+        <div className="v2-resolve-queue__head">
           <p className="v2-eyebrow">{copy.storyEyebrow}</p>
           <h2>{copy.storyTitle}</h2>
-          <p className="v2-pd-lead">{copy.storyLead}</p>
+          <p>{copy.storyLead}</p>
         </div>
-        <ol className="v2-hub-story">
-          {copy.story.map((beat) => (
-            <li key={beat.num}>
+        <ol>
+          {copy.story.map((beat, index) => (
+            <li key={beat.num} className={index === copy.story.length - 1 ? "is-ship" : undefined}>
               <span>{beat.num}</span>
               <h3>{beat.title}</h3>
               <p>{beat.description}</p>
@@ -491,69 +542,261 @@ function StorySection({ copy }: { copy: HubCopy }) {
 }
 
 function ResolveOverview({ locale }: { locale: Locale }) {
-  const capabilities = getResolveCapabilities(locale);
+  const capabilities = getResolveCapabilities(locale).filter((capability) => capability.icon !== "plug");
   return (
-    <>
-      <ul className="v2-hub-mods">
-        {capabilities.map((capability, index) => (
-          <li key={capability.title} id={`overview-${resolveAnchors[index]}`}>
-            <article>
-              <span className="v2-hub-tile" aria-hidden="true">
-                <Icon name={capability.icon} size={18} />
-              </span>
-              <h3>{capability.title}</h3>
-              <p>{capability.description}</p>
-            </article>
-          </li>
-        ))}
-      </ul>
-      <div className="v2-hub-tools">
-        <div className="v2-hub-tools__label">
-          <strong>Also ingests</strong>
-          <span>Scanners you already run</span>
-        </div>
-        <div
-          className="v2-hub-tools__track"
-          aria-label={scanners.map((scanner) => scanner.name).join(", ")}
-        >
-          <ul>
-            {[...scanners, ...scanners].map((scanner, index) => (
-              <li
-                key={`${scanner.name}-${index}`}
-                aria-hidden={index >= scanners.length ? true : undefined}
-              >
-                <Image src={scanner.logo} alt="" width={18} height={18} />
-                {scanner.name}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </>
+    <ul className="v2-hub-mods is-quad">
+      {capabilities.map((capability) => (
+        <li key={capability.title} id={`overview-${resolveAnchors[resolveIconsIndex(capability.icon)]}`}>
+          <article>
+            <span className="v2-hub-tile" aria-hidden="true">
+              <Icon name={capability.icon} size={18} />
+            </span>
+            <h3>{capability.title}</h3>
+            <p>
+              {locale === "en" && capability.icon === "git-merge"
+                ? "Merge WAAP, code, DAST, API, and cloud output into one finding."
+                : capability.description}
+            </p>
+          </article>
+        </li>
+      ))}
+    </ul>
   );
 }
 
-function StepsSection({ copy }: { copy: HubCopy }) {
+function resolveIconsIndex(icon: string) {
+  const order = ["plug", "git-merge", "scale", "target", "user-check"];
+  const index = order.indexOf(icon);
+  return index >= 0 ? index : 0;
+}
+
+const codeScans = [
+  { n: "1", title: "SAST", text: "Finds vulnerabilities in source code, with a suggested fix." },
+  { n: "2", title: "Secrets", text: "Detects exposed keys and credentials, with guidance to revoke them." },
+  { n: "3", title: "SCA", text: "Checks open-source dependencies, components, and licenses." },
+  { n: "4", title: "IaC & Containers", text: "Terraform, Kubernetes, Dockerfiles, and container images." },
+  { n: "5", title: "Mobile Apps", text: "Android and iOS app analysis, plus compliance mapping to CIS v8, ISO 27001, and NIST SSDF." },
+];
+
+const runtimeCards = [
+  {
+    n: "1",
+    title: "DAST",
+    points: [
+      "Authenticated testing of running apps, with exploit evidence for each finding.",
+      "Security assistant and downloadable reports.",
+    ],
+  },
+  {
+    n: "2",
+    title: "API Security",
+    points: [
+      "Discovers your API endpoints and shows authentication coverage.",
+      "Tests chosen API collections against OpenAPI and Postman baselines.",
+    ],
+  },
+  {
+    n: "3",
+    title: "WAF",
+    points: [
+      "AI-generated rules from a prompt or CVE, plus virtual patching.",
+      "Rate limiting, bot controls, live traffic, and incidents.",
+    ],
+  },
+];
+
+const fixSteps = [
+  { n: "1", title: "Prioritized", text: "Findings ranked by whether they are reachable, exploitable, and under attack." },
+  { n: "2", title: "Suggested fix", text: "Each priority finding comes with a proposed code fix, ready to review." },
+  { n: "3", title: "PR or WAF patch", text: "Open a pull request, or virtual-patch at the WAF while the fix ships." },
+  { n: "4", title: "Human-approved", text: "Your team reviews and approves every change before it goes live." },
+];
+
+const resolveCases = [
+  {
+    title: "Attack in progress",
+    detail: "WAF sees injection attempts on /login",
+    steps: [
+      ["WAF", "Blocks the attack and flags the endpoint"],
+      ["SAST", "Traces it to the vulnerable query"],
+      ["GitHub", "Opens a fix PR; WAF patch holds until merge"],
+    ],
+    done: "DAST re-tests the endpoint: fixed",
+  },
+  {
+    title: "Critical dependency",
+    detail: "SCA flags a critical CVE in a library",
+    steps: [
+      ["SCA", "Flags the vulnerable library version"],
+      ["Resolve", "Checks the code actually reaches it"],
+      ["GitHub", "Opens a version-bump PR for review"],
+    ],
+    done: "Re-scan confirms the CVE is gone",
+  },
+  {
+    title: "Leaked secret",
+    detail: "An API key lands in a commit",
+    steps: [
+      ["Secrets", "Detects the key in the commit"],
+      ["Slack", "Alerts the code owner straight away"],
+      ["Jira", "Opens a ticket to rotate the key"],
+    ],
+    done: "Re-scan confirms it is removed",
+  },
+];
+
+function AthenaCoverage() {
   return (
-    <section className="v2-section">
+    <section className="v2-section v2-athena-cover" id="coverage">
       <div className="v2-wrap">
-        <div className="v2-pd-head">
-          <p className="v2-eyebrow">In practice</p>
-          <h2>How the work moves</h2>
-          <p className="v2-pd-lead">
-            A short path from detection to a fix your team is willing to ship.
+        <div className="v2-athena-cover__head">
+          <div>
+            <p className="v2-eyebrow">Agentic Code Analysis</p>
+            <h2>From code to container</h2>
+          </div>
+          <p>
+            Six scan types in one module: SAST, secrets, SCA, IaC, containers, and mobile apps, plus compliance mapping.
           </p>
         </div>
-        <ol className="v2-hub-steps">
+        <ol className="v2-athena-bento">
+          {codeScans.map((item) => (
+            <li key={item.title}>
+              <span>0{item.n}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="v2-athena-cover__head is-runtime">
+          <p className="v2-eyebrow">Runtime</p>
+          <h2>DAST, API Security, and WAF</h2>
+        </div>
+        <div className="v2-athena-runtime">
+          {runtimeCards.map((card) => (
+            <article key={card.title} className={card.title === "WAF" ? "is-waf" : undefined}>
+              <span>{card.n}</span>
+              <h3>{card.title}</h3>
+              <ul>
+                {card.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ResolveFixes() {
+  return (
+    <section className="v2-section v2-section--soft v2-resolve-fixes" id="fixes">
+      <div className="v2-wrap">
+        <div className="v2-resolve-fixes__head">
+          <div>
+            <p className="v2-eyebrow">Resolve</p>
+            <h2>Fixes, not just findings</h2>
+          </div>
+          <p>
+            Resolve connects every finding, decides what matters first, and turns it into a fix your team approves.
+          </p>
+        </div>
+        <ol className="v2-resolve-fixes__grid">
+          {fixSteps.map((step, index) => (
+            <li key={step.title} className={index === fixSteps.length - 1 ? "is-approve" : undefined}>
+              <span>0{step.n}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="v2-pd-head v2-hub-runtime__head">
+          <p className="v2-eyebrow">Use cases</p>
+          <h2>Axiler in action</h2>
+          <p className="v2-pd-lead">
+            Three everyday cases. Each starts as an alert and ends as a verified fix.
+          </p>
+        </div>
+        <ol className="v2-hub-cases">
+          {resolveCases.map((item) => (
+            <li key={item.title}>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.detail}</p>
+              </div>
+              <ol>
+                {item.steps.map(([label, text]) => (
+                  <li key={label}>
+                    <b>{label}</b>
+                    <span>{text}</span>
+                  </li>
+                ))}
+                <li className="is-done">
+                  <b>Verified</b>
+                  <span>{item.done}</span>
+                </li>
+              </ol>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function StepsSection({ copy, variant }: { copy: HubCopy; variant: "athena" | "resolve" }) {
+  if (variant === "athena") {
+    return (
+      <section className="v2-section v2-athena-flow">
+        <div className="v2-wrap">
+          <div className="v2-athena-flow__head">
+            <p className="v2-eyebrow">In practice</p>
+            <h2>How the work moves</h2>
+            <p>A short path from detection to a fix your team is willing to ship.</p>
+          </div>
+          <ol>
+            {copy.steps.map((step) => {
+              const StepIcon = step.icon;
+              return (
+                <li key={step.num}>
+                  <em>{step.num}</em>
+                  <div>
+                    <h3>
+                      <StepIcon size={16} strokeWidth={1.75} aria-hidden="true" />
+                      {step.title}
+                    </h3>
+                    <p>{step.description}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="v2-section v2-resolve-work">
+      <div className="v2-wrap">
+        <div className="v2-resolve-work__head">
+          <p className="v2-eyebrow">In practice</p>
+          <h2>How the work moves</h2>
+          <p>A short path from detection to a fix your team is willing to ship.</p>
+        </div>
+        <ol>
           {copy.steps.map((step) => {
             const StepIcon = step.icon;
             return (
               <li key={step.num}>
-                <span className="v2-hub-tile" aria-hidden="true">
-                  <StepIcon size={18} strokeWidth={1.75} />
-                </span>
                 <em>{step.num}</em>
-                <h3>{step.title}</h3>
+                <h3>
+                  <StepIcon size={16} strokeWidth={1.75} aria-hidden="true" />
+                  {step.title}
+                </h3>
                 <p>{step.description}</p>
               </li>
             );
@@ -643,9 +886,10 @@ function HubFrame({
           </div>
         </section>
 
-        <AboutSection copy={copy} />
-        <StorySection copy={copy} />
-        <StepsSection copy={copy} />
+        <AboutSection copy={copy} variant={variant} />
+        <StorySection copy={copy} variant={variant} />
+        <StepsSection copy={copy} variant={variant} />
+        {variant === "athena" ? <AthenaCoverage /> : <ResolveFixes />}
 
         <section className="v2-section v2-section--white" id={copy.overviewId}>
           <div className="v2-wrap">
@@ -665,7 +909,7 @@ function HubFrame({
                   <p className="v2-eyebrow">Athena feed</p>
                   <h3>How Athena findings enter this queue</h3>
                   <p className="v2-pd-lead">
-                    Each Athena surface contributes a different proof on the same issue. Resolve merges that with scanners you already run.
+                    Each Athena surface contributes a different proof on the same issue. Resolve merges that into one queue.
                   </p>
                 </div>
                 <HubSurfaces tone="resolve" />

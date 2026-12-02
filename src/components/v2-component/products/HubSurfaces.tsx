@@ -40,9 +40,10 @@ export function HubSurfaces({
 }: {
   tone?: "athena" | "resolve";
 }) {
+  const modules = tone === "resolve" ? athenaModules.filter((module) => module.id !== "cloud") : athenaModules;
   return (
     <div className={`v2-surfaces${tone === "resolve" ? " is-resolve" : ""}`}>
-      {athenaModules.map((module, index) => (
+      {modules.map((module, index) => (
         <article
           key={module.id}
           id={`module-${module.id}`}

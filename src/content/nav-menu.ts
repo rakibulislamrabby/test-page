@@ -155,7 +155,7 @@ const resolveProductColumns: NavMenuColumn[] = [
     subtitle: "ASPM triage",
     href: `${resolveProductPath}#resolve`,
     items: [
-      { label: "Third-party scanner ingestion", href: `${resolveProductPath}#scanner-ingestion`, icon: Plug },
+      { label: "Finding intake", href: `${resolveProductPath}#scanner-ingestion`, icon: Plug },
       { label: "Cross-tool correlation", href: `${resolveProductPath}#correlation`, icon: GitMerge },
       { label: "Asset weight verification", href: `${resolveProductPath}#asset-weight`, icon: Radar },
     ],
@@ -256,7 +256,7 @@ export const productsMenu: NavMegaMenu = {
     },
   ],
   footer: {
-    text: "Axiler Resolve triages findings from Athena agents and third-party scanners into one ranked queue.",
+    text: "Axiler Resolve triages findings from Athena agents into one ranked queue.",
     href: resolveProductPath,
     cta: "See how Resolve works",
   },
