@@ -1280,57 +1280,6 @@
   border: 1px solid rgba(125, 200, 232, 0.28);
   font-style: normal;
 }
-.v2-third {
-  position: absolute;
-  z-index: 3;
-  left: 0;
-  top: 170px;
-  width: 132px;
-  height: 151px;
-  padding: 12px 10px 10px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(201, 214, 238, 0.32);
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  animation: v2-third-pull var(--scene) ease-in-out infinite;
-}
-.v2-third > i {
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
-  color: #c9d6ee;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  font-style: normal;
-}
-.v2-third strong, .v2-third small { display: block; }
-.v2-third strong { margin-top: 7px; font-size: 13px; line-height: 16px; }
-.v2-third small { color: #9fb0cf; font-size: 11px; font-weight: 400; line-height: 14px; }
-.v2-third div {
-  display: grid;
-  grid-template-columns: max-content max-content;
-  justify-content: start;
-  align-content: start;
-  gap: 4px;
-  width: 100%;
-  margin-top: 7px;
-}
-.v2-third span {
-  height: 18px;
-  padding: 0 5px;
-  border-radius: 5px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #c9d6ee;
-  font-size: 10px;
-  line-height: 16px;
-  white-space: nowrap;
-}
 .v2-cube {
   position: absolute;
   z-index: 2;
@@ -3504,16 +3453,6 @@
     box-shadow: 0 0 0 1px rgba(125, 200, 232, 0.28), 0 0 22px rgba(125, 200, 232, 0.22);
   }
 }
-@keyframes v2-third-pull {
-  0%, 3%, 20%, 100% {
-    border-color: rgba(201, 214, 238, 0.32);
-    box-shadow: none;
-  }
-  6%, 16% {
-    border-color: rgba(125, 200, 232, 0.7);
-    box-shadow: 0 0 0 1px rgba(125, 200, 232, 0.22), 0 0 18px rgba(125, 200, 232, 0.18);
-  }
-}
 @keyframes v2-cube-glow {
   0%, 14%, 40%, 100% {
     box-shadow: 0 0 0 6px rgba(125, 200, 232, 0.12), 0 0 40px 6px rgba(125, 200, 232, 0.55);
@@ -3692,8 +3631,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .v2-marquee > div, .v2-hero__glow-a, .v2-core, .v2-arch__pulse, .v2-core__ring, .v2-flow__progress, .v2-wires__flow, .v2-wires__cases .v2-wires__base, .v2-wires__approve .v2-wires__base, .v2-wires__fix .v2-wires__base, .v2-cube span, .v2-cube span svg, .v2-cube__dots, .v2-cube__dots i, .v2-mod, .v2-third, .v2-noise, .v2-fix, .v2-fix__row, .v2-signals li, .v2-visual__status b, .v2-engine small span, .v2-threat, .v2-approve, .v2-approve em, .v2-fix__count b, .v2-fix i, .v2-fix__check, .v2-fix__n { animation: none !important; }
-  .v2-cube__dots,
+  .v2-marquee > div, .v2-hero__glow-a, .v2-core, .v2-arch__pulse, .v2-core__ring, .v2-flow__progress, .v2-wires__flow, .v2-wires__cases .v2-wires__base, .v2-wires__approve .v2-wires__base, .v2-wires__fix .v2-wires__base, .v2-cube span, .v2-cube span svg, .v2-cube__dots, .v2-cube__dots i, .v2-mod,   .v2-cube__dots,
   .v2-threats { display: none; }
   .v2-visual__status .is-cases,
   .v2-engine .is-idle,

@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, GitMerge, UserCheck } from "lucide-react";
 import { LucideIcon } from "@/components/LucideIcon";
@@ -21,16 +20,6 @@ import "./resolve-page.css";
 import { routing, type Locale } from "@/i18n/routing";
 
 
-const scanners = [
-  { name: "Snyk", logo: "/assets/integration-tools/snyk.svg" },
-  { name: "Semgrep", logo: "/assets/integration-tools/semgrep.jpeg" },
-  { name: "SonarQube", logo: "/assets/integration-tools/sonarqube.svg" },
-  { name: "GitHub", logo: "/assets/integration-tools/github.svg" },
-  { name: "Wiz", logo: "/assets/integration-tools/wiz.jpeg" },
-  { name: "Socket", logo: "/assets/integration-tools/socket.svg" },
-  { name: "Aikido", logo: "/assets/integration-tools/aikido.svg" },
-  { name: "Cloudflare", logo: "/assets/integration-tools/cloudflare.svg" },
-];
 
 const resolveCardAnchors = [
   "scanner-ingestion",
@@ -39,15 +28,6 @@ const resolveCardAnchors = [
   "prioritization",
   "human-approval",
 ];
-
-function Logo({ name, logo }: { name: string; logo: string }) {
-  return (
-    <li>
-      <Image src={logo} alt="" width={16} height={16} />
-      {name}
-    </li>
-  );
-}
 
 export async function ResolvePageV2({ locale = routing.defaultLocale }: { locale?: Locale }) {
   const t = await getTranslations({ locale, namespace: "Resolve" });
@@ -128,19 +108,6 @@ export async function ResolvePageV2({ locale = routing.defaultLocale }: { locale
                       </li>
                     ))}
                   </ul>
-                  <p>{t("board.thirdParty")}</p>
-                  <ul>
-                    <li className="is-tools">
-                      <span>
-                        <Image src={scanners[0].logo} alt="" width={14} height={14} />
-                        Snyk
-                      </span>
-                      <span>
-                        <Image src={scanners[1].logo} alt="" width={14} height={14} />
-                        Semgrep
-                      </span>
-                    </li>
-                  </ul>
                 </div>
                 <div className="v2-sol-board__bus" aria-hidden="true" />
                 <div className="v2-sol-board__resolve">
@@ -181,11 +148,6 @@ export async function ResolvePageV2({ locale = routing.defaultLocale }: { locale
                 </span>
                 <h3>{ingestion.title}</h3>
                 <p>{t("resolve.ingestionCopy")}</p>
-                <ul className="v2-sol-logos">
-                  {scanners.map((scanner) => (
-                    <Logo key={scanner.name} {...scanner} />
-                  ))}
-                </ul>
               </article>
               {resolveCards.map((card, index) => (
                 <article key={card.title} id={resolveCardAnchors[index + 1]}>

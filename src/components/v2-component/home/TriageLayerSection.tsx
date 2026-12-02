@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { routing, type Locale } from "@/i18n/routing";
 import { ArchDiagram } from "./ArchDiagram";
 
-const moduleKeys = ["sast", "dast", "api", "waf", "cloud", "thirdParty"] as const;
+const moduleKeys = ["sast", "dast", "api", "waf", "cloud"] as const;
 
 const richTags = {
   br: () => <br />,

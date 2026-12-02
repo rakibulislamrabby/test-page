@@ -597,7 +597,6 @@ const threatPackets = [
   { label: "BOLA", path: "M300 102 L 300 150", tone: "crit", delay: "0.2s" },
   { label: "Secret", path: "M414 102 C 390 142, 352 148, 314 156", tone: "high", delay: "0.08s" },
   { label: "IAM", path: "M528 102 C 504 148, 410 150, 332 158", tone: "warn", delay: "0.16s" },
-  { label: "CVE", path: "M132 222 C 170 218, 200 224, 248 232", tone: "crit", delay: "0.24s" },
 ] as const;
 
 const heroWires = {
@@ -607,7 +606,6 @@ const heroWires = {
     "M300 102 L 300 150",
     "M414 102 C 390 142, 352 148, 314 156",
     "M528 102 C 504 148, 410 150, 332 158",
-    "M132 222 C 170 218, 200 224, 248 232",
   ],
   noise: ["M352 232 C 390 224, 420 218, 468 222"],
   cases: ["M300 348 L 300 364"],
@@ -684,20 +682,6 @@ function HeroVisual({ t }: { t: HomeT }) {
               </span>
             </div>
           ))}
-        </div>
-
-        <div className="v2-third">
-          <i>
-            <Link2 size={14} />
-          </i>
-          <strong>{t("visual.thirdParty")}</strong>
-          <small>{t("visual.thirdPartySub")}</small>
-          <div>
-            <span>Snyk</span>
-            <span>Semgrep</span>
-            <span>Sonar</span>
-            <span>GitHub</span>
-          </div>
         </div>
 
         <div className="v2-cube">
