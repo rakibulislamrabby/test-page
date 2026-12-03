@@ -1,18 +1,23 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Sparkles,
-  Cloud,
   Blocks,
+  Building2,
+  CalendarDays,
+  Cloud,
   Code2,
   Container,
   // Cpu,
   EyeOff,
+  FileBarChart,
   FileDown,
   FileText,
   Globe,
   GitMerge,
   LayoutDashboard,
+  Megaphone,
   Network,
+  Newspaper,
   Package,
   Plug,
   Radar,
@@ -23,12 +28,13 @@ import {
   Smartphone,
   Target,
   UserCheck,
+  Users,
   Wifi,
 } from "lucide-react";
 import { athenaProductPath, resolveProductPath } from "@/lib/site";
 import { products, SHOW_MCP_SECURITY } from "./products-data";
 
-export type NavMegaSectionId = "athena" | "resolve";
+export type NavMegaSectionId = "athena" | "resolve" | "company";
 
 export interface NavMenuItem {
   label: string;
@@ -59,11 +65,12 @@ export interface NavMegaMenuSection {
   label: string;
   subtitle: string;
   href: string;
+  icon?: LucideIcon;
   columns: NavMenuColumn[];
 }
 
 export interface NavMegaMenu {
-  id: "products" | "solutions";
+  id: "products" | "solutions" | "company";
   label: string;
   featured: {
     title: string;
@@ -294,4 +301,50 @@ export const solutionsMenu: NavMegaMenu = {
   },
 };
 
-export const navMegaMenus = [productsMenu, solutionsMenu];
+export const companyMenu: NavMegaMenu = {
+  id: "company",
+  label: "Company",
+  featured: {
+    title: "Reports",
+    subtitle: "Guides, benchmarks, and field notes",
+    href: "/reports",
+    cta: "Open the library",
+  },
+  sections: [
+    {
+      id: "company",
+      label: "Company",
+      subtitle: "People and writing",
+      href: "/company",
+      icon: Building2,
+      columns: [
+        {
+          title: "Axiler",
+          subtitle: "Who we are",
+          href: "/company",
+          items: [
+            { label: "Team", href: "/company", icon: Users },
+            { label: "GovWare 2026", href: "/events/govware-2026", icon: CalendarDays },
+          ],
+        },
+        {
+          title: "Writing",
+          subtitle: "From the team",
+          href: "/blog",
+          items: [
+            { label: "Blog", href: "/blog", icon: Newspaper },
+            { label: "Reports", href: "/reports", icon: FileBarChart },
+            { label: "Press kit", href: "/company/press-kit", icon: Megaphone },
+          ],
+        },
+      ],
+    },
+  ],
+  footer: {
+    text: "Guides and benchmarks from the team that builds Athena.",
+    href: "/reports",
+    cta: "Browse reports",
+  },
+};
+
+export const navMegaMenus = [productsMenu, solutionsMenu, companyMenu];

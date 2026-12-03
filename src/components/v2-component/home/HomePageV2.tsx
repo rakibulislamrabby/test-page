@@ -805,9 +805,11 @@ function HeroVisual({ t }: { t: HomeT }) {
                 {row.tags.map((tag) => (
                   <em key={tag}>{tag}</em>
                 ))}
-                <i className={`is-sev${row.level === "high" ? " is-high" : ""}`}>{t(`severity.${row.level}`)}</i>
-                <i className="is-solving">{t("visual.fixSolving")}</i>
-                <i className="is-fixed">{t("visual.fixFixed")}</i>
+                <span className="v2-fix__badge">
+                  <i className={`is-sev${row.level === "high" ? " is-high" : ""}`}>{t(`severity.${row.level}`)}</i>
+                  <i className="is-solving">{t("visual.fixSolving")}</i>
+                  <i className="is-fixed">{t("visual.fixFixed")}</i>
+                </span>
               </div>
             </div>
           ))}

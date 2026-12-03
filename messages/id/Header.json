@@ -17,6 +17,11 @@
   "featured": "Unggulan",
   "viewAll": "Lihat semua",
   "nav": {
+    "company": "Perusahaan",
+    "reports": "Laporan",
+    "team": "Tim",
+    "blog": "Blog",
+    "book_a_call": "Jadwalkan panggilan",
     "products": "Produk",
     "solutions": "Solusi",
     "athena_agents_axiler_resolve_triage": "Agen Athena + triase Axiler Resolve",

@@ -23,6 +23,7 @@ const columns = [
     key: "company",
     links: [
       { key: "about", href: "/company" },
+      { key: "press", href: "/company/press-kit" },
       { key: "blog", href: "/blog" },
       { key: "partners", href: demoPath },
       { key: "contact", href: demoPath },
@@ -32,6 +33,7 @@ const columns = [
     key: "resources",
     links: [
       { key: "blog", href: "/blog" },
+      { key: "reports", href: "/reports" },
       { key: "howItWorks", href: athenaProductPath },
       { key: "govware", href: "/events/govware-2026" },
     ],

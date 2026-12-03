@@ -17,6 +17,11 @@
   "featured": "精选",
   "viewAll": "查看全部",
   "nav": {
+    "company": "公司",
+    "reports": "报告",
+    "team": "团队",
+    "blog": "博客",
+    "book_a_call": "预约通话",
     "products": "产品",
     "solutions": "解决方案",
     "athena_agents_axiler_resolve_triage": "Athena 智能体 + Axiler Resolve 分诊",

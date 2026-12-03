@@ -22,10 +22,7 @@ import { localeHomePath } from "@/i18n/routing";
 import { demoPath } from "@/lib/site";
 import { LocaleSwitcher, LocaleSwitcherList } from "./LocaleSwitcher";
 
-const simpleLinks = [
-  { href: "/company", key: "team" },
-  { href: "/blog", key: "blog" },
-] as const;
+const simpleLinks = [{ href: "/blog", key: "blog" }] as const;
 
 /** Translation key for an English menu string; lookups fall back to the English text. */
 function navKey(text: string) {
@@ -360,7 +357,7 @@ function MobileNav({ menus, onClose }: { menus: NavMegaMenu[]; onClose: () => vo
 function MegaPanel({ menu, onNavigate }: { menu: NavMegaMenu; onNavigate: () => void }) {
   const t = useTranslations("Header");
   const isProducts = menu.id === "products";
-  const [sectionId, setSectionId] = useState<NavMegaSectionId>("athena");
+  const [sectionId, setSectionId] = useState<NavMegaSectionId>(menu.sections[0].id);
   const active =
     menu.sections.find((section) => section.id === sectionId) ?? menu.sections[0];
 
@@ -376,7 +373,7 @@ function MegaPanel({ menu, onNavigate }: { menu: NavMegaMenu; onNavigate: () => 
         >
           {menu.sections.map((section) => {
             const selected = !isProducts && section.id === active.id;
-            const Icon = section.id === "athena" ? Sparkles : Network;
+            const Icon = section.icon ?? (section.id === "athena" ? Sparkles : Network);
             const body = (
               <>
                 <span className="v2-mega__tab-icon" aria-hidden="true">

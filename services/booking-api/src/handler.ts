@@ -5,6 +5,7 @@ import {
   handleBookingVerifyPost,
 } from "@/lib/booking/api";
 import { bookingCorsOrigin, jsonError } from "@/lib/booking/http";
+import { handleReportDownloadPost } from "@/lib/reports/download";
 
 /** Minimal Lambda Function URL (payload format 2.0) event shape. */
 interface FunctionUrlEvent {
@@ -34,6 +35,7 @@ interface FunctionUrlResult {
 }
 
 const ROUTE_RE = /^\/(?:[^/]+\/)?api\/booking\/([^/]+)\/(config|availability|verify|appointments)\/?$/;
+const REPORT_DOWNLOAD_RE = /^\/(?:[^/]+\/)?api\/reports\/download\/?$/;
 
 function header(event: FunctionUrlEvent, name: string): string | null {
   const headers = event.headers ?? {};
@@ -114,7 +116,23 @@ export async function handler(event: FunctionUrlEvent): Promise<FunctionUrlResul
 
   if (method === "OPTIONS") return preflight(origin);
 
-  const route = matchRoute(event.rawPath || event.requestContext.http.path || "/");
+  const path = event.rawPath || event.requestContext.http.path || "/";
+  if (REPORT_DOWNLOAD_RE.test(path)) {
+    if (method !== "POST") {
+      return fromResponse(jsonError(405, "invalid_request", "Method not allowed."), origin);
+    }
+    try {
+      return fromResponse(await handleReportDownloadPost(toRequest(event)), origin);
+    } catch (error) {
+      console.error("[booking-api]", error);
+      return fromResponse(
+        jsonError(502, "upstream_error", "The booking service did not respond. Please try again."),
+        origin,
+      );
+    }
+  }
+
+  const route = matchRoute(path);
   if (!route) {
     return fromResponse(jsonError(404, "invalid_request", "Not found."), origin);
   }

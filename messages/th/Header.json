@@ -17,6 +17,11 @@
   "featured": "แนะนำ",
   "viewAll": "ดูทั้งหมด",
   "nav": {
+    "company": "บริษัท",
+    "reports": "รายงาน",
+    "team": "ทีม",
+    "blog": "บล็อก",
+    "book_a_call": "จองการโทร",
     "products": "ผลิตภัณฑ์",
     "solutions": "โซลูชัน",
     "athena_agents_axiler_resolve_triage": "เอเจนต์ Athena + การคัดกรองด้วย Axiler Resolve",

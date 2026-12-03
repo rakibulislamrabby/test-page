@@ -29,8 +29,10 @@ ${productLines}
 
 ## Company
 - [About Axiler](${absoluteUrl("/company")}): Team and mission
+- [Press kit](${absoluteUrl("/company/press-kit")}): Press coverage and boilerplate
 - [GovWare 2026 session](${absoluteUrl("/events/govware-2026")}): Beyond Human Speed talk, 14 Oct 2026, and Booth J37
 - [Blog](${absoluteUrl("/blog")}): Product updates and AppSec research
+- [Reports](${absoluteUrl("/reports")}): Guides, benchmarks, and field notes. Each report page collects a name and email before download.
 
 ## Legal
 - [Privacy policy](${absoluteUrl("/privacy-policy")})

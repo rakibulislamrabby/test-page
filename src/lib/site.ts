@@ -1,4 +1,5 @@
 import { products } from "@/content/products-data";
+import { reports } from "@/content/reports";
 import { solutionPages } from "@/content/solution-pages";
 
 const siteUrl =
@@ -48,6 +49,13 @@ export const publicRoutes = [
   })),
   { path: "/feature", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/company", priority: 0.7, changeFrequency: "monthly" as const },
+  { path: "/company/press-kit", priority: 0.5, changeFrequency: "monthly" as const },
+  { path: "/reports", priority: 0.75, changeFrequency: "monthly" as const },
+  ...reports.map((report) => ({
+    path: `/reports/${report.slug}`,
+    priority: 0.6,
+    changeFrequency: "monthly" as const,
+  })),
   { path: "/events/govware-2026", priority: 0.7, changeFrequency: "weekly" as const },
   { path: "/blog", priority: 0.75, changeFrequency: "weekly" as const },
   { path: "/blog/php2shell", priority: 0.7, changeFrequency: "monthly" as const },

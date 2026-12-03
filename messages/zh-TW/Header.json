@@ -17,6 +17,11 @@
   "featured": "精選",
   "viewAll": "查看全部",
   "nav": {
+    "company": "公司",
+    "reports": "報告",
+    "team": "團隊",
+    "blog": "部落格",
+    "book_a_call": "預約通話",
     "products": "產品",
     "solutions": "解決方案",
     "athena_agents_axiler_resolve_triage": "Athena 代理程式 + Axiler Resolve 分級處理",
